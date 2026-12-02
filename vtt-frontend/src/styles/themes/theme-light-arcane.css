@@ -1,0 +1,66 @@
+/* ── theme-light-arcane.css — blanco + púrpura moderno ── */
+[data-theme="light-arcane"] {
+  --bg-void:     #e8e6f0;
+  --bg-base:     #f0eff5;
+  --bg-surface:  #ffffff;
+  --bg-elevated: #f8f7fc;
+  --bg-hover:    #ede9f8;
+
+  --gold-default: #7c3aed;
+  --gold-bright:  #6d28d9;
+  --gold-muted:   #a78bfa;
+  --gold-dim:     #ede9f8;
+
+  --purple-default: #4f46e5;
+  --purple-bright:  #4338ca;
+  --purple-muted:   #818cf8;
+
+  --text-primary:   #1e1a2e;
+  --text-secondary: #5c5472;
+  --text-muted:     #9990b0;
+  --text-inverse:   #f0eff5;
+
+  --border-subtle:  rgba(0,0,0,0.05);
+  --border-default: rgba(0,0,0,0.10);
+  --border-strong:  rgba(0,0,0,0.18);
+
+  --color-surface:         rgba(255,255,255,0.97);
+  --color-bg:              #f0eff5;
+  --color-surface-elevated: rgba(0,0,0,0.025);
+  --color-hover:           rgba(124,58,237,0.06);
+  --color-primary-dim:     rgba(124,58,237,0.10);
+  --color-primary-border:  rgba(124,58,237,0.30);
+  --color-primary-text:    #6d28d9;
+  --color-secondary-dim:   rgba(79,70,229,0.10);
+  --color-secondary-border: rgba(79,70,229,0.30);
+  --toolbar-btn-bg:            rgba(0,0,0,0.03);
+  --toolbar-btn-border:        rgba(0,0,0,0.10);
+  --toolbar-btn-hover:         rgba(124,58,237,0.08);
+  --toolbar-btn-active-bg:     rgba(124,58,237,0.12);
+  --toolbar-btn-active-border: rgba(124,58,237,0.35);
+  --toolbar-btn-active-color:  #6d28d9;
+  --toolbar-btn-danger-bg:     rgba(220,38,38,0.08);
+  --toolbar-btn-danger-border: rgba(220,38,38,0.25);
+  --toolbar-btn-danger-color:  #dc2626;
+  --tab-active-color:  #7c3aed;
+  --tab-active-border: #7c3aed;
+  --tab-inactive-color: #5c5472;
+  --canvas-bg:         #dddae8;
+  --shadow-sm:    0 1px 4px  rgba(0,0,0,0.08);
+  --shadow-md:    0 4px 16px rgba(0,0,0,0.12);
+  --shadow-lg:    0 12px 40px rgba(0,0,0,0.16);
+  --shadow-gold:  0 0 16px rgba(124,58,237,0.18);
+  --shadow-purple: 0 0 16px rgba(79,70,229,0.18);
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-info:    #2563eb;
+
+  --bg-panel:  rgba(255,255,255,0.97);
+  --bg-header: rgba(240,238,248,0.98);
+  --bg-btn:    rgba(0,0,0,0.04);
+  --bg-hint:   rgba(124,58,237,0.06);
+  --accent:    var(--purple-default);
+  --accent-bg: rgba(124,58,237,0.10);
+  --accent-dim: rgba(124,58,237,0.35);
+  --border:    var(--border-default);
+}

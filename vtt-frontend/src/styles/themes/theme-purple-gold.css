@@ -1,0 +1,47 @@
+/* ── theme-purple-gold.css — púrpura profundo + dorado mágico ── */
+[data-theme="purple-gold"] {
+  --bg-void:     #0e0916;
+  --bg-base:     #0e0916;
+  --bg-surface:  #1c1030;
+  --bg-elevated: #261540;
+  --bg-hover:    #301a4e;
+
+  --gold-default: #d4af37;
+  --gold-bright:  #f0d060;
+  --gold-muted:   #8a7020;
+  --gold-dim:     #4a3c10;
+
+  --purple-default: #9333ea;
+  --purple-bright:  #d8b4fe;
+  --purple-muted:   #5b21b6;
+
+  --text-primary:   #f0eaff;
+  --text-secondary: #b89fd8;
+  --text-muted:     #6b5a82;
+
+  --border-subtle:  rgba(212,175,55,0.10);
+  --border-default: rgba(212,175,55,0.20);
+  --border-strong:  rgba(212,175,55,0.35);
+
+  --color-surface:         rgba(28,16,44,0.97);
+  --color-primary-dim:     rgba(212,175,55,0.2);
+  --color-primary-border:  rgba(212,175,55,0.38);
+  --color-secondary-dim:   rgba(147,51,234,0.2);
+  --color-secondary-border: rgba(147,51,234,0.4);
+  --toolbar-btn-active-bg:     rgba(212,175,55,0.18);
+  --toolbar-btn-active-border: rgba(212,175,55,0.45);
+  --toolbar-btn-active-color:  #f0d060;
+  --tab-active-color:  #d4af37;
+  --tab-active-border: #d4af37;
+  --canvas-bg:         #0a0612;
+  --shadow-gold:       0 0 22px rgba(212,175,55,0.3);
+  --shadow-purple:     0 0 22px rgba(147,51,234,0.3);
+
+  --bg-panel:  rgba(14,9,22,0.98);
+  --bg-header: rgba(10,5,16,0.98);
+  --bg-btn:    rgba(48,26,78,0.8);
+  --bg-hint:   rgba(20,10,36,0.8);
+  --accent:    var(--purple-default);
+  --accent-bg: var(--purple-dim);
+  --border:    var(--border-default);
+}

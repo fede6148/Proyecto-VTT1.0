@@ -1,0 +1,8 @@
+.form { display: flex; flex-direction: column; gap: var(--space-4); }
+.field { display: flex; flex-direction: column; gap: var(--space-1); }
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--text-secondary); }
+.select { height: 40px; font-size: var(--text-sm); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 0 var(--space-3); width: 100%; }
+.select:focus { outline: none; border-color: var(--gold-default); box-shadow: 0 0 0 3px rgba(200,150,60,0.15); }
+.textarea { font-size: var(--text-sm); color: var(--text-primary); background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); width: 100%; resize: vertical; font-family: var(--font-body); }
+.textarea:focus { outline: none; border-color: var(--gold-default); box-shadow: 0 0 0 3px rgba(200,150,60,0.15); }
+.actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }

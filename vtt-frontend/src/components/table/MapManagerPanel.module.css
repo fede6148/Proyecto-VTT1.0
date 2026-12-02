@@ -1,0 +1,1730 @@
+/* ── src/components/table/MapManagerPanel.module.css ─────────── */
+/* SESIÓN 21/05/2026 — Rediseño completo */
+
+/* ─────────────────────────────────────────────────────────────
+   DROPDOWN (posicionado desde Toolbar.jsx relativo al botón)
+   ───────────────────────────────────────────────────────────── */
+.dropdown {
+  position:       absolute;
+  top:            calc(100% + 8px);
+  left:           0;
+  z-index:        300;
+
+  width:          320px;
+  max-height:     calc(100vh - 120px);
+
+  display:        flex;
+  flex-direction: column;
+  overflow:       hidden;
+
+  background:     var(--color-surface, var(--color-surface));
+  border:         1px solid var(--color-border, var(--color-border-strong));
+  border-radius:  12px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.65),
+    0 0 0 1px var(--toolbar-btn-bg) inset;
+
+  animation: dropIn 0.18s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ── Header compartido ──────────────────────────────────────── */
+.dropHeader {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  padding:       12px 14px 11px;
+  border-bottom: 1px solid var(--color-border, var(--color-border));
+  flex-shrink:   0;
+}
+
+.dropTitle {
+  flex:         1;
+  font-size:    0.82rem;
+  font-weight:  700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color:        var(--color-text, var(--color-text));
+  white-space:  nowrap;
+  overflow:     hidden;
+  text-overflow: ellipsis;
+}
+
+.dropClose {
+  background:    none;
+  border:        none;
+  color:         var(--color-text-secondary, #888);
+  cursor:        pointer;
+  font-size:     0.8rem;
+  width:         24px;
+  height:        24px;
+  border-radius: 6px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    color 0.12s, background 0.12s;
+  flex-shrink:   0;
+}
+.dropClose:hover {
+  color:       var(--color-text, var(--color-text));
+  background:  var(--color-hover, var(--color-hover));
+}
+
+.backBtn {
+  background:    none;
+  border:        none;
+  color:         var(--color-text-secondary, #888);
+  cursor:        pointer;
+  font-size:     1.2rem;
+  line-height:   1;
+  width:         24px;
+  height:        24px;
+  border-radius: 6px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    color 0.12s, background 0.12s;
+  flex-shrink:   0;
+}
+.backBtn:hover {
+  color:       var(--color-text, var(--color-text));
+  background:  var(--color-hover, var(--color-hover));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   VISTA: MENÚ RAÍZ
+   ───────────────────────────────────────────────────────────── */
+.menuRoot {
+  display:        flex;
+  flex-direction: column;
+}
+
+.menuItems {
+  padding:        6px;
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+}
+
+.menuItem {
+  display:       flex;
+  align-items:   center;
+  gap:           10px;
+  padding:       10px 12px;
+  border-radius: 8px;
+  border:        none;
+  background:    transparent;
+  cursor:        pointer;
+  text-align:    left;
+  transition:    background 0.12s;
+  width:         100%;
+}
+.menuItem:hover:not(:disabled) {
+  background: var(--color-hover, var(--color-hover));
+}
+.menuItem:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.menuIcon {
+  font-size:   1.1rem;
+  width:       24px;
+  text-align:  center;
+  flex-shrink: 0;
+}
+
+.menuItemText {
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+  flex:           1;
+  min-width:      0;
+}
+
+.menuItemLabel {
+  font-size:   0.88rem;
+  font-weight: 600;
+  color:       var(--color-text, var(--color-text));
+}
+
+.menuItemDesc {
+  font-size: 0.72rem;
+  color:     var(--color-text-secondary, #888);
+}
+
+.menuChevron {
+  font-size:   1.1rem;
+  color:       var(--color-text-secondary, #666);
+  flex-shrink: 0;
+}
+
+.menuSpinner {
+  width:        14px;
+  height:       14px;
+  border:       2px solid rgba(255,255,255,0.15);
+  border-top-color: var(--color-primary, var(--color-secondary));
+  border-radius: 50%;
+  animation:    spin 0.6s linear infinite;
+  flex-shrink:  0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.currentMapBadge {
+  display:       flex;
+  align-items:   center;
+  gap:           6px;
+  padding:       8px 14px;
+  border-top:    1px solid var(--color-border, var(--color-hover));
+  background:    var(--color-secondary-dim);
+}
+
+.activeDot {
+  width:        6px;
+  height:       6px;
+  border-radius: 50%;
+  background:   #4ade80;
+  box-shadow:   0 0 5px #4ade80;
+  flex-shrink:  0;
+  animation:    pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+
+.currentMapName {
+  font-size:  0.78rem;
+  color:      var(--color-secondary-text);
+  font-weight: 600;
+  overflow:   hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   VISTA: LISTA DE MAPAS
+   ───────────────────────────────────────────────────────────── */
+.listView {
+  display:        flex;
+  flex-direction: column;
+  max-height:     calc(100vh - 120px);
+  overflow:       hidden;
+}
+
+.mapList {
+  overflow-y:     auto;
+  flex:           1;
+  padding:        6px;
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+.emptyState {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content: center;
+  gap:            8px;
+  padding:        32px 16px;
+  color:          var(--color-text-secondary, #888);
+  font-size:      0.82rem;
+  text-align:     center;
+}
+.emptyState p { margin: 0; }
+
+.emptyIcon { font-size: 2rem; opacity: 0.35; }
+
+.spinner {
+  width:        20px;
+  height:       20px;
+  border:       2px solid var(--color-border);
+  border-top-color: var(--color-primary, var(--color-secondary));
+  border-radius: 50%;
+  animation:    spin 0.6s linear infinite;
+}
+
+/* Card de mapa */
+.mapCard {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  padding:       8px 10px;
+  border-radius: 8px;
+  border:        1px solid transparent;
+  background:    var(--color-surface-elevated, var(--color-surface-elevated));
+  transition:    background 0.12s, border-color 0.12s;
+}
+.mapCard:hover {
+  background:    var(--color-hover, var(--color-hover));
+  border-color:  var(--color-border, var(--color-hover));
+}
+.mapCardActive {
+  background:   var(--color-secondary-dim) !important;
+  border-color: var(--color-secondary-border) !important;
+}
+
+/* Thumbnail */
+.mapThumb {
+  position:      relative;
+  width:         48px;
+  height:        36px;
+  border-radius: 5px;
+  overflow:      hidden;
+  background:    var(--toolbar-btn-bg);
+  flex-shrink:   0;
+  border:        1px solid var(--color-hover);
+}
+.thumbImg {
+  width:       100%;
+  height:      100%;
+  object-fit:  cover;
+  display:     block;
+}
+.thumbPlaceholder {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           100%;
+  height:          100%;
+  font-size:       1.1rem;
+  opacity:         0.3;
+}
+.activeCorner {
+  position:      absolute;
+  bottom:        0;
+  right:         0;
+  font-size:     0.5rem;
+  font-weight:   800;
+  letter-spacing: 0.04em;
+  color:         #4ade80;
+  background:    rgba(0,0,0,0.8);
+  padding:       1px 3px;
+  border-radius: 2px 0 0 0;
+}
+
+/* Info */
+.mapCardInfo {
+  flex:           1;
+  min-width:      0;
+  display:        flex;
+  flex-direction: column;
+  gap:            1px;
+}
+.mapCardName {
+  font-size:     0.84rem;
+  font-weight:   600;
+  color:         var(--color-text, var(--color-text));
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+}
+.mapCardMeta {
+  font-size: 0.7rem;
+  color:     var(--color-text-secondary, #777);
+}
+
+/* Acciones card */
+.mapCardActions {
+  display:     flex;
+  align-items: center;
+  gap:         3px;
+  flex-shrink: 0;
+}
+
+.actionBtnActivate {
+  background:    none;
+  border:        1px solid rgba(124,58,237,0.3);
+  color:         var(--color-secondary-text);
+  cursor:        pointer;
+  font-size:     0.7rem;
+  width:         26px;
+  height:        26px;
+  border-radius: 5px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.12s, border-color 0.12s;
+}
+.actionBtnActivate:hover:not(:disabled) {
+  background:  rgba(124,58,237,0.18);
+  border-color: rgba(124,58,237,0.55);
+}
+.actionBtnActivate:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.actionBtnEdit {
+  background:    none;
+  border:        1px solid rgba(96,165,250,0.2);
+  color:         #93c5fd;
+  cursor:        pointer;
+  font-size:     0.78rem;
+  width:         26px;
+  height:        26px;
+  border-radius: 5px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.12s, border-color 0.12s;
+}
+.actionBtnEdit:hover {
+  background:   rgba(96,165,250,0.1);
+  border-color: rgba(96,165,250,0.45);
+}
+
+.actionBtnDelete {
+  background:    none;
+  border:        1px solid transparent;
+  color:         var(--color-text-secondary, #777);
+  cursor:        pointer;
+  font-size:     0.8rem;
+  width:         26px;
+  height:        26px;
+  border-radius: 5px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.12s, border-color 0.12s, color 0.12s;
+}
+.actionBtnDelete:hover:not(:disabled) {
+  background:   rgba(239,68,68,0.1);
+  border-color: rgba(239,68,68,0.3);
+  color:        #f87171;
+}
+.actionBtnDelete:disabled { opacity: 0.2; cursor: not-allowed; }
+
+.confirmRow {
+  display:     flex;
+  align-items: center;
+  gap:         3px;
+}
+.confirmYes {
+  background:    rgba(239,68,68,0.18);
+  border:        none;
+  color:         #f87171;
+  cursor:        pointer;
+  font-size:     0.75rem;
+  font-weight:   700;
+  width:         24px;
+  height:        24px;
+  border-radius: 5px;
+  transition:    background 0.12s;
+}
+.confirmYes:hover { background: rgba(239,68,68,0.32); }
+.confirmNo {
+  background:    var(--color-hover);
+  border:        none;
+  color:         #aaa;
+  cursor:        pointer;
+  font-size:     0.75rem;
+  width:         24px;
+  height:        24px;
+  border-radius: 5px;
+  transition:    background 0.12s;
+}
+.confirmNo:hover { background: var(--color-border-strong); }
+
+/* ─────────────────────────────────────────────────────────────
+   VISTA: EDITAR MAPA
+   ───────────────────────────────────────────────────────────── */
+.editView {
+  display:        flex;
+  flex-direction: column;
+  max-height:     calc(100vh - 120px);
+  overflow-y:     auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.editWarning {
+  display:     flex;
+  align-items: flex-start;
+  gap:         6px;
+  padding:     8px 14px;
+  background:  rgba(251,146,60,0.08);
+  border-bottom: 1px solid rgba(251,146,60,0.15);
+  font-size:   0.74rem;
+  color:       #fb923c;
+  line-height: 1.4;
+}
+
+/* Toolbar vertical de herramientas dentro del panel de edición */
+.editToolbar {
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+  padding:        6px;
+  border-bottom:  1px solid var(--color-border, var(--color-hover));
+}
+
+.editTool {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  padding:       7px 10px;
+  border-radius: 6px;
+  border:        1px solid transparent;
+  background:    transparent;
+  cursor:        pointer;
+  text-align:    left;
+  width:         100%;
+  transition:    background 0.12s, border-color 0.12s;
+}
+.editTool:hover {
+  background:  var(--color-hover, var(--toolbar-btn-bg));
+  border-color: var(--color-border, var(--color-hover));
+}
+.editToolActive {
+  background:   rgba(124,58,237,0.12) !important;
+  border-color: rgba(124,58,237,0.28) !important;
+}
+
+.editToolIcon {
+  font-size:   1rem;
+  width:       20px;
+  text-align:  center;
+  flex-shrink: 0;
+}
+
+.editToolLabel {
+  font-size:  0.8rem;
+  color:      var(--color-text, var(--color-text));
+  font-weight: 500;
+}
+.editToolActive .editToolLabel { color: var(--color-secondary-text); }
+
+/* Formulario dentro de editView */
+.editForm {
+  display:        flex;
+  flex-direction: column;
+  gap:            10px;
+  padding:        12px 14px;
+}
+
+.editField {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+}
+
+.editLabel {
+  font-size:     0.72rem;
+  font-weight:   600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color:         var(--color-text-secondary, #888);
+}
+
+.editInput {
+  width:         100%;
+  background:    var(--color-surface, var(--toolbar-btn-bg));
+  border:        1px solid var(--color-border, var(--color-border-strong));
+  border-radius: 6px;
+  padding:       6px 10px;
+  font-size:     0.84rem;
+  color:         var(--color-text, var(--color-text));
+  outline:       none;
+  transition:    border-color 0.12s;
+  box-sizing:    border-box;
+}
+.editInput:focus { border-color: var(--color-primary, var(--color-secondary)); }
+.inputError      { border-color: #f87171 !important; }
+
+.editRow {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   8px;
+}
+
+.editActions {
+  display:         flex;
+  justify-content: flex-end;
+  gap:             6px;
+  margin-top:      4px;
+}
+
+.saveBtn {
+  background:    var(--color-primary, var(--color-secondary));
+  border:        none;
+  color:         #fff;
+  cursor:        pointer;
+  font-size:     0.8rem;
+  font-weight:   600;
+  padding:       6px 14px;
+  border-radius: 6px;
+  transition:    background 0.12s;
+}
+.saveBtn:hover:not(:disabled) { background: var(--color-primary-hover, #6d28d9); }
+.saveBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cancelBtn {
+  background:    transparent;
+  border:        1px solid var(--color-border, var(--color-border-strong));
+  color:         var(--color-text-secondary, #aaa);
+  cursor:        pointer;
+  font-size:     0.8rem;
+  padding:       6px 12px;
+  border-radius: 6px;
+  transition:    background 0.12s;
+}
+.cancelBtn:hover { background: var(--color-hover); }
+
+.errorText {
+  font-size: 0.72rem;
+  color:     #f87171;
+  margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   VISTA: CREAR MAPA
+   ───────────────────────────────────────────────────────────── */
+.createView {
+  display:        flex;
+  flex-direction: column;
+  max-height:     calc(100vh - 120px);
+  overflow-y:     auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Zona drag&drop de imagen */
+.imgDropZone {
+  position:        relative;
+  margin:          10px 12px 0;
+  border:          2px dashed var(--color-border-strong);
+  border-radius:   8px;
+  overflow:        hidden;
+  height:          120px;
+  cursor:          pointer;
+  transition:      border-color 0.15s, background 0.15s;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+}
+.imgDropZone:hover,
+.imgDropZoneActive {
+  border-color: var(--color-secondary-border);
+  background:   rgba(124,58,237,0.05);
+}
+
+.imgDropPlaceholder {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            4px;
+  padding:        12px;
+  pointer-events: none;
+}
+.imgDropIcon { font-size: 1.8rem; opacity: 0.35; }
+.imgDropText {
+  font-size:  0.8rem;
+  color:      var(--color-text-secondary, #aaa);
+  text-align: center;
+}
+.imgDropSub {
+  font-size: 0.68rem;
+  color:     var(--color-text-secondary, #666);
+}
+
+.imgPreview {
+  width:      100%;
+  height:     100%;
+  object-fit: cover;
+  display:    block;
+}
+
+.fileHidden {
+  position: absolute;
+  inset:    0;
+  opacity:  0;
+  width:    100%;
+  height:   100%;
+  cursor:   pointer;
+}
+
+.removeImgBtn {
+  background:  transparent;
+  border:      none;
+  color:       #f87171;
+  cursor:      pointer;
+  font-size:   0.72rem;
+  padding:     3px 12px;
+  text-align:  right;
+  display:     block;
+  margin-left: auto;
+  margin-right: 12px;
+  margin-top:  4px;
+  text-decoration: underline;
+}
+
+.createForm {
+  display:        flex;
+  flex-direction: column;
+  gap:            10px;
+  padding:        10px 12px 14px;
+}
+
+.checkLabel {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  font-size:   0.8rem;
+  color:       var(--color-text-secondary, #aaa);
+  cursor:      pointer;
+}
+.checkLabel input {
+  accent-color: var(--color-primary, var(--color-secondary));
+  width:        14px;
+  height:       14px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SIDEBAR TOOLBAR DE EDICIÓN (MapEditToolbar — renderizado en TablePage)
+   Panel vertical izquierdo sobre el canvas
+   ───────────────────────────────────────────────────────────── */
+.sidebarToolbar {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  padding: 12px 10px;
+
+  width: 72px;
+  height: fit-content;
+
+  background: rgba(10, 10, 18, 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.45),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+
+  animation: slideRight 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes slideRight {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+.sidebarHeader {
+  display:       flex;
+  align-items:   center;
+  justify-content: space-between;
+  padding:       12px 12px 10px;
+  border-bottom: 1px solid var(--color-border, var(--color-border));
+  flex-shrink:   0;
+}
+
+.sidebarTitle {
+  font-size:     0.72rem;
+  font-weight:   700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color:         var(--color-text-secondary, #888);
+}
+
+.sidebarClose {
+  position: absolute;
+
+  top: -12px;
+  right: -12px;
+
+  z-index: 999;
+
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+
+  background: rgba(18,18,28,0.98);
+
+  border: 1px solid var(--color-border);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+.sidebarClose:hover {
+  background: var(--color-hover);
+  color:      var(--color-text);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SIDEBAR TOOLBAR MODERNO
+   ───────────────────────────────────────────────────────────── */
+
+.sidebarToolbar {
+  position: absolute;
+
+  overflow: visible;
+
+  left: 12px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  z-index: 100;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 0;
+
+  width: auto;
+  height: auto;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  backdrop-filter: none;
+  box-shadow: none;
+
+  animation: slideRight 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(-20px) translateY(-50%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) translateY(-50%);
+    opacity: 1;
+  }
+}
+
+/* Header oculto */
+.sidebarHeader {
+  display: none;
+}
+
+/* Botones */
+
+.sidebarTool {
+  position: relative;
+
+  width: 60px;
+  height: 60px;
+
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 20px;
+
+  border: 1px solid var(--color-hover);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20,20,30,0.92),
+      rgba(10,10,20,0.92)
+    );
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.03);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.14s ease,
+    background 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+/* Hover */
+
+.sidebarTool:hover {
+  transform: translateY(-2px);
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-border),
+      rgba(255,255,255,0.03)
+    );
+
+  border-color: var(--color-border);
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.35),
+    0 0 14px rgba(124,58,237,0.16);
+}
+
+/* Estado activo */
+
+.sidebarToolActive {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(124,58,237,0.35),
+      rgba(124,58,237,0.18)
+    ) !important;
+
+  border-color:
+    rgba(167,139,250,0.45) !important;
+
+  box-shadow:
+    0 0 18px rgba(124,58,237,0.35),
+    inset 0 0 10px var(--color-hover);
+}
+
+/* Iconos */
+
+.sidebarToolIcon {
+  font-size: 1.55rem;
+  line-height: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  filter: drop-shadow(0 0 6px var(--color-border));
+}
+
+/* Tooltip moderno */
+
+.sidebarTool::after {
+  content: attr(title);
+
+  position: absolute;
+
+  left: calc(100% + 12px);
+  top: 50%;
+
+  transform:
+    translateY(-50%)
+    translateX(-6px);
+
+  opacity: 0;
+  pointer-events: none;
+
+  white-space: nowrap;
+
+  padding: 10px 14px;
+
+  border-radius: 12px;
+
+  background:
+    rgba(10,10,20,0.96);
+
+  border:
+    1px solid var(--color-hover);
+
+  color: #f5f5f5;
+
+  font-size: 0.92rem;
+  font-weight: 600;
+
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.35);
+
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+
+  z-index: 999;
+}
+
+.sidebarTool:hover::after {
+  opacity: 1;
+
+  transform:
+    translateY(-50%)
+    translateX(0);
+}
+/* ── Panel de calibración de grilla ─────────────────────────── */
+.calibPanel {
+  margin:        8px 10px;
+  padding:       10px;
+  background:    rgba(96,165,250,0.08);
+  border:        1px solid rgba(96,165,250,0.25);
+  border-radius: 8px;
+}
+
+.calibHint {
+  font-size:   0.78rem;
+  color:       var(--text-secondary, #aaa);
+  line-height: 1.5;
+  margin:      0;
+}
+
+.calibHint strong {
+  color: #60a5fa;
+}
+
+.calibResult {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+}
+
+.calibResultTitle {
+  font-size:      0.7rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:          #60a5fa;
+}
+
+.calibResultRow {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  font-size:       0.82rem;
+  color:           var(--text-secondary, #aaa);
+}
+
+.calibResultRow strong {
+  color:       var(--text-primary, var(--color-text));
+  font-weight: 600;
+}
+
+.calibRetry {
+  margin-top:    6px;
+  background:    transparent;
+  border:        1px solid rgba(96,165,250,0.3);
+  border-radius: 6px;
+  color:         #60a5fa;
+  font-size:     0.78rem;
+  padding:       5px 8px;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+
+.calibRetry:hover {
+  background: rgba(96,165,250,0.1);
+}
+
+/* ── Popover de ajuste de grilla ─────────────────────────────── */
+.gridPopover {
+  position:       absolute;
+  left:           calc(100% + 12px);
+  top:            0;
+  z-index:        200;
+
+  width:          220px;
+
+  display:        flex;
+  flex-direction: column;
+  gap:            0;
+
+  background:     var(--color-surface);
+  border:         1px solid var(--toolbar-btn-hover);
+  border-radius:  14px;
+  box-shadow:     var(--shadow-md);
+  backdrop-filter: blur(16px);
+  overflow:       hidden;
+
+  animation: popIn 0.16s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateX(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)    scale(1); }
+}
+
+.gridPopoverHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         10px 12px 8px;
+  border-bottom:   1px solid var(--color-hover);
+  font-size:       0.78rem;
+  font-weight:     700;
+  text-transform:  uppercase;
+  letter-spacing:  0.06em;
+  color:           var(--color-text-secondary, #888);
+}
+
+.gridPopoverClose {
+  background:    none;
+  border:        none;
+  color:         var(--color-text-secondary, #888);
+  cursor:        pointer;
+  font-size:     0.75rem;
+  width:         20px;
+  height:        20px;
+  border-radius: 5px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    color 0.12s, background 0.12s;
+}
+.gridPopoverClose:hover {
+  color:       var(--color-text);
+  background:  var(--color-hover);
+}
+
+.gridSection {
+  padding:       10px 12px;
+  border-bottom: 1px solid var(--color-hover);
+  display:       flex;
+  flex-direction: column;
+  gap:           7px;
+}
+.gridSection:last-of-type { border-bottom: none; }
+
+.gridSectionLabel {
+  font-size:      0.68rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--color-text-secondary, #777);
+}
+
+/* Spinner de columnas */
+.gridSpinnerRow {
+  display:        flex;
+  flex-direction: column;
+  gap:            5px;
+}
+
+.gridSpinnerLabel {
+  font-size: 0.78rem;
+  color:     var(--color-text, var(--color-text));
+}
+
+.gridSpinnerCtrl {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.gridSpinnerCtrl button {
+  width:         28px;
+  height:        28px;
+  border-radius: 7px;
+  border:        1px solid var(--color-border-strong);
+  background:    var(--toolbar-btn-bg);
+  color:         var(--color-text);
+  font-size:     1rem;
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.12s;
+  flex-shrink:   0;
+}
+.gridSpinnerCtrl button:hover { background: var(--toolbar-btn-hover); }
+
+.gridSpinnerInput {
+  flex:          1;
+  background:    var(--color-hover);
+  border:        1px solid var(--color-border-strong);
+  border-radius: 7px;
+  color:         var(--color-text);
+  font-size:     0.88rem;
+  text-align:    center;
+  padding:       4px 0;
+  min-width:     0;
+}
+.gridSpinnerInput:focus {
+  outline:      none;
+  border-color: var(--color-secondary-border);
+}
+
+.gridSpinnerSub {
+  font-size: 0.7rem;
+  color:     var(--color-text-secondary, #777);
+}
+
+/* Calibración por drag */
+.gridHint {
+  font-size:   0.75rem;
+  color:       var(--color-text-secondary, #999);
+  line-height: 1.45;
+  margin:      0;
+}
+.gridHint strong { color: #60a5fa; }
+
+.gridCalibDone {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  font-size:       0.78rem;
+  color:           #4ade80;
+  font-weight:     600;
+}
+
+.gridRetry {
+  background:    none;
+  border:        1px solid var(--color-border-strong);
+  border-radius: 6px;
+  color:         var(--color-text-secondary, #888);
+  font-size:     0.85rem;
+  padding:       2px 7px;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.gridRetry:hover { background: var(--color-hover); }
+
+/* Ajustar a imagen */
+.gridActionBtn {
+  background:    rgba(96,165,250,0.1);
+  border:        1px solid rgba(96,165,250,0.25);
+  border-radius: 7px;
+  color:         #60a5fa;
+  font-size:     0.78rem;
+  padding:       6px 10px;
+  cursor:        pointer;
+  text-align:    left;
+  transition:    background 0.12s;
+  width:         100%;
+}
+.gridActionBtn:hover { background: rgba(96,165,250,0.18); }
+
+/* Acciones finales */
+.gridActions {
+  display: flex;
+  gap:     6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-hover);
+}
+
+.gridResetBtn {
+  flex:          1;
+  background:    transparent;
+  border:        1px solid var(--color-border-strong);
+  border-radius: 7px;
+  color:         var(--color-text-secondary, #888);
+  font-size:     0.75rem;
+  padding:       6px 0;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.gridResetBtn:hover { background: var(--color-hover); }
+
+.gridSaveBtn {
+  flex:          1.5;
+  background:    var(--color-secondary-dim);
+  border:        1px solid var(--color-secondary-border);
+  border-radius: 7px;
+  color:         var(--color-secondary-text);
+  font-size:     0.75rem;
+  font-weight:   600;
+  padding:       6px 0;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.gridSaveBtn:hover { background: var(--color-secondary-border); }
+
+/* ── Tabs de método de grilla ──────────────────────────────── */
+.gridMethodTabs {
+  display:       flex;
+  gap:           2px;
+  padding:       6px 10px;
+  border-bottom: 1px solid var(--color-hover);
+}
+
+.gridMethodTab {
+  flex:          1;
+  background:    transparent;
+  border:        1px solid var(--color-border);
+  border-radius: 6px;
+  color:         var(--color-text-secondary, #888);
+  font-size:     0.7rem;
+  padding:       5px 0;
+  cursor:        pointer;
+  transition:    all 0.12s;
+}
+.gridMethodTab:hover {
+  background: var(--color-hover);
+  color:      var(--color-text);
+}
+.gridMethodTabActive {
+  background:   var(--color-secondary-dim);
+  border-color: var(--color-secondary-border);
+  color:        var(--color-secondary-text);
+  font-weight:  600;
+}
+
+/* ── Botón Aplicar ─────────────────────────────────────────── */
+.gridApplyBtn {
+  flex:          1;
+  background:    rgba(96,165,250,0.15);
+  border:        1px solid rgba(96,165,250,0.35);
+  border-radius: 7px;
+  color:         #60a5fa;
+  font-size:     0.75rem;
+  font-weight:   600;
+  padding:       6px 0;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.gridApplyBtn:hover { background: rgba(96,165,250,0.28); }
+
+/* ── Toggle mover imagen ─────────────────────────────────────── */
+.gridMoveRow {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+.gridToggleBtn {
+  background:    var(--color-hover);
+  border:        1px solid var(--color-border-strong);
+  border-radius: 6px;
+  color:         var(--color-text-secondary, #888);
+  font-size:     0.7rem;
+  font-weight:   700;
+  padding:       3px 10px;
+  cursor:        pointer;
+  transition:    all 0.12s;
+  letter-spacing: 0.05em;
+}
+.gridToggleBtnOn {
+  background:   rgba(96,165,250,0.2);
+  border-color: rgba(96,165,250,0.4);
+  color:        #60a5fa;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT TOOL PANEL — estilos del panel de luces
+   Reutiliza .wallPopover, .wallSectionTabs, .wallToolBtn, etc.
+   Agrega solo lo específico de luces.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Botón sidebar con acento dorado para luces */
+.sidebarToolLight.sidebarToolActive {
+  background:   rgba(251,191,36,0.15);
+  border-color: rgba(251,191,36,0.4);
+  color:        #fbbf24;
+}
+.sidebarToolLight:hover {
+  background:   rgba(251,191,36,0.08);
+  border-color: rgba(251,191,36,0.2);
+}
+
+/* ── Lista de luces en pestaña Herramientas ───────────────────── */
+.lightList {
+  display:        flex;
+  flex-direction: column;
+  gap:            3px;
+  margin-top:     8px;
+}
+
+.lightListHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   4px;
+}
+
+.lightAddBtn {
+  width:           22px;
+  height:          22px;
+  border-radius:   50%;
+  border:          1px solid var(--color-border);
+  background:      var(--toolbar-btn-bg);
+  color:           var(--color-text-secondary);
+  font-size:       14px;
+  line-height:     1;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      background var(--transition-fast), color var(--transition-fast);
+}
+.lightAddBtn:hover {
+  background: var(--color-primary-dim);
+  color:      var(--color-primary-text);
+  border-color: var(--color-primary-border);
+}
+
+.lightItem {
+  display:       flex;
+  align-items:   center;
+  gap:           7px;
+  padding:       5px 8px;
+  border-radius: var(--border-radius-sm);
+  border:        1px solid var(--color-border-subtle);
+  cursor:        pointer;
+  transition:    background var(--transition-fast), border-color var(--transition-fast);
+}
+.lightItem:hover { background: var(--color-hover); }
+
+.lightItemSelected {
+  background:   var(--color-primary-dim);
+  border-color: var(--color-primary-border);
+}
+
+.lightItemDot {
+  width:         8px;
+  height:        8px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  border:        1px solid rgba(255,255,255,0.15);
+}
+
+.lightItemName {
+  flex:      1;
+  font-size: 0.8rem;
+  color:     var(--color-text);
+  white-space: nowrap;
+  overflow:  hidden;
+  text-overflow: ellipsis;
+}
+
+.lightItemType {
+  font-size:  0.68rem;
+  color:      var(--color-text-muted);
+  font-style: italic;
+}
+
+.lightItemGmBadge {
+  font-size:     0.65rem;
+  padding:       1px 4px;
+  border-radius: 3px;
+  background:    var(--color-secondary-dim);
+  border:        1px solid var(--color-secondary-border);
+  color:         var(--color-secondary-text);
+  font-weight:   700;
+}
+
+/* ── Props de luz ─────────────────────────────────────────────── */
+.lightProps {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+}
+
+.lightPropsSection {
+  display:        flex;
+  flex-direction: column;
+  gap:            5px;
+  padding:        8px;
+  border-radius:  var(--border-radius-sm);
+  background:     var(--color-surface-elevated);
+  border:         1px solid var(--color-border-subtle);
+}
+
+.lightPropsSectionLabel {
+  font-size:      0.68rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--color-text-muted);
+  margin-bottom:  2px;
+}
+
+.lightPropRow {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+
+.lightPropLabel {
+  font-size:  0.78rem;
+  color:      var(--color-text-secondary);
+  min-width:  70px;
+  flex-shrink: 0;
+}
+
+.lightPropControl {
+  flex:        1;
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  min-width:   0;
+}
+
+.lightPropValue {
+  font-size:   0.75rem;
+  color:       var(--color-text);
+  font-family: var(--font-mono);
+  min-width:   38px;
+  text-align:  right;
+  flex-shrink: 0;
+}
+
+/* Slider de prop */
+.lightSlider {
+  flex:         1;
+  height:       3px;
+  appearance:   none;
+  -webkit-appearance: none;
+  border-radius: 2px;
+  background:   var(--color-border-strong);
+  outline:      none;
+  cursor:       pointer;
+  min-width:    0;
+}
+.lightSlider::-webkit-slider-thumb {
+  appearance:   none;
+  -webkit-appearance: none;
+  width:        12px;
+  height:       12px;
+  border-radius: 50%;
+  background:   var(--color-primary);
+  border:       2px solid var(--color-bg);
+  box-shadow:   0 0 4px var(--color-primary-dim);
+  cursor:       pointer;
+}
+.lightSlider::-moz-range-thumb {
+  width:        12px;
+  height:       12px;
+  border-radius: 50%;
+  background:   var(--color-primary);
+  border:       2px solid var(--color-bg);
+  cursor:       pointer;
+}
+
+/* Input de color */
+.lightColorInput {
+  appearance:   none;
+  -webkit-appearance: none;
+  width:        28px;
+  height:       24px;
+  border-radius: var(--border-radius-sm);
+  border:       1px solid var(--color-border);
+  background:   none;
+  cursor:       pointer;
+  padding:      1px;
+  overflow:     hidden;
+  flex-shrink:  0;
+}
+.lightColorInput::-webkit-color-swatch-wrapper { padding: 0; }
+.lightColorInput::-webkit-color-swatch {
+  border:        none;
+  border-radius: 3px;
+}
+
+/* Select de falloff */
+.lightSelect {
+  flex:          1;
+  padding:       3px 6px;
+  border-radius: var(--border-radius-sm);
+  border:        1px solid var(--color-border);
+  background:    var(--color-surface-elevated);
+  color:         var(--color-text);
+  font-size:     0.78rem;
+  cursor:        pointer;
+  outline:       none;
+}
+.lightSelect:focus {
+  border-color: var(--color-primary-border);
+}
+
+/* Botones de tipo / animación inline */
+.lightTypeRow {
+  display:  flex;
+  gap:      4px;
+  flex-wrap: wrap;
+}
+
+.lightTypeBtn {
+  font-size:     0.72rem;
+  padding:       3px 8px;
+  border-radius: var(--border-radius-sm);
+  border:        1px solid var(--color-border);
+  background:    var(--toolbar-btn-bg);
+  color:         var(--color-text-secondary);
+  cursor:        pointer;
+  white-space:   nowrap;
+  transition:    background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.lightTypeBtn:hover {
+  background:   var(--color-hover);
+  color:        var(--color-text);
+}
+.lightTypeBtnActive {
+  background:   var(--color-primary-dim);
+  border-color: var(--color-primary-border);
+  color:        var(--color-primary-text);
+}
+
+/* Presets row */
+.lightPresetRow {
+  display:  flex;
+  gap:      4px;
+  flex-wrap: wrap;
+}
+
+.lightPresetBtn {
+  font-size:     0.9rem;
+  width:         30px;
+  height:        28px;
+  border-radius: var(--border-radius-sm);
+  border:        1px solid var(--color-border);
+  background:    var(--toolbar-btn-bg);
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.lightPresetBtn:hover {
+  background:   var(--color-hover);
+  border-color: var(--color-border-strong);
+}
+.lightPresetBtnActive {
+  background:   var(--color-primary-dim);
+  border-color: var(--color-primary-border);
+  box-shadow:   0 0 6px var(--color-primary-dim);
+}
+
+/* Botón eliminar luz */
+.lightDeleteBtn {
+  width:         100%;
+  margin-top:    8px;
+  padding:       7px;
+  border-radius: var(--border-radius-sm);
+  border:        1px solid var(--toolbar-btn-danger-border);
+  background:    var(--toolbar-btn-danger-bg);
+  color:         var(--toolbar-btn-danger-color);
+  font-size:     0.8rem;
+  cursor:        pointer;
+  transition:    background var(--transition-fast);
+}
+.lightDeleteBtn:hover {
+  background: var(--toolbar-btn-danger-hover);
+}
+
+/* ── Botón sidebar región ─────────────────────────────────────── */
+.sidebarToolRegion:hover {
+  background:   rgba(124,58,237,0.08);
+  border-color: rgba(124,58,237,0.2);
+}
+.sidebarToolRegion.sidebarToolActive,
+.sidebarToolRegion[data-active="true"] {
+  background:   rgba(124,58,237,0.2);
+  border-color: rgba(124,58,237,0.5);
+  color:        #c084fc;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   VISTA: MOVER PARTY A MAPA / SALA DE ESPERA
+   ───────────────────────────────────────────────────────────── */
+.transferView {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 120px);
+  overflow: hidden;
+}
+
+.transferBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.transferHint {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, rgba(255,255,255,0.12));
+  background: var(--color-secondary-dim, rgba(255,255,255,0.05));
+  color: var(--color-text-secondary, #aaa);
+  font-size: 0.76rem;
+  line-height: 1.35;
+}
+
+.transferLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 8px;
+  color: var(--color-text-secondary, #aaa);
+  font-size: 0.82rem;
+}
+
+.transferLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-secondary, #aaa);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.transferSelect,
+.transferInput {
+  width: 100%;
+  min-height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border, rgba(255,255,255,0.12));
+  background: var(--color-surface-elevated, #181824);
+  color: var(--color-text, #eee);
+  padding: 7px 9px;
+  font-size: 0.84rem;
+}
+
+.transferQuickActions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.transferSecondaryBtn {
+  border: 1px solid var(--color-border, rgba(255,255,255,0.12));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text, #eee);
+  cursor: pointer;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.78rem;
+  transition: background 0.12s, border-color 0.12s;
+}
+.transferSecondaryBtn:hover:not(:disabled) {
+  background: var(--color-hover, rgba(255,255,255,0.08));
+}
+.transferSecondaryBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.transferRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.transferField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.transferSummary {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.18);
+  color: var(--color-text-secondary, #aaa);
+  font-size: 0.76rem;
+}
+
+.transferActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-border, rgba(255,255,255,0.12));
+  flex-shrink: 0;
+}

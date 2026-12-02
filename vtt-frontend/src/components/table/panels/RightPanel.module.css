@@ -1,0 +1,810 @@
+/* ── src/components/table/RightPanel.module.css ─────────────── */
+
+/* ── Panel contenedor ────────────────────────────────────────── */
+.panel {
+  display:        flex;
+  flex-direction: column;
+  height:         100%;
+  min-height:     0;      /* clave para que flex-children puedan hacer scroll */
+  background:     var(--bg-panel, rgba(14,14,24,0.97));
+  border-left:    1px solid var(--color-border, rgba(255,255,255,0.08));
+  overflow:       hidden;
+}
+
+/* ── Tabs ────────────────────────────────────────────────────── */
+.tabs {
+  display:       flex;
+  align-items:   stretch;
+  border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.08));
+  flex-shrink:   0;
+  background:    rgba(0,0,0,0.2);
+}
+
+.tab {
+  flex:           1;
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  gap:            5px;
+  padding:        10px 6px;
+  background:     transparent;
+  border:         none;
+  border-bottom:  2px solid transparent;
+  color:          var(--text-muted, #666);
+  font-size:      0.78rem;
+  font-weight:    600;
+  letter-spacing: 0.04em;
+  cursor:         pointer;
+  transition:     color 0.15s, border-color 0.15s, background 0.15s;
+  white-space:    nowrap;
+}
+.tab:hover {
+  color:      var(--text-secondary, #aaa);
+  background: rgba(255,255,255,0.03);
+}
+.tabActive {
+  color:             var(--gold-default, #f0c040) !important;
+  border-bottom-color: var(--gold-default, #f0c040) !important;
+  background:        rgba(240,192,64,0.04) !important;
+}
+
+/* Tab de dados: más angosta, solo icono */
+.tabDados {
+  flex:       0 0 42px;
+  padding:    10px 0;
+  font-size:  1rem;
+}
+.tabDadosIcon { font-size: 1rem; line-height: 1; }
+
+.tabIcon  { font-size: 0.88rem; line-height: 1; }
+.tabLabel { font-size: 0.75rem; }
+
+/* ── Contenido de tab ────────────────────────────────────────── */
+.tabContent {
+  display:        flex;
+  flex-direction: column;
+  flex:           1;
+  overflow:       hidden;
+  min-height:     0;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CHAT TAB
+   ══════════════════════════════════════════════════════════════ */
+.messages {
+  flex:           1;
+  overflow-y:     auto;
+  overflow-x:     hidden;
+  padding:        8px 10px;
+  display:        flex;
+  flex-direction: column;
+  gap:            2px;
+  min-height:     0;
+  max-height:     100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.messages::-webkit-scrollbar       { width: 4px; }
+.messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.loadMore {
+  align-self:    center;
+  background:    transparent;
+  border:        1px solid rgba(255,255,255,0.1);
+  color:         var(--text-muted, #666);
+  font-size:     0.72rem;
+  padding:       3px 10px;
+  border-radius: 12px;
+  cursor:        pointer;
+  margin-bottom: 6px;
+  transition:    all 0.12s;
+}
+.loadMore:hover { color: #e8e8f0; border-color: rgba(255,255,255,0.2); }
+
+.msg {
+  display:        flex;
+  flex-direction: column;
+  gap:            1px;
+  padding:        5px 8px;
+  border-radius:  6px;
+  transition:     background 0.1s;
+  flex-shrink: 0;
+}
+.msg:hover { background: rgba(255,255,255,0.02); }
+
+.msgHeader {
+  display:         flex;
+  align-items:     baseline;
+  justify-content: space-between;
+  gap:             6px;
+}
+.msgSender  { font-size:0.77rem; font-weight:700; color:var(--gold-default,#f0c040); flex-shrink:0; }
+.msgTime    { font-size:0.67rem; color:var(--text-muted,#555); font-family:monospace; flex-shrink:0; }
+.msgContent { font-size:0.82rem; color:var(--text-secondary,#ccc); line-height:1.45; word-break:break-word; }
+
+.msg_system .msgSender  { color: var(--text-muted,#666); }
+.msg_system .msgContent { color: var(--text-muted,#666); font-style:italic; font-size:0.76rem; }
+.msg_whisper { background:rgba(96,165,250,0.04); border-left:2px solid rgba(96,165,250,0.3); }
+.msg_emote .msgContent  { color:#c4b5fd; font-style:italic; }
+.msg_ic .msgContent     { color:var(--gold-default,#f0c040); }
+
+.inputArea {
+  display:     flex;
+  gap:         6px;
+  padding:     8px 10px 6px;
+  border-top:  1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+.input {
+  flex:          1;
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-radius: 7px;
+  padding:       6px 10px;
+  font-size:     0.82rem;
+  color:         var(--text-primary,#e8e8f0);
+  outline:       none;
+  transition:    border-color 0.12s;
+}
+.input:focus        { border-color: rgba(240,192,64,0.3); }
+.input::placeholder { color: var(--text-muted,#555); }
+
+.sendBtn {
+  background:    rgba(240,192,64,0.1);
+  border:        1px solid rgba(240,192,64,0.2);
+  color:         var(--gold-default,#f0c040);
+  border-radius: 7px;
+  width:         32px;
+  height:        32px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  cursor:        pointer;
+  font-size:     0.8rem;
+  transition:    all 0.12s;
+  flex-shrink:   0;
+}
+.sendBtn:hover { background: rgba(240,192,64,0.2); }
+
+.chatQuick {
+  display:     flex;
+  gap:         4px;
+  padding:     4px 10px 8px;
+  flex-shrink: 0;
+}
+.quickBtn {
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.07);
+  color:         var(--text-muted,#666);
+  border-radius: 6px;
+  width:         28px;
+  height:        28px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  cursor:        pointer;
+  font-size:     0.82rem;
+  transition:    all 0.12s;
+}
+.quickBtn:hover { color:#e8e8f0; background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.12); }
+
+/* ══════════════════════════════════════════════════════════════
+   NOTAS TAB
+   ══════════════════════════════════════════════════════════════ */
+
+/* Lista de notas */
+.notasList {
+  display:        flex;
+  flex-direction: column;
+  flex:           1;
+  overflow:       hidden;
+  min-height:     0;
+}
+
+.notasListHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         10px 12px 8px;
+  border-bottom:   1px solid rgba(255,255,255,0.06);
+  flex-shrink:     0;
+}
+.notasListTitle { font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted,#666); }
+.notasNewBtn {
+  background:    rgba(240,192,64,0.08);
+  border:        1px solid rgba(240,192,64,0.2);
+  color:         var(--gold-default,#f0c040);
+  border-radius: 6px;
+  padding:       3px 10px;
+  font-size:     0.75rem;
+  font-weight:   700;
+  cursor:        pointer;
+  transition:    all 0.12s;
+}
+.notasNewBtn:hover { background:rgba(240,192,64,0.15); }
+
+.notasEmpty {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  justify-content: center;
+  gap:            8px;
+  flex:           1;
+  padding:        24px 16px;
+  color:          var(--text-muted,#555);
+}
+.notasEmptyIcon { font-size:2rem; opacity:0.4; }
+.notasEmpty p   { margin:0; font-size:0.8rem; }
+.notasEmptyBtn  {
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.1);
+  color:         var(--text-secondary,#aaa);
+  border-radius: 7px;
+  padding:       5px 14px;
+  font-size:     0.78rem;
+  cursor:        pointer;
+  transition:    all 0.12s;
+}
+.notasEmptyBtn:hover { background:rgba(255,255,255,0.08); color:#e8e8f0; }
+
+.notasCards {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+  padding:        8px 10px;
+  overflow-y:     auto;
+  flex:           1;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.notasCards::-webkit-scrollbar       { width: 4px; }
+.notasCards::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+.notaCard {
+  background:    rgba(255,255,255,0.025);
+  border:        1px solid rgba(255,255,255,0.07);
+  border-radius: 8px;
+  padding:       9px 10px;
+  transition:    background 0.12s;
+}
+.notaCard:hover { background: rgba(255,255,255,0.04); }
+
+.notaCardHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             6px;
+  margin-bottom:   4px;
+}
+.notaCardTitulo {
+  font-size:     0.82rem;
+  font-weight:   700;
+  color:         var(--gold-default,#f0c040);
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+  flex:          1;
+}
+.notaCardActions { display:flex; gap:3px; flex-shrink:0; }
+.notaCardBtn {
+  background:    transparent;
+  border:        1px solid transparent;
+  color:         var(--text-muted,#666);
+  border-radius: 5px;
+  width:         24px;
+  height:        24px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  cursor:        pointer;
+  font-size:     0.8rem;
+  transition:    all 0.1s;
+}
+.notaCardBtn:hover          { color:#e8e8f0; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.1); }
+.notaCardBtnDanger:hover    { color:#f87171 !important; background:rgba(248,113,113,0.08) !important; border-color:rgba(248,113,113,0.2) !important; }
+
+.notaCardContenido {
+  margin:      0;
+  font-size:   0.78rem;
+  color:       var(--text-secondary,#aaa);
+  line-height: 1.5;
+  display:     -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow:    hidden;
+}
+
+/* Formulario edición/creación */
+.notasForm {
+  display:        flex;
+  flex-direction: column;
+  flex:           1;
+  gap:            8px;
+  padding:        10px;
+  overflow:       hidden;
+}
+.notasFormHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  flex-shrink:     0;
+}
+.notasFormTitle  { font-size:0.8rem; font-weight:700; color:var(--gold-default,#f0c040); }
+.notasFormCancel {
+  background:transparent; border:none; color:var(--text-muted,#666);
+  cursor:pointer; font-size:0.8rem; width:22px; height:22px;
+  border-radius:4px; display:flex; align-items:center; justify-content:center;
+}
+.notasFormCancel:hover { color:#e8e8f0; background:rgba(255,255,255,0.07); }
+
+.notasTituloInput {
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.1);
+  border-radius: 7px;
+  padding:       7px 10px;
+  font-size:     0.85rem;
+  font-weight:   600;
+  color:         var(--text-primary,#e8e8f0);
+  outline:       none;
+  transition:    border-color 0.12s;
+  flex-shrink:   0;
+}
+.notasTituloInput:focus        { border-color:rgba(240,192,64,0.35); }
+.notasTituloInput::placeholder { color:var(--text-muted,#444); }
+
+.notasContenidoArea {
+  flex:          1;
+  background:    rgba(255,255,255,0.03);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-radius: 7px;
+  padding:       9px 10px;
+  font-size:     0.81rem;
+  color:         var(--text-secondary,#ccc);
+  line-height:   1.55;
+  resize:        none;
+  outline:       none;
+  font-family:   inherit;
+  transition:    border-color 0.12s;
+  min-height:    0;
+}
+.notasContenidoArea:focus        { border-color:rgba(240,192,64,0.25); }
+.notasContenidoArea::placeholder { color:var(--text-muted,#444); }
+
+.notasFormActions {
+  display:         flex;
+  justify-content: flex-end;
+  gap:             8px;
+  flex-shrink:     0;
+}
+.notasCancelBtn {
+  background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--text-secondary,#aaa);
+  border-radius:7px; padding:6px 14px; font-size:0.78rem; cursor:pointer; transition:all 0.12s;
+}
+.notasCancelBtn:hover { background:rgba(255,255,255,0.05); }
+.notasSaveBtn {
+  background:rgba(240,192,64,0.1); border:1px solid rgba(240,192,64,0.3);
+  color:var(--gold-default,#f0c040); border-radius:7px; padding:6px 16px;
+  font-size:0.78rem; font-weight:700; cursor:pointer; transition:all 0.12s;
+}
+.notasSaveBtn:hover:not(:disabled) { background:rgba(240,192,64,0.2); }
+.notasSaveBtn:disabled { opacity:0.4; cursor:not-allowed; }
+
+/* ══════════════════════════════════════════════════════════════
+   DADOS TAB — rediseño visual
+   ══════════════════════════════════════════════════════════════ */
+.dadosWrapper {
+  flex:           1;
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;
+  padding:        12px 10px;
+  overflow-y:     auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.dadosWrapper::-webkit-scrollbar       { width: 4px; }
+.dadosWrapper::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* Resultado local inmediato */
+.lastResult {
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap:            3px;
+  padding:        8px 10px;
+  background:     rgba(255,255,255,0.03);
+  border:         1px solid rgba(255,255,255,0.08);
+  border-radius:  8px;
+}
+.lastResultExpr  { font-size:0.68rem; color:var(--text-muted,#555); font-family:monospace; }
+.lastResultTotal { font-size:1.8rem; font-weight:900; font-family:monospace; line-height:1; }
+.lastResultRolls { font-size:0.72rem; font-family:monospace; color:var(--text-muted,#555); }
+
+/* Fila por modo */
+.diceRow2 {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             8px;
+  padding:         10px 12px;
+  background:      rgba(255,255,255,0.03);
+  border:          1px solid rgba(255,255,255,0.07);
+  border-radius:   9px;
+  transition:      background 0.12s;
+}
+.diceRow2:hover { background: rgba(255,255,255,0.05); }
+
+.diceRow2Left {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  flex:        1;
+  min-width:   0;
+}
+
+.diceBullet2 {
+  width:         7px;
+  height:        7px;
+  border-radius: 50%;
+  flex-shrink:   0;
+}
+
+.diceModeName2 {
+  font-size:      0.76rem;
+  font-weight:    800;
+  letter-spacing: 0.07em;
+  color:          var(--text-primary, #e8e8f0);
+}
+
+.diceRow2Right {
+  display:     flex;
+  align-items: center;
+  gap:         5px;
+  flex-shrink: 0;
+}
+
+/* Spinner compacto */
+.spinner2 {
+  display:       flex;
+  align-items:   center;
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.09);
+  border-radius: 6px;
+  overflow:      hidden;
+  height:        28px;
+}
+.spinBtn2 {
+  width:       22px;
+  height:      100%;
+  background:  transparent;
+  border:      none;
+  color:       var(--text-secondary,#aaa);
+  font-size:   0.85rem;
+  cursor:      pointer;
+  display:     flex;
+  align-items: center;
+  justify-content: center;
+  transition:  background 0.1s, color 0.1s;
+}
+.spinBtn2:hover:not(:disabled) { background:rgba(255,255,255,0.07); color:#e8e8f0; }
+.spinBtn2:disabled { opacity:0.2; cursor:not-allowed; }
+.spinVal2 {
+  font-size:   0.78rem;
+  font-weight: 700;
+  font-family: monospace;
+  color:       var(--text-primary,#e8e8f0);
+  min-width:   28px;
+  text-align:  center;
+}
+
+/* Botón tirar — compacto, estilo dorado */
+.rollBtn2 {
+  background:    rgba(101,77,26,0.55);
+  border:        1px solid rgba(180,140,40,0.4);
+  border-radius: 7px;
+  width:         34px;
+  height:        34px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  cursor:        pointer;
+  font-size:     1.1rem;
+  line-height:   1;
+  transition:    all 0.12s;
+  flex-shrink:   0;
+  box-shadow:    0 1px 4px rgba(0,0,0,0.3);
+}
+.rollBtn2:hover  { background:rgba(120,90,20,0.68); border-color:rgba(220,170,50,0.55); transform:scale(1.07); }
+.rollBtn2:active { transform:scale(0.93); }
+
+/* Divisor entre modos y expresión libre */
+.dadosDivider {
+  height:     1px;
+  background: rgba(255,255,255,0.07);
+  margin:     2px 0;
+}
+
+/* Tirada libre */
+.freeRoll {
+  display:     flex;
+  gap:         8px;
+}
+.freeRollInput {
+  flex:          1;
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding:       9px 12px;
+  font-size:     0.8rem;
+  font-family:   monospace;
+  color:         var(--text-primary,#e8e8f0);
+  outline:       none;
+  transition:    border-color 0.12s;
+}
+.freeRollInput:focus        { border-color:rgba(240,192,64,0.35); }
+.freeRollInput::placeholder { color:var(--text-muted,#3a3a4a); font-family:inherit; }
+.freeRollBtn {
+  background:    rgba(101,77,26,0.55);
+  border:        1px solid rgba(180,140,40,0.4);
+  color:         var(--gold-default,#f0c040);
+  border-radius: 8px;
+  padding:       0 16px;
+  font-size:     0.82rem;
+  font-weight:   800;
+  cursor:        pointer;
+  white-space:   nowrap;
+  transition:    all 0.12s;
+}
+.freeRollBtn:hover { background:rgba(120,90,20,0.65); border-color:rgba(220,170,50,0.55); }
+
+/* Toggle privado */
+.privateToggle {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  font-size:   0.76rem;
+  color:       var(--text-muted,#666);
+  cursor:      pointer;
+}
+.privateToggle input { accent-color:var(--color-primary,#7c3aed); cursor:pointer; width:auto; }
+
+/* ══════════════════════════════════════════════════════════════
+   DICE ROLL MESSAGE — card visual en el chat
+   ══════════════════════════════════════════════════════════════ */
+
+.diceCard {
+  background:    rgba(255,255,255,0.03);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-left:   3px solid rgba(240,192,64,0.4);
+  border-radius: 8px;
+  overflow:      hidden;
+  margin:        2px 0;
+  transition: background 0.12s, transform 0.12s, border-color 0.12s;
+  flex-shrink: 0;
+}
+.diceCard:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-1px);
+  border-color: rgba(255,255,255,0.14);
+}
+
+/* Nombre del lanzador */
+.diceCardUser {
+  font-size:     0.7rem;
+  font-weight:   800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color:         var(--text-muted, #666);
+  padding:       6px 10px 0;
+}
+
+/* Cuerpo: expresión + dados */
+.diceCardBody {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  gap:             8px;
+  padding:         5px 10px 6px;
+}
+
+/* Etiqueta de expresión */
+.diceCardExpr {
+  font-size:   0.82rem;
+  font-weight: 700;
+  color:       var(--gold-default, #f0c040);
+  font-family: monospace;
+  flex:        1;
+  min-width:   0;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Contenedor de dados */
+.diceCardRolls {
+  display:     flex;
+  align-items: center;
+  gap:         5px;
+  flex-shrink: 0;
+}
+
+/* Dado principal (el que cuenta) */
+.diceMainBox {
+  background:    rgba(30,30,50,0.9);
+  border:        1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  width:         38px;
+  height:        38px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  box-shadow:    0 2px 8px rgba(0,0,0,0.4);
+}
+.diceMainVal {
+  font-size:   1.15rem;
+  font-weight: 800;
+  color:       #e8e8f0;
+  font-family: monospace;
+  line-height: 1;
+}
+
+/*Glow dinámico según crítico/fallo*/
+.diceCardCrit {
+  border-left-color: #22c55e;
+  box-shadow: 0 0 12px rgba(34,197,94,0.18);
+}
+
+.diceCardFail {
+  border-left-color: #ef4444;
+  box-shadow: 0 0 12px rgba(239,68,68,0.16);
+}
+
+/*Glow dinámico según crítico/fallo para el dado principal*/
+.diceMainCrit .diceMainVal {
+  color: #4ade80;
+  text-shadow: 0 0 8px rgba(74,222,128,0.45);
+}
+
+.diceMainFail .diceMainVal {
+  color: #f87171;
+  text-shadow: 0 0 8px rgba(248,113,113,0.35);
+}
+
+/* Dado alternativo (el descartado en ventaja/desventaja) */
+.diceAltBox {
+  position: relative;
+  background:    rgba(255,255,255,0.04);
+  border:        1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  width:         34px;
+  height:        34px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  opacity:       0.5;
+}
+.diceAltBox::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 1px;
+  background: rgba(255,255,255,0.25);
+  transform: rotate(-20deg);
+}
+.diceAltVal {
+  font-size:   1rem;
+  font-weight: 700;
+  color:       #aaa;
+  font-family: monospace;
+  line-height: 1;
+}
+
+/* Triángulo ventaja/desventaja */
+.diceTriangle {
+  font-size:  0.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Bonificador chip */
+.diceBonusChip {
+  font-size:   0.72rem;
+  font-weight: 700;
+  font-family: monospace;
+  color:       #60a5fa;
+  background:  rgba(96,165,250,0.1);
+  border:      1px solid rgba(96,165,250,0.2);
+  border-radius: 4px;
+  padding:     2px 5px;
+  line-height: 1;
+}
+
+/* Total final */
+.diceTotalBox {
+  position: relative;
+  overflow: hidden;
+  background:    rgba(240,192,64,0.12);
+  border:        1px solid rgba(240,192,64,0.3);
+  border-radius: 6px;
+  width:         42px;
+  height:        42px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  box-shadow:    0 0 10px rgba(240,192,64,0.1);
+}
+.diceTotalBox::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(240,192,64,0.18),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+.diceTotalVal {
+  font-size:   1.3rem;
+  font-weight: 900;
+  color:       var(--gold-default, #f0c040);
+  font-family: monospace;
+  line-height: 1;
+}
+
+/* Botón detalles */
+.diceDetails {
+  width:       100%;
+  background:  transparent;
+  border:      none;
+  border-top:  1px solid rgba(255,255,255,0.05);
+  color:       var(--text-muted, #555);
+  font-size:   0.68rem;
+  padding:     4px 10px;
+  text-align:  left;
+  cursor:      pointer;
+  transition:  color 0.1s, background 0.1s;
+  letter-spacing: 0.03em;
+}
+.diceDetails:hover { color: #aaa; background: rgba(255,255,255,0.03); }
+
+/* Panel expandido */
+.diceExpanded {
+  max-height: 180px;
+  overflow-y: auto;
+  padding:        6px 10px 8px;
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+  border-top:     1px solid rgba(255,255,255,0.04);
+  background:     rgba(0,0,0,0.15);
+}
+.diceExpanded::-webkit-scrollbar {
+  width: 6px;
+}
+.diceExpanded::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+}
+.diceExpandedRow {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     baseline;
+  gap:             8px;
+}
+.diceExpandedLabel {
+  font-size:     0.68rem;
+  font-weight:   700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color:         var(--text-muted, #555);
+  flex-shrink:   0;
+}
+.diceExpandedVal {
+  font-size:   0.75rem;
+  font-family: monospace;
+  color:       var(--text-secondary, #aaa);
+  text-align:  right;
+  word-break:  break-all;
+}

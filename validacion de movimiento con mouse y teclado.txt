@@ -1,0 +1,357 @@
+
+
+En una VTT el movimiento con teclado y con mouse NO deberían ser sistemas separados.
+Ambos deben pasar por el mismo motor de validación de movimiento.
+
+Porque si no:
+
+* el teclado bloquea correctamente,
+* pero el drag con mouse atraviesa paredes,
+* o produce desincronizaciones visuales,
+* o genera exploits.
+
+La forma correcta es que TODO movimiento sea tratado como:
+
+```text
+posición actual → posición objetivo
+```
+
+y el engine decida:
+
+* si puede pasar,
+* hasta dónde puede llegar,
+* qué colisiona,
+* qué bloquea.
+
+Entonces el punto 5 quedaría así:
+
+---
+
+# 5. Movimiento de tokens (teclado + mouse)
+
+Tu idea es correcta:
+las paredes deben bloquear movimiento.
+
+Pero NO hagas:
+
+```js
+if (collides) cancel
+```
+
+---
+
+# Hacé:
+
+## movement validation segment-based
+
+Cada vez que un token intenta moverse:
+
+```text
+posición actual -> nueva posición
+```
+
+el engine debe comprobar:
+
+* intersección con paredes,
+* puertas abiertas/cerradas,
+* ventanas,
+* colisiones parciales,
+* límites del mapa,
+* obstáculos futuros.
+
+---
+
+# IMPORTANTE:
+
+## Esto aplica TANTO para teclado como para mouse
+
+NO deben existir dos sistemas distintos de movimiento.
+
+---
+
+# Movimiento con teclado
+
+Cuando el usuario usa:
+
+* flechas,
+* WASD,
+* movimiento por grid,
+
+el sistema calcula:
+
+```text
+posición actual -> nueva posición
+```
+
+y valida el segmento completo antes de mover.
+
+---
+
+# Movimiento con mouse (drag)
+
+Cuando el jugador arrastra un token:
+
+* el cursor puede atravesar una pared,
+* PERO el token NO debe hacerlo.
+
+El token debe detenerse exactamente en el último punto válido antes de colisionar.
+
+---
+
+# Comportamiento correcto
+
+## Incorrecto
+
+```text
+mouse atraviesa pared
+token atraviesa pared
+```
+
+---
+
+## Correcto
+
+```text
+mouse atraviesa pared
+token queda bloqueado contra la pared
+```
+
+---
+
+# ¿Por qué esto es importante?
+
+Porque el cursor del usuario NO representa posición válida.
+Solo representa intención de movimiento.
+
+La posición válida real siempre la decide el motor de colisiones.
+
+---
+
+# Implementación correcta
+
+Durante el drag:
+
+```text
+tokenPos -> mouseProjectedPos
+```
+
+el engine hace:
+
+1. genera segmento de movimiento,
+2. busca intersecciones,
+3. calcula primer punto de colisión,
+4. mueve el token SOLO hasta ese punto.
+
+---
+
+# Resultado visual esperado
+
+El jugador siente que:
+
+* el token “empuja” contra la pared,
+* queda frenado naturalmente,
+* no atraviesa geometría.
+
+Esto produce una experiencia muchísimo más profesional.
+
+---
+
+# Arquitectura recomendada
+
+## Todo movimiento debe pasar por:
+
+```text
+MovementEngine
+```
+
+---
+
+# NO hacer:
+
+```text
+KeyboardMovementSystem
+MouseMovementSystem
+```
+
+con lógica distinta.
+
+---
+
+# HACER:
+
+```text
+Input
+   ↓
+Movement Request
+   ↓
+MovementEngine
+   ↓
+CollisionEngine
+   ↓
+Position Result
+   ↓
+Renderer
+```
+
+---
+
+# Ventaja enorme de esta arquitectura
+
+Más adelante vas a poder agregar:
+
+* diagonales,
+* movimiento libre,
+* snapping,
+* drag suave,
+* inertia,
+* pathfinding,
+* auto-routing,
+* difficult terrain,
+* tamaños grandes de token,
+* colisiones dinámicas,
+* empuje,
+* restricciones especiales.
+
+sin reescribir todo.
+
+---
+
+# IMPORTANTE:
+
+## El drag NO debe teletransportar
+
+Error típico:
+
+```js
+token.x = mouse.x
+token.y = mouse.y
+```
+
+Eso rompe:
+
+* colisiones,
+* puertas,
+* snapping,
+* validaciones,
+* sincronización.
+
+---
+
+# Correcto:
+
+El mouse solo propone un destino.
+
+El engine decide:
+
+* si puede llegar,
+* cuánto puede avanzar,
+* y dónde termina realmente.
+
+---
+
+# Otro punto MUY importante:
+
+## Colisión continua (swept collision)
+
+NO chequees solamente:
+
+* posición inicial,
+* posición final.
+
+Porque un token rápido podría “saltear” paredes finas.
+
+---
+
+# Debés validar:
+
+## TODO el segmento de desplazamiento
+
+Desde:
+
+```text
+A -> B
+```
+
+buscando intersecciones.
+
+---
+
+# Ejemplo conceptual
+
+```text
+Token -----> movimiento -----> pared
+```
+
+El engine detecta:
+
+* intersección,
+* distancia mínima,
+* punto exacto de impacto.
+
+y devuelve:
+
+```text
+posición válida final
+```
+
+---
+
+# Puertas y ventanas
+
+La lógica queda:
+
+| Tipo        | Bloquea visión | Bloquea movimiento |
+| ----------- | -------------- | ------------------ |
+| Wall        | Sí             | Sí                 |
+| Door closed | Sí             | Sí                 |
+| Door open   | No             | No                 |
+| Window      | No             | Sí                 |
+
+---
+
+# Recomendación MUY importante para futuro
+
+Diseñá desde el inicio:
+
+```text
+VisionCollision
+MovementCollision
+ProjectileCollision
+SoundCollision
+```
+
+por separado.
+
+Porque después vas a querer:
+
+* ventanas que dejan pasar visión,
+* rejas que dejan pasar sonido,
+* hechizos que atraviesan,
+* puertas mágicas,
+* humo,
+* stealth.
+
+Y si mezclás todo en un único “wall collision” después se vuelve inmantenible.
+
+---
+
+# Conclusión del punto 5
+
+La arquitectura correcta NO es:
+
+* “bloquear teclado”
+* y “mover libremente mouse”.
+
+La arquitectura correcta es:
+
+## Todo movimiento:
+
+* teclado,
+* drag,
+* pathfinding,
+* IA,
+* scripts,
+
+debe pasar SIEMPRE por el mismo motor centralizado de validación de movimiento y colisiones.
+
+Eso es lo que hace que una VTT escale correctamente a futuro.

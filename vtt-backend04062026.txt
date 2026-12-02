@@ -1,0 +1,115 @@
+vtt-backend
+ ┣ backups
+ ┣ logs
+ ┣ node_modules
+ ┣ scripts
+ ┃ ┗ migrations
+ ┃ ┃ ┣ diagnose-lights.js
+ ┃ ┃ ┗ migrate-staticlights-to-lights.js
+ ┣ src
+ ┃ ┣ config
+ ┃ ┃ ┣ cors.js
+ ┃ ┃ ┣ db.js
+ ┃ ┃ ┣ env.js
+ ┃ ┃ ┗ socket.js
+ ┃ ┣ controllers
+ ┃ ┃ ┣ asset.controller.js
+ ┃ ┃ ┣ auth.controller.js
+ ┃ ┃ ┣ campaign.controller.js
+ ┃ ┃ ┣ character.controller.js
+ ┃ ┃ ┣ map.controller.js
+ ┃ ┃ ┗ user.controller.js
+ ┃ ┣ middleware
+ ┃ ┃ ┣ auth.middleware.js
+ ┃ ┃ ┣ error.middleware.js
+ ┃ ┃ ┣ rateLimit.middleware.js
+ ┃ ┃ ┣ role.middleware.js
+ ┃ ┃ ┣ upload.middleware.js
+ ┃ ┃ ┗ validate.middleware.js
+ ┃ ┣ models
+ ┃ ┃ ┣ asset.js
+ ┃ ┃ ┣ campaign.js
+ ┃ ┃ ┣ character.js
+ ┃ ┃ ┣ ChatMessage.js
+ ┃ ┃ ┣ DiceRoll.js
+ ┃ ┃ ┣ Map.js
+ ┃ ┃ ┣ Region.js
+ ┃ ┃ ┣ token.js
+ ┃ ┃ ┗ user.js
+ ┃ ┣ routes
+ ┃ ┃ ┣ asset.routes.js
+ ┃ ┃ ┣ auth.routes.js
+ ┃ ┃ ┣ campaign.routes.js
+ ┃ ┃ ┣ character.routes.js
+ ┃ ┃ ┣ map.routes.js
+ ┃ ┃ ┗ user.routes.js
+ ┃ ┣ scripts
+ ┃ ┃ ┣ backup.js
+ ┃ ┃ ┗ restore.js
+ ┃ ┣ services
+ ┃ ┃ ┣ dice.client.js
+ ┃ ┃ ┣ dice.service.js
+ ┃ ┃ ┣ fog.service.js
+ ┃ ┃ ┣ permission.service.js
+ ┃ ┃ ┣ storage.service.js
+ ┃ ┃ ┗ trigger.service.js
+ ┃ ┣ sockets
+ ┃ ┃ ┣ chat.socket.js
+ ┃ ┃ ┣ dice.socket.js
+ ┃ ┃ ┣ effects.socket.js
+ ┃ ┃ ┣ fog.handler.IGNORE.js
+ ┃ ┃ ┣ index.js
+ ┃ ┃ ┣ initiative.socket.js
+ ┃ ┃ ┣ map.socket.js
+ ┃ ┃ ┣ region.socket.js
+ ┃ ┃ ┗ token.socket.js
+ ┃ ┣ utils
+ ┃ ┃ ┣ jwt.js
+ ┃ ┃ ┣ logger.js
+ ┃ ┃ ┗ validators.js
+ ┃ ┗ app.js
+ ┣ tests
+ ┃ ┣ auth.test.js
+ ┃ ┣ campaign.test.js
+ ┃ ┣ chat.socket.test.js
+ ┃ ┣ cors.test.js
+ ┃ ┣ dice.socket.test.js
+ ┃ ┣ env.setup.js
+ ┃ ┣ fog.service.test.js
+ ┃ ┣ helpers.js
+ ┃ ┣ initiative.socket.test.js
+ ┃ ┣ logger.test.js
+ ┃ ┣ map.test.js
+ ┃ ┣ rateLimit.test.js
+ ┃ ┣ security.test.js
+ ┃ ┣ setup.js
+ ┃ ┣ socket.setup.js
+ ┃ ┣ token.socket.test.js
+ ┃ ┗ validation.test.js
+ ┣ uploads
+ ┃ ┗ campaigns
+ ┃ ┃ ┗ 6a079d2d854f0ddab242f74e
+ ┃ ┃ ┃ ┣ map
+ ┃ ┃ ┃ ┃ ┣ 08ae066b925d4e2b.jpg
+ ┃ ┃ ┃ ┃ ┣ 38db107725cf5f29.png
+ ┃ ┃ ┃ ┃ ┣ 52acca642dfec4c8.jpg
+ ┃ ┃ ┃ ┃ ┣ 5408cc68f0677bc3.jpg
+ ┃ ┃ ┃ ┃ ┣ 557afd2b1cc92f98.jpg
+ ┃ ┃ ┃ ┃ ┣ 567caf009f0a79c6.jpg
+ ┃ ┃ ┃ ┃ ┣ 75854dfa5988942d.jpg
+ ┃ ┃ ┃ ┃ ┣ 86563a620a4eb506.jpg
+ ┃ ┃ ┃ ┃ ┣ adffa556f277e2cd.jpg
+ ┃ ┃ ┃ ┃ ┣ d3d52feec9c4944f.jpg
+ ┃ ┃ ┃ ┃ ┗ Sala de Espera.jpg
+ ┃ ┃ ┃ ┗ token
+ ┃ ┃ ┃ ┃ ┣ 0d1ba1e9a0454b14.png
+ ┃ ┃ ┃ ┃ ┣ b648cd724be68d76.png
+ ┃ ┃ ┃ ┃ ┗ c42a2ebe15a3a114.png
+ ┣ .env
+ ┣ .env.example
+ ┣ .gitignore
+ ┣ jest.config.js
+ ┣ package-lock.json
+ ┣ package.json
+ ┣ README .md
+ ┗ server.js

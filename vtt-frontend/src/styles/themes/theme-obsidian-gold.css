@@ -1,0 +1,30 @@
+/* ── theme-obsidian-gold.css — negro profundo + dorado (DEFAULT) ── */
+[data-theme="obsidian-gold"] {
+  --bg-void:     #0a0a0f;
+  --bg-base:     #111118;
+  --bg-surface:  #1a1a24;
+  --bg-elevated: #22222f;
+  --bg-hover:    #2a2a3a;
+
+  --gold-default: #c8963c;
+  --gold-bright:  #f0c040;
+  --gold-muted:   #8a6428;
+  --gold-dim:     #4a3418;
+
+  --purple-default: #9060d8;
+  --purple-bright:  #c084fc;
+  --purple-muted:   #5a3a8a;
+
+  --text-primary:   #e8e8f0;
+  --text-secondary: #9999b8;
+  --text-muted:     #5a5a7a;
+
+  --border-subtle:  #2a2a3a;
+  --border-default: #3a3a52;
+  --border-strong:  #5a5a7a;
+
+  --color-surface:  rgba(26,26,36,0.97);
+  --canvas-bg:      #0f0f1a;
+  --tab-active-color:  #c8963c;
+  --tab-active-border: #c8963c;
+}

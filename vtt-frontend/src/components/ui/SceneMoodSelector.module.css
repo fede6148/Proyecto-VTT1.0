@@ -1,0 +1,200 @@
+/* ── src/components/ui/SceneMoodSelector.module.css ──────────────── */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 220px;
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 12px 8px;
+
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.title {
+  font-size: 0.72rem;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+
+  color: var(--text-secondary);
+}
+
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 20px;
+  height: 20px;
+
+  border: none;
+  border-radius: 4px;
+
+  background: none;
+
+  color: var(--text-secondary);
+
+  cursor: pointer;
+
+  transition:
+    color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.closeBtn:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+/* ── Grid ─────────────────────────────────────────────────────── */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 8px;
+}
+
+/* ── Mood Card ────────────────────────────────────────────────── */
+
+.moodCard {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.75rem;
+
+  padding: 0.75rem;
+
+  border-radius: 10px;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--border-subtle);
+
+  cursor: pointer;
+
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.moodCard:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--gold-default);
+
+  box-shadow:
+    0 0 0 1px rgba(200, 150, 60, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.active {
+  border-color: var(--gold-default);
+
+  box-shadow:
+    0 0 0 1px rgba(200, 150, 60, 0.35),
+    0 0 12px rgba(200, 150, 60, 0.15);
+}
+
+/* ── Preview ──────────────────────────────────────────────────── */
+
+.preview {
+  display: flex;
+
+  overflow: hidden;
+
+  height: 42px;
+
+  border-radius: 8px;
+
+  border: 1px solid var(--border-subtle);
+}
+
+.previewBg {
+  flex: 1;
+}
+
+.previewSurface {
+  flex: 1;
+}
+
+.previewAccent {
+  width: 24px;
+}
+
+/* ── Información ──────────────────────────────────────────────── */
+
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.cardLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+  transition: color var(--transition-fast);
+}
+
+.cardDesc {
+  font-size: 0.72rem;
+
+  color: var(--text-secondary);
+}
+
+/* ── Detalle visual Obsidian Gold ─────────────────────────────── */
+
+.moodCard:hover .cardLabel {
+  color: var(--gold-bright);
+}
+
+.active .cardLabel {
+  color: var(--gold-bright);
+}
+
+/* ── Indicador activo ─────────────────────────────────────────── */
+
+.checkmark {
+  position: absolute;
+
+  top: 8px;
+  right: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: var(--gold-default);
+
+  color: var(--bg-void);
+
+  font-size: 0.7rem;
+  font-weight: 700;
+
+  box-shadow:
+    0 0 6px rgba(200, 150, 60, 0.35);
+}

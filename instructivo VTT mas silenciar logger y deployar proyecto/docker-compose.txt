@@ -1,0 +1,80 @@
+# ── docker-compose.yml (desarrollo) ───────────────────────────
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      target: deps          # usa solo la stage de deps para dev
+    image: vtt-backend:dev
+    container_name: vtt-api
+    command: npx nodemon server.js
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV:             development
+      PORT:                 3000
+      CLIENT_URL:           http://localhost:5173
+      BASE_URL:             http://localhost:3000
+      MONGO_URI:            mongodb://mongo:27017/vtt
+      JWT_ACCESS_SECRET:    ${JWT_ACCESS_SECRET}
+      JWT_REFRESH_SECRET:   ${JWT_REFRESH_SECRET}
+      STORAGE_BACKEND:      local
+      LOCAL_UPLOAD_DIR:     /app/uploads
+    volumes:
+      - .:/app                        # hot-reload: monta el código local
+      - /app/node_modules             # evita sobreescribir node_modules
+      - vtt_uploads:/app/uploads      # assets persistentes
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: vtt-mongo
+    ports:
+      - "27017:27017"                 # exponer para conectar con Compass
+    volumes:
+      - vtt_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  vtt_mongo_data:
+  vtt_uploads:
+
+
+---
+# ── docker-compose.prod.yml (producción) ──────────────────────
+# Usar con: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      target: runner         # imagen final multi-stage
+    image: vtt-backend:prod
+    command: node server.js
+    environment:
+      NODE_ENV:             production
+      PORT:                 3000
+      # El resto de variables vienen de un .env o de secretos del orquestador
+    env_file:
+      - .env.prod            # crear este archivo con los valores reales
+    volumes:
+      - vtt_uploads:/app/uploads
+    restart: always
+    # No montar el código fuente en prod
+
+  mongo:
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
+    command: mongod --auth     # autenticación obligatoria en prod

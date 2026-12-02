@@ -1,0 +1,601 @@
+/* ══════════════════════════════════════════════════════════════
+   src/styles/vtt-popover.css
+   
+   SISTEMA GLOBAL DE POPOVERS LATERALES
+   Usado por: AjustarGrilla, ParadesAperturas, Luces, y futuros.
+
+   Importar en main.jsx DESPUÉS de globals.css:
+     import './styles/vtt-popover.css';
+
+   USO EN JSX:
+     <div class="vtt-pop">
+       <div class="vtt-pop__header">
+         <span>TÍTULO</span>
+         <button class="vtt-pop__close">✕</button>
+       </div>
+       <div class="vtt-pop__tabs">
+         <button class="vtt-pop__tab vtt-pop__tab--active">Tab A</button>
+         <button class="vtt-pop__tab">Tab B</button>
+       </div>
+       <div class="vtt-pop__section">
+         <span class="vtt-pop__label">Sección</span>
+         ...contenido...
+       </div>
+       <div class="vtt-pop__actions">
+         <button class="vtt-pop__btn">Cancelar</button>
+         <button class="vtt-pop__btn vtt-pop__btn--primary">Guardar</button>
+       </div>
+     </div>
+
+   MODIFICADORES:
+     vtt-pop__btn--primary   → púrpura (acción principal)
+     vtt-pop__btn--accent    → dorado  (acción especial)
+     vtt-pop__btn--danger    → rojo    (acción destructiva)
+     vtt-pop__btn--ghost     → sin fondo (acción secundaria)
+     vtt-pop__tab--active    → tab seleccionado
+     vtt-pop__toggle--on     → toggle activado
+     vtt-pop__item--selected → item de lista seleccionado
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Tokens internos — sin depender de variables externas ─────── */
+.vtt-pop {
+  --pop-bg:          #15151f;
+  --pop-bg-header:   #0f0f18;
+  --pop-bg-section:  #1c1c2a;
+  --pop-bg-item:     #1f1f2e;
+  --pop-border:      rgba(255,255,255,0.10);
+  --pop-border-sub:  rgba(255,255,255,0.06);
+  --pop-text:        #e8e8f0;
+  --pop-text-dim:    #9999b8;
+  --pop-text-muted:  #5a5a7a;
+  --pop-purple:      #9060d8;
+  --pop-purple-bg:   rgba(144,96,216,0.18);
+  --pop-purple-brd:  rgba(144,96,216,0.45);
+  --pop-purple-text: #c084fc;
+  --pop-gold:        #c8963c;
+  --pop-gold-bg:     rgba(200,150,60,0.18);
+  --pop-gold-brd:    rgba(200,150,60,0.45);
+  --pop-gold-text:   #f0c040;
+  --pop-red:         #f87171;
+  --pop-red-bg:      rgba(248,113,113,0.12);
+  --pop-red-brd:     rgba(248,113,113,0.35);
+  --pop-blue:        #60a5fa;
+  --pop-blue-bg:     rgba(96,165,250,0.14);
+  --pop-blue-brd:    rgba(96,165,250,0.35);
+  --pop-hover:       rgba(255,255,255,0.05);
+  --pop-radius:      14px;
+  --pop-radius-sm:   7px;
+  --pop-radius-xs:   5px;
+  --pop-anim:        popoverSlideIn 0.16s cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ── Contenedor ───────────────────────────────────────────────── */
+.vtt-pop {
+  position:       fixed;
+  left:           var(--pop-left);
+  top:            var(--pop-top);
+  z-index:        1000;
+  width:          244px;
+
+  /* No salirse de la pantalla — calculado en JS */
+  max-height:     var(--pop-max-h, 70vh);
+
+  display:        flex;
+  flex-direction: column;
+
+  background:     var(--pop-bg);
+  border:         1px solid var(--pop-border);
+  border-radius:  var(--pop-radius);
+  box-shadow:     0 16px 48px rgba(0,0,0,0.75),
+                  0 0 0 1px rgba(255,255,255,0.03) inset;
+  overflow:       hidden;
+  animation:      var(--pop-anim);
+}
+
+@keyframes popoverSlideIn {
+  from { opacity: 0; transform: translateX(-10px) scale(0.96); }
+  to   { opacity: 1; transform: translateX(0)     scale(1); }
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.vtt-pop__header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         10px 12px 9px;
+  background:      var(--pop-bg-header);
+  border-bottom:   1px solid var(--pop-border);
+  flex-shrink:     0;
+}
+
+.vtt-pop__title {
+  font-size:      0.72rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--pop-text-dim);
+  line-height:    1;
+}
+
+.vtt-pop__close {
+  width:           22px;
+  height:          22px;
+  border-radius:   var(--pop-radius-xs);
+  border:          none;
+  background:      none;
+  color:           var(--pop-text-muted);
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       0.75rem;
+  transition:      color 0.12s, background 0.12s;
+  flex-shrink:     0;
+}
+.vtt-pop__close:hover {
+  color:      var(--pop-text);
+  background: var(--pop-hover);
+}
+
+/* ── Tabs ─────────────────────────────────────────────────────── */
+.vtt-pop__tabs {
+  display:       flex;
+  border-bottom: 1px solid var(--pop-border-sub);
+  flex-shrink:   0;
+}
+
+.vtt-pop__tab {
+  flex:          1;
+  padding:       7px 4px;
+  font-size:     0.72rem;
+  font-weight:   500;
+  text-align:    center;
+  color:         var(--pop-text-muted);
+  background:    none;
+  border:        none;
+  border-bottom: 2px solid transparent;
+  cursor:        pointer;
+  transition:    color 0.12s, border-color 0.12s;
+  user-select:   none;
+  white-space:   nowrap;
+}
+.vtt-pop__tab:hover { color: var(--pop-text-dim); }
+.vtt-pop__tab--active {
+  color:               var(--pop-gold);
+  border-bottom-color: var(--pop-gold);
+  font-weight:         600;
+}
+
+/* ── Sección de contenido ─────────────────────────────────────── */
+.vtt-pop__section {
+  padding:        10px 12px;
+  border-bottom:  1px solid var(--pop-border-sub);
+  display:        flex;
+  flex-direction: column;
+  gap:            7px;
+}
+.vtt-pop__section:last-child,
+.vtt-pop__section--last { border-bottom: none; }
+
+/* ── Label de sección ─────────────────────────────────────────── */
+.vtt-pop__label {
+  font-size:      0.67rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--pop-text-muted);
+  line-height:    1;
+}
+
+/* ── Texto de ayuda / hint ────────────────────────────────────── */
+.vtt-pop__hint {
+  font-size:   0.73rem;
+  color:       var(--pop-text-dim);
+  line-height: 1.5;
+  margin:      0;
+}
+.vtt-pop__hint strong { color: var(--pop-blue); font-weight: 600; }
+
+/* ── Fila de prop (label + control) ──────────────────────────── */
+.vtt-pop__row {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+
+.vtt-pop__row-label {
+  font-size:   0.73rem;
+  color:       var(--pop-text-dim);
+  min-width:   68px;
+  flex-shrink: 0;
+}
+
+.vtt-pop__row-value {
+  font-size:   0.72rem;
+  color:       var(--pop-text);
+  font-family: monospace;
+  min-width:   36px;
+  text-align:  right;
+  flex-shrink: 0;
+}
+
+/* ── Grilla de botones de herramienta (2 o 3 columnas) ────────── */
+.vtt-pop__tool-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   5px;
+}
+.vtt-pop__tool-grid--2col { grid-template-columns: repeat(2, 1fr); }
+
+.vtt-pop__tool {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             3px;
+  padding:         8px 4px;
+  border-radius:   var(--pop-radius-sm);
+  border:          1px solid var(--pop-border);
+  background:      transparent;
+  color:           var(--pop-text-dim);
+  cursor:          pointer;
+  font-size:       0.7rem;
+  text-align:      center;
+  transition:      background 0.12s, border-color 0.12s, color 0.12s;
+  user-select:     none;
+}
+.vtt-pop__tool:hover {
+  background:   var(--pop-hover);
+  border-color: rgba(255,255,255,0.16);
+  color:        var(--pop-text);
+}
+.vtt-pop__tool--active {
+  background:   var(--pop-purple-bg);
+  border-color: var(--pop-purple-brd);
+  color:        var(--pop-purple-text);
+}
+.vtt-pop__tool--accent.vtt-pop__tool--active {
+  background:   var(--pop-gold-bg);
+  border-color: var(--pop-gold-brd);
+  color:        var(--pop-gold-text);
+}
+.vtt-pop__tool--danger {
+  border-color: var(--pop-red-brd);
+  color:        var(--pop-red);
+}
+.vtt-pop__tool--danger:hover { background: var(--pop-red-bg); }
+
+.vtt-pop__tool-icon  { font-size: 1.1rem; line-height: 1; }
+.vtt-pop__tool-label { font-size: 0.67rem; line-height: 1.2; }
+
+/* ── Tabs secundarios (método/tipo) ───────────────────────────── */
+.vtt-pop__subtabs {
+  display: flex;
+  gap:     3px;
+}
+
+.vtt-pop__subtab {
+  flex:          1;
+  background:    transparent;
+  border:        1px solid var(--pop-border);
+  border-radius: var(--pop-radius-xs);
+  color:         var(--pop-text-muted);
+  font-size:     0.7rem;
+  padding:       5px 0;
+  cursor:        pointer;
+  transition:    all 0.12s;
+  text-align:    center;
+}
+.vtt-pop__subtab:hover {
+  background: var(--pop-hover);
+  color:      var(--pop-text-dim);
+}
+.vtt-pop__subtab--active {
+  background:   var(--pop-purple-bg);
+  border-color: var(--pop-purple-brd);
+  color:        var(--pop-purple-text);
+  font-weight:  600;
+}
+
+/* ── Toggle ON/OFF ────────────────────────────────────────────── */
+.vtt-pop__toggle {
+  background:    var(--pop-hover);
+  border:        1px solid var(--pop-border);
+  border-radius: var(--pop-radius-xs);
+  color:         var(--pop-text-muted);
+  font-size:     0.7rem;
+  font-weight:   700;
+  padding:       3px 10px;
+  cursor:        pointer;
+  transition:    all 0.12s;
+  letter-spacing: 0.04em;
+}
+.vtt-pop__toggle--on {
+  background:   var(--pop-blue-bg);
+  border-color: var(--pop-blue-brd);
+  color:        var(--pop-blue);
+}
+
+/* ── Lista de items ───────────────────────────────────────────── */
+.vtt-pop__list {
+  display:        flex;
+  flex-direction: column;
+  gap:            3px;
+  flex:           1;
+  overflow-y:     auto;
+  min-height:     0;
+}
+
+.vtt-pop__item {
+  display:       flex;
+  align-items:   center;
+  gap:           7px;
+  padding:       6px 8px;
+  border-radius: var(--pop-radius-xs);
+  border:        1px solid transparent;
+  cursor:        pointer;
+  font-size:     0.78rem;
+  color:         var(--pop-text-dim);
+  transition:    background 0.12s, border-color 0.12s;
+  user-select:   none;
+}
+.vtt-pop__item:hover { background: var(--pop-hover); }
+.vtt-pop__item--selected {
+  background:   var(--pop-gold-bg);
+  border-color: var(--pop-gold-brd);
+  color:        var(--pop-text);
+}
+
+.vtt-pop__item-dot {
+  width:         8px;
+  height:        8px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  border:        1px solid rgba(255,255,255,0.15);
+}
+
+.vtt-pop__item-label {
+  flex:        1;
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+}
+
+.vtt-pop__item-badge {
+  font-size:     0.65rem;
+  padding:       1px 5px;
+  border-radius: 3px;
+  background:    var(--pop-purple-bg);
+  border:        1px solid var(--pop-purple-brd);
+  color:         var(--pop-purple-text);
+  font-weight:   700;
+  flex-shrink:   0;
+}
+
+/* ── Spinner numérico ─────────────────────────────────────────── */
+.vtt-pop__spinner {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+}
+
+.vtt-pop__spinner button {
+  width:           28px;
+  height:          28px;
+  border-radius:   var(--pop-radius-xs);
+  border:          1px solid var(--pop-border);
+  background:      var(--pop-hover);
+  color:           var(--pop-text);
+  font-size:       1rem;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      background 0.12s;
+  flex-shrink:     0;
+}
+.vtt-pop__spinner button:hover { background: rgba(255,255,255,0.09); }
+
+.vtt-pop__spinner input {
+  flex:          1;
+  background:    var(--pop-hover);
+  border:        1px solid var(--pop-border);
+  border-radius: var(--pop-radius-xs);
+  color:         var(--pop-text);
+  font-size:     0.85rem;
+  text-align:    center;
+  padding:       4px 0;
+  min-width:     0;
+}
+.vtt-pop__spinner input:focus {
+  outline:      none;
+  border-color: var(--pop-purple-brd);
+}
+
+/* ── Slider ───────────────────────────────────────────────────── */
+.vtt-pop__slider {
+  flex:               1;
+  height:             3px;
+  appearance:         none;
+  -webkit-appearance: none;
+  border-radius:      2px;
+  background:         rgba(255,255,255,0.15);
+  outline:            none;
+  cursor:             pointer;
+  min-width:          0;
+}
+.vtt-pop__slider::-webkit-slider-thumb {
+  appearance:         none;
+  -webkit-appearance: none;
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  background:    var(--pop-gold);
+  border:        2px solid var(--pop-bg);
+  cursor:        pointer;
+}
+.vtt-pop__slider::-moz-range-thumb {
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  background:    var(--pop-gold);
+  border:        2px solid var(--pop-bg);
+  cursor:        pointer;
+}
+
+/* ── Input de color ───────────────────────────────────────────── */
+.vtt-pop__color {
+  appearance:         none;
+  -webkit-appearance: none;
+  width:         26px;
+  height:        24px;
+  border-radius: var(--pop-radius-xs);
+  border:        1px solid var(--pop-border);
+  background:    none;
+  cursor:        pointer;
+  padding:       1px;
+  overflow:      hidden;
+  flex-shrink:   0;
+}
+.vtt-pop__color::-webkit-color-swatch-wrapper { padding: 0; }
+.vtt-pop__color::-webkit-color-swatch { border: none; border-radius: 3px; }
+
+/* ── Select ───────────────────────────────────────────────────── */
+.vtt-pop__select {
+  flex:          1;
+  padding:       4px 6px;
+  border-radius: var(--pop-radius-xs);
+  border:        1px solid var(--pop-border);
+  background:    var(--pop-hover);
+  color:         var(--pop-text);
+  font-size:     0.75rem;
+  cursor:        pointer;
+  outline:       none;
+}
+.vtt-pop__select:focus { border-color: var(--pop-purple-brd); }
+
+/* ── Barra de acciones (footer) ───────────────────────────────── */
+.vtt-pop__actions {
+  display:     flex;
+  gap:         6px;
+  padding:     10px 12px;
+  border-top:  1px solid var(--pop-border-sub);
+  flex-shrink: 0;
+}
+
+/* ── Botones de acción ────────────────────────────────────────── */
+.vtt-pop__btn {
+  flex:          1;
+  padding:       7px 6px;
+  border-radius: var(--pop-radius-sm);
+  border:        1px solid var(--pop-border);
+  background:    transparent;
+  color:         var(--pop-text-dim);
+  font-size:     0.75rem;
+  font-weight:   500;
+  cursor:        pointer;
+  transition:    background 0.12s, border-color 0.12s, color 0.12s;
+  text-align:    center;
+  white-space:   nowrap;
+}
+.vtt-pop__btn:hover {
+  background:   var(--pop-hover);
+  border-color: rgba(255,255,255,0.16);
+  color:        var(--pop-text);
+}
+.vtt-pop__btn:disabled { opacity: 0.38; cursor: not-allowed; }
+
+/* Variantes */
+.vtt-pop__btn--primary {
+  background:   var(--pop-purple-bg);
+  border-color: var(--pop-purple-brd);
+  color:        var(--pop-purple-text);
+  font-weight:  600;
+}
+.vtt-pop__btn--primary:hover { background: rgba(144,96,216,0.3); }
+
+.vtt-pop__btn--accent {
+  background:   var(--pop-gold-bg);
+  border-color: var(--pop-gold-brd);
+  color:        var(--pop-gold-text);
+  font-weight:  600;
+}
+.vtt-pop__btn--accent:hover { background: rgba(200,150,60,0.3); }
+
+.vtt-pop__btn--danger {
+  background:   var(--pop-red-bg);
+  border-color: var(--pop-red-brd);
+  color:        var(--pop-red);
+}
+.vtt-pop__btn--danger:hover { background: rgba(248,113,113,0.22); }
+
+.vtt-pop__btn--ghost {
+  background:    none;
+  border-color:  transparent;
+  color:         var(--pop-text-muted);
+}
+.vtt-pop__btn--ghost:hover {
+  background:    var(--pop-hover);
+  border-color:  var(--pop-border);
+  color:         var(--pop-text-dim);
+}
+
+/* ── Botón de ancho completo ──────────────────────────────────── */
+.vtt-pop__btn--full {
+  flex:  unset;
+  width: 100%;
+}
+
+/* ── Estado de éxito / confirmación ──────────────────────────── */
+.vtt-pop__success {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  font-size:       0.75rem;
+  color:           #4ade80;
+  font-weight:     600;
+  gap:             6px;
+}
+
+/* ── Divider ──────────────────────────────────────────────────── */
+.vtt-pop__divider {
+  height:     1px;
+  background: var(--pop-border-sub);
+  margin:     0 -12px;
+}
+
+/* ── Empty state ──────────────────────────────────────────────── */
+.vtt-pop__empty {
+  text-align:   center;
+  font-size:    0.73rem;
+  color:        var(--pop-text-muted);
+  padding:      12px 8px;
+  line-height:  1.5;
+}
+
+/* ── Header de lista con botón ────────────────────────────────── */
+.vtt-pop__list-header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   2px;
+}
+
+.vtt-pop__list-add {
+  width:           22px;
+  height:          22px;
+  border-radius:   50%;
+  border:          1px solid var(--pop-border);
+  background:      transparent;
+  color:           var(--pop-text-muted);
+  font-size:       14px;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      background 0.12s, color 0.12s, border-color 0.12s;
+}
+.vtt-pop__list-add:hover {
+  background:   var(--pop-gold-bg);
+  color:        var(--pop-gold-text);
+  border-color: var(--pop-gold-brd);
+}

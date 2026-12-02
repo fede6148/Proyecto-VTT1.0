@@ -1,0 +1,265 @@
+========================================================
+BACKEND
+========================================================
+
+vtt-backend/
+│
+├── src/                              → Código principal del backend
+│
+├── core/                             → Infraestructura base reutilizable
+│   │
+│   ├── config/                       → Variables globales, env, configuración
+│   │
+│   ├── logger/                       → Logs, errores, debugging, auditoría
+│   │
+│   ├── database/                     → Conexión DB, modelos base, ORM
+│   │
+│   ├── sockets/                      → Socket.IO / WebSocket server
+│   │
+│   ├── auth/                         → Login, JWT, permisos, sesiones
+│   │
+│   ├── storage/                      → Manejo de archivos y assets
+│   │
+│   ├── cache/                        → Cache de escenas, assets y estados
+│   │
+│   ├── events/                       → Event bus backend
+│   │
+│   └── scheduler/                    → Tasks automáticas y jobs
+│
+├── modules/                          → Sistemas funcionales del VTT
+│   │
+│   ├── scenes/                       → Manejo completo de escenas
+│   │   ├── controllers/              → Endpoints API
+│   │   ├── services/                 → Lógica principal
+│   │   ├── sockets/                  → Eventos multiplayer
+│   │   ├── serializers/              → Guardado/carga JSON
+│   │   ├── validators/               → Validaciones de datos
+│   │   └── scene.repository.js       → Persistencia DB/files
+│   │
+│   ├── tokens/                       → Tokens y actores
+│   │   ├── movement/                 → Movimiento y validaciones
+│   │   ├── collisions/               → Colisiones y bloqueos
+│   │   ├── permissions/              → Ownership y control
+│   │   └── token.service.js          → Lógica de tokens
+│   │
+│   ├── walls/                        → Paredes y colisiones LoS
+│   │   ├── geometry/                 → Segmentos e intersecciones
+│   │   ├── visibility/               → Bloqueo visión
+│   │   └── wall.service.js           → Sistema de paredes
+│   │
+│   ├── lights/                       → Iluminación dinámica
+│   │   ├── calculations/             → Radios e intensidad
+│   │   ├── visibility/               → Propagación de luz
+│   │   ├── animations/               → Flicker, pulsos, etc.
+│   │   └── light.service.js          → Sistema principal
+│   │
+│   ├── fog/                          → Fog of war
+│   │   ├── exploration/              → Exploración persistente
+│   │   ├── masking/                  → Máscaras y visión
+│   │   └── fog.service.js            → Sistema de fog
+│   │
+│   ├── combat/                       → Turnos, iniciativa y combate
+│   │
+│   ├── dice/                         → Tiradas y RNG
+│   │
+│   ├── chat/                         → Mensajería y logs
+│   │
+│   ├── notes/                        → Notas y marcadores
+│   │
+│   ├── users/                        → Usuarios y perfiles
+│   │
+│   ├── assets/                       → Gestión de recursos multimedia
+│   │
+│   └── modules/                      → Sistema futuro de plugins/mods
+│
+├── shared/                           → Lógica reutilizable entre sistemas
+│   │
+│   ├── geometry/                     → Matemática geométrica
+│   │   ├── segments/                 → Segmentos y líneas
+│   │   ├── polygons/                 → Polígonos
+│   │   ├── intersections/            → Intersecciones
+│   │   └── vectors/                  → Vectores y cálculos
+│   │
+│   ├── visibility/                   → Algoritmos LoS/FOV
+│   │
+│   ├── pathfinding/                  → Pathfinding y navegación
+│   │
+│   ├── grid/                         → Hex/square grids
+│   │
+│   ├── math/                         → Utilidades matemáticas
+│   │
+│   ├── constants/                    → Enumeraciones y constantes
+│   │
+│   └── utils/                        → Helpers genéricos
+│
+├── scenes/                           → Escenas persistidas
+│   │
+│   ├── scene_001/
+│   │   ├── scene.json                → Configuración general
+│   │   ├── walls.json                → Paredes
+│   │   ├── lights.json               → Luces
+│   │   ├── fog.json                  → Fog persistente
+│   │   ├── tokens.json               → Tokens
+│   │   ├── notes.json                → Notas/map pins
+│   │   ├── map.webp                  → Imagen principal
+│   │   └── thumb.webp                → Thumbnail
+│   │
+│   └── scene_002/
+│
+├── uploads/                          → Archivos subidos por usuarios
+│
+├── backups/                          → Backups automáticos/manuales
+│
+├── logs/                             → Logs persistentes
+│
+├── scripts/                          → Scripts auxiliares
+│   │
+│   ├── migrations/                   → Migraciones de formato/DB
+│   │
+│   ├── repairs/                      → Reparaciones de datos
+│   │
+│   ├── maintenance/                  → Limpieza y optimización
+│   │
+│   └── dev/                          → Scripts temporales de desarrollo
+│
+├── tests/                            → Tests backend
+│   │
+│   ├── unit/                         → Tests unitarios
+│   │
+│   ├── integration/                  → Tests integración
+│   │
+│   └── stress/                       → Stress/performance testing
+│
+├── package.json                      → Dependencias y scripts
+│
+└── server.js                         → Entrada principal del servidor
+
+
+========================================================
+FRONTEND
+========================================================
+
+vtt-frontend/
+│
+├── src/                              → Código principal frontend
+│
+├── core/                             → Núcleo técnico del cliente
+│   │
+│   ├── rendering/                    → Motor de renderizado
+│   │   ├── engine/                   → Coordinador render general
+│   │   ├── layers/                   → Render por capas
+│   │   ├── shaders/                  → WebGL shaders
+│   │   ├── batching/                 → Optimización draw calls
+│   │   ├── textures/                 → Cache texturas
+│   │   ├── camera/                   → Zoom/pan/cámara
+│   │   ├── lights/                   → Render iluminación
+│   │   ├── fog/                      → Render fog
+│   │   ├── tokens/                   → Render tokens
+│   │   └── walls/                    → Render paredes
+│   │
+│   ├── engine/                       → Lógica central runtime
+│   │   ├── sceneManager/             → Manejo escenas activas
+│   │   ├── entityManager/            → Registro entidades
+│   │   ├── updateLoop/               → Game/render loop
+│   │   └── eventBus/                 → Sistema de eventos
+│   │
+│   ├── networking/                   → Comunicación multiplayer
+│   │   ├── sockets/                  → Socket.IO client
+│   │   ├── sync/                     → Sincronización estado
+│   │   └── api/                      → REST API requests
+│   │
+│   ├── state/                        → Estado global frontend
+│   │   ├── stores/                   → Zustand/Redux stores
+│   │   ├── selectors/                → Selectores optimizados
+│   │   └── persistence/              → Cache local/session
+│   │
+│   ├── input/                        → Input del usuario
+│   │   ├── mouse/                    → Mouse y drag
+│   │   ├── keyboard/                 → Teclado y shortcuts
+│   │   ├── gestures/                 → Zoom y touch
+│   │   └── selection/                → Selecciones múltiples
+│   │
+│   ├── theme/                        → Temas visuales
+│   │   ├── dark/                     → Tema oscuro
+│   │   ├── purple/                   → Tema púrpura/dorado
+│   │   └── light/                    → Tema claro
+│   │
+│   └── audio/                        → Música y sonidos
+│
+├── modules/                          → Sistemas funcionales UI+runtime
+│   │
+│   ├── scenes/                       → UI y lógica escenas
+│   │
+│   ├── tokens/                       → UI y control tokens
+│   │
+│   ├── walls/                        → Herramientas paredes
+│   │
+│   ├── lights/                       → Herramientas iluminación
+│   │
+│   ├── fog/                          → Herramientas fog
+│   │
+│   ├── combat/                       → UI combate
+│   │
+│   ├── chat/                         → Ventana chat
+│   │
+│   ├── dice/                         → Dados y animaciones
+│   │
+│   ├── notes/                        → Notas y journals
+│   │
+│   ├── ui/                           → Componentes grandes interfaz
+│   │   ├── sidebar/                  → Sidebar lateral
+│   │   ├── toolbar/                  → Toolbar principal
+│   │   ├── modals/                   → Ventanas emergentes
+│   │   ├── contextMenus/             → Menús contextuales
+│   │   ├── tabs/                     → Sistema tabs
+│   │   └── notifications/            → Toasts y alerts
+│   │
+│   └── settings/                     → Configuración usuario
+│
+├── components/                       → Componentes React reutilizables
+│   │
+│   ├── buttons/                      → Botones
+│   │
+│   ├── inputs/                       → Inputs y formularios
+│   │
+│   ├── panels/                       → Panels reutilizables
+│   │
+│   ├── cards/                        → Cards UI
+│   │
+│   └── layout/                       → Layouts generales
+│
+├── hooks/                            → React hooks custom
+│
+├── styles/                           → CSS global
+│   │
+│   ├── globals/                      → Reset y base
+│   │
+│   ├── variables/                    → Variables CSS
+│   │
+│   ├── animations/                   → Animaciones UI
+│   │
+│   └── themes/                       → Temas visuales
+│
+├── assets/                           → Recursos estáticos
+│   │
+│   ├── icons/                        → Iconografía
+│   │
+│   ├── textures/                     → Texturas
+│   │
+│   ├── sounds/                       → Audio
+│   │
+│   └── fonts/                        → Tipografías
+│
+├── workers/                          → WebWorkers
+│   │
+│   ├── visibility.worker.js          → LoS/FOV paralelo
+│   │
+│   ├── lighting.worker.js            → Cálculo iluminación
+│   │
+│   └── pathfinding.worker.js         → Pathfinding paralelo
+│
+├── public/                           → Archivos públicos
+│
+├── package.json                      → Dependencias frontend
+│
+└── main.jsx                          → Entrada principal React

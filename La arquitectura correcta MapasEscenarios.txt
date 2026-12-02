@@ -1,0 +1,736 @@
+La arquitectura correcta para el armado de escenarios/mapas.
+
+Lo ideal es que cada mapa/escena sea una “Scene” autocontenida con su propio archivo de datos.
+
+Algo tipo:
+
+```text
+/scenes
+  /scene_001
+    scene.json
+    map.webp
+    thumb.webp
+
+  /scene_002
+    scene.json
+    map.webp
+```
+
+Y el `scene.json` guardaría TODO el estado de la escena.
+
+Ejemplo:
+
+```json
+{
+  "id": "scene_001",
+  "name": "Dungeon Entrance",
+
+  "image": "/maps/dungeon01.webp",
+
+  "size": {
+    "width": 4096,
+    "height": 3072
+  },
+
+  "grid": {
+    "enabled": true,
+    "cellSize": 70,
+    "offsetX": 12,
+    "offsetY": 8,
+    "color": "#00000055"
+  },
+
+  "fog": {
+    "enabled": true,
+    "revealed": [
+      { "x": 120, "y": 80, "w": 300, "h": 240 }
+    ]
+  },
+
+  "lights": [
+    {
+      "id": "light_1",
+      "x": 540,
+      "y": 220,
+      "radius": 300,
+      "color": "#ffcc88",
+      "intensity": 0.8
+    }
+  ],
+
+  "walls": [
+    {
+      "x1": 100,
+      "y1": 200,
+      "x2": 300,
+      "y2": 200
+    }
+  ],
+
+  "tokens": [
+    {
+      "id": "token_1",
+      "actorId": "actor_goblin",
+
+      "x": 540,
+      "y": 220,
+
+      "hp": 12,
+
+      "rotation": 90,
+
+      "scale": 1,
+
+      "hidden": false
+    }
+  ]
+}
+```
+
+Eso tiene MUCHAS ventajas.
+
+---
+
+# 1. Cada mapa es independiente
+
+No necesitás una base gigante con TODO mezclado.
+
+Cada escena:
+
+* se carga
+* se guarda
+* se exporta
+* se comparte
+
+individualmente.
+
+---
+
+# 2. Más fácil hacer autosave
+
+Podés guardar solo:
+
+```js
+scene.json
+```
+
+cada vez que el GM mueve algo.
+
+Muy parecido a Foundry.
+
+---
+
+# 3. Facilita importar/exportar
+
+Por ejemplo:
+
+```text
+DungeonPack.vttscene
+```
+
+que internamente sea:
+
+```text
+scene.json + assets
+```
+
+Entonces un GM puede compartir aventuras fácilmente.
+
+---
+
+# 4. Más simple sincronizar multiplayer
+
+En vez de mandar TODO el estado del juego:
+
+mandás:
+
+```json
+{
+  "sceneId": "scene_001",
+  "update": {
+    "tokenId": "token_5",
+    "x": 340,
+    "y": 220
+  }
+}
+```
+
+y el cliente actualiza solo esa escena.
+
+---
+
+# 5. Facilita cache
+
+Podés cachear escenas completas.
+
+---
+
+# 6. Facilita streaming de assets
+
+Las imágenes grandes:
+
+```text
+map.webp
+```
+
+no van dentro del JSON.
+
+Solo referencias.
+
+---
+
+# 7. Permite versionado
+
+Podrías tener:
+
+```json
+"version": 3
+```
+
+y migrar escenas viejas automáticamente.
+
+---
+
+# 8. Permite módulos futuros
+
+Más adelante podrías agregar:
+
+* clima
+* sonidos
+* triggers
+* scripts
+* animaciones
+* puertas
+* journals
+* niveles verticales
+
+sin romper todo.
+
+---
+
+# Mi recomendación concreta para tu VTT
+
+## Guardar:
+
+### En DB
+
+Solo metadata:
+
+```json
+{
+  "sceneId": "scene_001",
+  "name": "Dungeon",
+  "thumbnail": "...",
+  "lastModified": "...",
+  "campaignId": "..."
+}
+```
+
+---
+
+## En archivo scene.json
+
+Todo el estado pesado:
+
+* tokens
+* luces
+* fog
+* paredes
+* dibujos
+* grid
+* settings
+* etc.
+
+---
+
+## Assets separados
+
+```text
+/maps
+/tokens
+/audio
+/videos
+```
+
+---
+
+# Formato recomendado
+
+JSON es PERFECTO.
+
+Porque:
+
+* editable
+* portable
+* serializable
+* compatible con websocket
+* fácil de debuggear
+* fácil de versionar
+
+No inventaría un formato binario todavía.
+
+---
+
+# Estructura ideal de un VTT moderno
+
+```text
+Campaign
+ ├── Scene
+ │    ├── scene.json
+ │    ├── map.webp
+ │    ├── fog.data
+ │    └── lights.data
+ │
+ ├── Actors
+ ├── Journals
+ ├── Audio
+ └── Settings
+```
+
+Es exactamente hacia donde evolucionan los VTT grandes.
+
+
+Como deberia implementar ese sistema de escenas para los mapas?
+
+Lo ideal es implementar el sistema de escenas como una arquitectura modular desde el principio, aunque sea simple al inicio.
+
+La clave es pensar:
+
+> “La escena es el estado completo del mapa”.
+
+NO solo la imagen.
+
+---
+
+# Arquitectura recomendada
+
+## 1. Separar:
+
+```text
+Campaign
+  └── Scenes
+        └── Scene
+```
+
+Cada escena tiene:
+
+* mapa
+* grid
+* fog
+* luces
+* walls
+* drawings
+* tokens
+* settings
+
+---
+
+# Estructura ideal
+
+## Backend
+
+```text
+/backend
+  /storage
+    /campaigns
+      /campaign_001
+        /scenes
+          /scene_001
+            scene.json
+            map.webp
+            thumb.webp
+
+          /scene_002
+            scene.json
+```
+
+---
+
+# Modelo Scene
+
+## Scene mínima
+
+```json
+{
+  "id": "scene_001",
+  "name": "Dungeon",
+
+  "background": {
+    "src": "/storage/maps/dungeon.webp",
+    "width": 4096,
+    "height": 3072
+  },
+
+  "grid": {
+    "enabled": true,
+    "size": 70,
+    "offsetX": 0,
+    "offsetY": 0,
+    "color": "#00000055"
+  },
+
+  "tokens": [],
+
+  "walls": [],
+
+  "lights": [],
+
+  "fog": {
+    "enabled": true,
+    "revealed": []
+  },
+
+  "drawings": [],
+
+  "settings": {
+    "darkness": 0,
+    "globalLight": false
+  },
+
+  "createdAt": 1748120000,
+  "updatedAt": 1748120000
+}
+```
+
+---
+
+# 2. Scene Manager
+
+Necesitás un manager central.
+
+---
+
+## Frontend
+
+```text
+/services
+  sceneManager.js
+```
+
+---
+
+## Responsabilidad
+
+El SceneManager:
+
+* carga escenas
+* guarda escenas
+* cambia escena activa
+* autosave
+* sincroniza websocket
+
+---
+
+# Ejemplo
+
+```js
+class SceneManager {
+  constructor() {
+    this.currentScene = null;
+  }
+
+  async load(sceneId) {
+    const res = await fetch(`/api/scenes/${sceneId}`);
+    this.currentScene = await res.json();
+  }
+
+  async save() {
+    if (!this.currentScene) return;
+
+    await fetch(`/api/scenes/${this.currentScene.id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(this.currentScene)
+    });
+  }
+}
+```
+
+---
+
+# 3. El canvas NO guarda estado propio
+
+Esto es MUY importante.
+
+El canvas:
+
+* renderiza
+* interactúa
+
+PERO la data vive en:
+
+```js
+scene
+```
+
+NO dentro del renderer.
+
+---
+
+# Correcto
+
+```js
+scene.tokens.push(token)
+render()
+```
+
+---
+
+# Incorrecto
+
+```js
+canvas.tokens.push(token)
+```
+
+Porque después:
+
+* guardar
+* sincronizar
+* undo
+* exportar
+
+se vuelve un infierno.
+
+---
+
+# 4. Dividir por capas
+
+Tu renderer debería trabajar por layers.
+
+---
+
+# Ejemplo
+
+```text
+Scene
+ ├── BackgroundLayer
+ ├── GridLayer
+ ├── FogLayer
+ ├── WallLayer
+ ├── LightLayer
+ ├── TokenLayer
+ ├── UILayer
+```
+
+---
+
+# Cada layer renderiza parte de la escena
+
+```js
+render(scene)
+```
+
+---
+
+# 5. Cada elemento debe tener ID
+
+SIEMPRE.
+
+---
+
+# Tokens
+
+```json
+{
+  "id": "token_001"
+}
+```
+
+---
+
+# Walls
+
+```json
+{
+  "id": "wall_001"
+}
+```
+
+---
+
+# Lights
+
+```json
+{
+  "id": "light_001"
+}
+```
+
+---
+
+# Porque después necesitás:
+
+* actualizar
+* borrar
+* websocket sync
+* undo
+* selección múltiple
+
+---
+
+# 6. Autosave inteligente
+
+NO guardes cada frame.
+
+Usá debounce.
+
+---
+
+# Ejemplo
+
+```js
+const saveSceneDebounced =
+  debounce(() => sceneManager.save(), 1000);
+```
+
+Cada modificación:
+
+```js
+scene.tokens[0].x = 500;
+
+saveSceneDebounced();
+```
+
+---
+
+# 7. Multiplayer
+
+Mandás patches/eventos.
+
+NO la escena entera.
+
+---
+
+# Ejemplo websocket
+
+```json
+{
+  "type": "TOKEN_MOVE",
+  "sceneId": "scene_001",
+  "tokenId": "token_5",
+  "x": 340,
+  "y": 550
+}
+```
+
+---
+
+# 8. Cambiar de escena
+
+Tu TablePage debería hacer:
+
+```js
+await sceneManager.load(sceneId);
+
+renderer.setScene(sceneManager.currentScene);
+```
+
+---
+
+# 9. IMPORTANTE:
+
+# NO guardar imágenes en JSON
+
+Solo referencias:
+
+```json
+{
+  "src": "/maps/dungeon.webp"
+}
+```
+
+Nunca base64 gigantes.
+
+---
+
+# 10. Recomendación MUY importante
+
+Separá:
+
+## Datos persistentes
+
+```json
+scene.tokens
+```
+
+de
+
+## Estado temporal UI
+
+```js
+selectedToken
+hoveredWall
+dragging
+tool
+```
+
+---
+
+# Persistente
+
+Se guarda.
+
+---
+
+# Temporal
+
+NO se guarda.
+
+---
+
+# 11. Más adelante podés agregar:
+
+## Undo/Redo
+
+porque todo son cambios sobre scene data.
+
+---
+
+## Snapshots
+
+```js
+history.push(JSON.stringify(scene))
+```
+
+---
+
+## Exportar escena
+
+```text
+scene.json
+map.webp
+```
+
+---
+
+## Prefabs
+
+Guardar grupos de walls/lights/tokens.
+
+---
+
+# La arquitectura correcta para tu VTT sería:
+
+```text
+SceneManager
+   ↓
+Scene Data
+   ↓
+Layer Renderers
+   ↓
+Canvas
+```
+
+y NO:
+
+```text
+Canvas
+   ↓
+todo mezclado
+```
+
+porque eso explota cuando el VTT crece.
+
+

@@ -1,0 +1,11 @@
+backups/
+logs/
+node_modules/
+src/uploads/
+
+.env
+.env.*
+!.env.example
+
+uploads/
+desktop.ini

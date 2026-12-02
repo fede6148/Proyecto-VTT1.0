@@ -1,0 +1,73 @@
+PAGINA GM
+
+TOOLBAR superior
+
+ 
+- REVISAR las funciones del botón "assets" deben en el botón "Assets 2D" dentro de "editar mapa". El botón debe desplegar un menu popover y deben haber las siguientes opciones: 
+1)"seleccionar/mover" (permite seleccionar con click o area por arrastre del mouse los tokens u objetos, sin generar cambios en la imagen de fondo ni los tokens de los jugadores ni NPC. Si se mantiene pulsado el click sobre la seleccion debe permitir moverlo libremente e independiente de la grilla, al seleccionar debe poder cambiar la forma y rotación de la selección o token. si se desea eliminar la seleccion debería poder hacerse desde el teclado con "delete" o arrastrar la seleccion a una opción de borrado, como un  
+2)"agregar tokens/objetos"(abre un menu popup con una lista de categorías, al entrar en una categoría muestra una lista con scroll de donde se arrasta el nombre al mapa, y pega el token u objeto seleccionado donde finalizo el arrastre. Debe haber un botón para deshacer la ultima accion. Los tokens y objetos deben estar guardados en una librería, y debe existir un CRUD para tokens)
+3)"Guardar cambios"
+4)icono de papelera, ubicado al final de los botones en el menu "editar mapa" con mensaje confimacion/anulación del borrado. al salir del menu "Assets 2D" debe desaparecer el icono de la papelera
+
+- el botón de "editar mapa" y "Tracker de iniciativa" deben estar junto al boton "Gestion de mapas".
+- dentro del menu de "gestion mapas" hay que sacar la opción de editar mapa (se reemplazo por el botón "editar mapa") y dejar solo "activar mapa" y "borrar mapa"
+
+- BOTON "MOVER PARTY A:" debe estar en toolbar. Al lado debe haber un estado que indique donde esta la party. 
+
+-el boton "FOG" ya no debe ser on/off, debe desplegar un menu popup horizontal que tenga las opciones: "revelar niebla"(click o area por arrastre del mouse), "Colocar niebla"(click o area por arrastre del mouse), "revelar mapa"(levanta toda la niebla del escenario/mapa)
+
+ 
+MENU EDITAR MAPA
+- el fog máximo no cubre imágenes grandes de mapas
+- falta un botón de aplicar cambios a la grilla
+- dentro del panel token debe haber la opción de "asignación": GM, Todos, Jugador (mesa actual)
+- el ping debe estar habilitado para todos, al mantener por 2 segundos el click sobre el mapa debe hacerse un efecto para denotar el ping a todos.
+- debe existir un fondo base comun para todos los escenarios (puede ser el de sala de espera) y reemplazarse, o crear una capa sobre el fondo base, cuando se arrastre una imagen hasta el area mapa o se cargue desde el botón "cargar imagen".
+- los botones "Cargar imagen" y "Quitar imagen" deben estar dentro un botón "IMAGEN", con menu desplegable que tenga las opciones: "Cargar imagen", "Quitar imagen" y "Ajustar Imagen"
+- los botones "revelar niebla" y "ocultar niebla" deben estar dentro un botón que se llame "FOG" con menu popup desplegable vertical que tenga las opciones: "revelar niebla"(click o area por arrastre del mouse), "Colocar niebla"(click o area por arrastre del mouse), "revelar mapa"
+
+
+TOKEN
+- al hacer click derecho sobre el mapa se abre un menu pero no en popover para crear un nuevo token
+- al seleccionar un token asignado deberia aparecer el Thumbail en la esquina inferior izquierda con stats al costado
+- al arrastrar el token debe moverse con libertad y no por celda. al soltar el click debe dejar el token dentro de la celda mas próxima a donde se hizo el final del arrastre.
+
+CHAT
+- en la seccion notas debe poder leerse la nota al hacer click sobre ella, o si es muy extensa abrir un ventana con su contenido. Mantener el formato de la pagina.
+- las notas deben tener las opciones de quien puede ver, leer o editar esas notas (GM, TODOS, JUGADOR)
+- agregar opciones:
+1)"limpiar chat"
+2)arriba del cuadro para redactar un mensaje, debe haber un boton "GENERAL/SUSURRO", al estar activo el susurro debe desplegarse o hablitarse un selector de una lista para seleccionar destinatario del mensaje. Donde esten las opciones:"GM" y una lista de jugadores de la mesa actual, y el mensaje debe aparecer solo visible en el chat para el destinatario y el que envia). al destildar al boton "SUSURRO" los mensajes son enviados con normalidad.
+
+PAREDES
+- problemas al crear paredes. las paredes se dibujan en relación con la grilla, debería ser libre. el punto de inicio se traba y no detecta click para finalizar la pared.
+
+FALTA IMPLEMENTAR:
+- lista de jugadores
+- permisos
+- ownership de tokens
+- presencia online
+- panel de miembros
+
+CAMARA EN LOS MAPAS
+	Opción B — cámara independiente por mapa
+	Más avanzado y mejor a futuro.
+	const cameraByMapRef = useRef({});
+	Al cambiar de mapa:
+	const mapId = activeMap._id;
+	if (!cameraByMapRef.current[mapId]) {
+	  cameraByMapRef.current[mapId] = createCamera();
+	}
+	cameraRef.current = cameraByMapRef.current[mapId];
+	Y cada vez que hacés zoom/pan, queda guardado en esa cámara de ese mapa.
+	Para VTT, yo recomiendo Opción B a futuro, pero ahora usaría Opción A para estabilizar
+
+
+
+
+
+
+
+
+
+

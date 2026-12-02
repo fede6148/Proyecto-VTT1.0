@@ -1,0 +1,63 @@
+/* ── src/canvas/GameCanvas.module.css ─────────────────────────── */
+
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d0d12;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* evita scroll táctil interfiriendo con pan/zoom */
+}
+
+/* Cursor según herramienta activa */
+.canvas[data-tool="select"]     { cursor: default; }
+.canvas[data-tool="ping"]       { cursor: crosshair; }
+.canvas[data-tool="measure"]    { cursor: crosshair; }
+.canvas[data-tool="fog:reveal"] { cursor: grab; }
+.canvas[data-tool="fog:hide"]   { cursor: grabbing; }
+
+/* ── Overlay drag & drop ────────────────────────────────────── */
+.dropOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(96, 165, 250, 0.15);
+  border: 2px dashed rgba(96, 165, 250, 0.7);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dropOverlay span {
+  padding: 12px 24px;
+  background: rgba(10, 10, 20, 0.85);
+  border-radius: 8px;
+  color: rgba(96, 165, 250, 0.95);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* ── Mensaje de upload ──────────────────────────────────────── */
+.uploadMsg {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 20px;
+  background: rgba(10, 10, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  color: rgba(232, 232, 240, 0.95);
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+}

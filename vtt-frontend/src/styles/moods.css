@@ -1,0 +1,58 @@
+/* ── src/styles/moods.css ─────────────────────────────────────
+   Variables de ambiente por escena.
+   Se leen desde renderer.js para teñir el canvas.
+   No tocan variables de UI — conviven con cualquier data-theme.
+──────────────────────────────────────────────────────────────*/
+
+/* Valores base compartidos */
+:root {
+  --mood-tint:         rgba(0,0,0,0);
+  --mood-shadow:       rgba(0,0,0,0.85);
+  --mood-fog:          rgba(0,0,0,0.92);
+  --mood-ambient-rgb:  null;
+  --mood-vignette:     rgba(0,0,0,0);
+}
+
+/* ── Normal ── */
+[data-mood="normal"] {
+  --mood-tint:        rgba(0,0,0,0);
+  --mood-shadow:      rgba(0,0,0,0.85);
+  --mood-fog:         rgba(0,0,0,0.92);
+  --mood-vignette:    rgba(0,0,0,0);
+}
+
+/* ── Dungeon ── */
+[data-mood="dungeon"] {
+  --mood-tint:        rgba(20,10,5,0.18);
+  --mood-shadow:      rgba(8,4,2,0.92);
+  --mood-fog:         rgba(10,5,2,0.95);
+  --mood-vignette:    rgba(10,4,0,0.35);
+  --mood-ambient-rgb: 60,30,10;
+}
+
+/* ── Forest ── */
+[data-mood="forest"] {
+  --mood-tint:        rgba(5,20,5,0.15);
+  --mood-shadow:      rgba(2,12,4,0.90);
+  --mood-fog:         rgba(4,14,6,0.93);
+  --mood-vignette:    rgba(2,10,2,0.28);
+  --mood-ambient-rgb: 10,40,15;
+}
+
+/* ── Hell ── */
+[data-mood="hell"] {
+  --mood-tint:        rgba(40,5,0,0.22);
+  --mood-shadow:      rgba(20,2,0,0.93);
+  --mood-fog:         rgba(25,3,0,0.94);
+  --mood-vignette:    rgba(30,2,0,0.45);
+  --mood-ambient-rgb: 80,15,0;
+}
+
+/* ── Ice ── */
+[data-mood="ice"] {
+  --mood-tint:        rgba(0,15,35,0.18);
+  --mood-shadow:      rgba(0,8,22,0.91);
+  --mood-fog:         rgba(0,10,28,0.93);
+  --mood-vignette:    rgba(0,6,20,0.32);
+  --mood-ambient-rgb: 0,20,60;
+}

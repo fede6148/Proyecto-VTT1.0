@@ -1,0 +1,1248 @@
+/* ── src/components/table/Toolbar.module.css ─────────────────── */
+
+.toolbar {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+  flex:        1;
+  min-width:   0;
+}
+
+/* Grupo de herramientas */
+.toolGroup {
+  display:     flex;
+  align-items: center;
+  gap:         2px;
+}
+
+/* Herramienta base */
+.tool {
+  background:    transparent;
+  border:        1px solid transparent;
+  color:         var(--text-muted, #888);
+  font-size:     var(--text-base, 0.9rem);
+  min-width:     34px;
+  height:        34px;
+  border-radius: var(--radius-md, 6px);
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  gap:           4px;
+  padding:       0 8px;
+  transition:    all 0.12s;
+  white-space:   nowrap;
+  position:      relative;
+  flex-shrink:   0;
+}
+.tool:hover {
+  color:      var(--text-primary, #e8e8f0);
+  background: var(--bg-hover, rgba(255,255,255,0.07));
+}
+
+/* Herramienta activa */
+.toolActive {
+  color:        var(--gold-default, #f0c040) !important;
+  background:   var(--gold-dim, rgba(240,192,64,0.1)) !important;
+  border-color: var(--gold-muted, rgba(240,192,64,0.25)) !important;
+}
+
+/* Toggle (niebla, iluminación, NPC) */
+.toggleTool {
+  min-width:     80px;
+  height:        32px;
+  border-radius: 6px;
+  border:        1px solid rgba(255,255,255,0.07);
+  background:    rgba(255,255,255,0.03);
+  font-size:     0.75rem;
+  padding:       0 8px;
+  gap:           4px;
+  flex-direction: column;
+  align-items:   flex-start;
+  height:        auto;
+  min-height:    36px;
+  padding:       4px 8px;
+}
+.toggleTool:hover { border-color: rgba(255,255,255,0.12); }
+
+/* Estado ON */
+.toggleOn {
+  border-color: rgba(74,222,128,0.25) !important;
+  background:   rgba(74,222,128,0.06) !important;
+}
+.toggleOn:hover { background: rgba(74,222,128,0.1) !important; }
+
+/* Estado OFF */
+.toggleOff {
+  border-color: rgba(248,113,113,0.2) !important;
+  background:   rgba(248,113,113,0.04) !important;
+  opacity:      0.8;
+}
+
+/* Primera línea del toggle: icon + label + dot */
+.toggleTool {
+  flex-direction: row;
+  align-items:    center;
+  height:         34px;
+  padding:        0 8px;
+  min-height:     unset;
+}
+
+/* Icono */
+.toolIcon {
+  font-size:   0.88rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Label principal */
+.toolLabel {
+  font-size:   0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color:       var(--text-secondary, #aaa);
+  line-height: 1;
+}
+.toggleOn  .toolLabel { color: #4ade80; }
+.toggleOff .toolLabel { color: #f87171; }
+
+/* Label LUZ */
+.toolLabel2 {
+  font-size:   0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color:       var(--text-secondary, #aaa);
+  line-height: 1;
+}
+.toggleOn  .toolLabel2 { color: #f9f34b; }
+.toggleOff .toolLabel2 { color: #f9a81c; }
+
+/* Sub-label (General/Puntual) */
+.toggleSubLabel {
+  font-size:   0.64rem;
+  color:       var(--text-muted, #666);
+  margin-left: 1px;
+}
+.toggleOn  .toggleSubLabel { color: rgba(237, 245, 78, 0.7); }
+.toggleOff .toggleSubLabel { color: rgba(234, 186, 12, 0.7); }
+
+/* Dot indicador */
+.toggleDot {
+  width:        5px;
+  height:       5px;
+  border-radius: 50%;
+  flex-shrink:  0;
+  margin-left:  2px;
+}
+.dotOn  { background: #4ade80; box-shadow: 0 0 4px #4ade80; }
+.dotOff { background: #f87171; box-shadow: 0 0 4px #f87171; }
+
+/* Dot indicador LUZ */
+.toggleDotLUZ {
+  width:        5px;
+  height:       5px;
+  border-radius: 50%;
+  flex-shrink:  0;
+  margin-left:  2px;
+}
+.dotOn  { background: #4ade80; box-shadow: 0 0 4px #4ade80; }
+.dotOff { background: #f87171; box-shadow: 0 0 4px #f87171; }
+
+/* Chevron */
+.chevron {
+  font-size:   0.58rem;
+  opacity:     0.55;
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+/* Separador */
+.separator {
+  width:       1px;
+  height:      22px;
+  background:  var(--color-border, rgba(255,255,255,0.08));
+  margin:      0 3px;
+  flex-shrink: 0;
+}
+
+/* ── Dropdown wrapper genérico ──────────────────────────────── */
+.dropWrapper {
+  position:    relative;
+  flex-shrink: 0;
+}
+
+/* Dropdown genérico (NPC, etc.) */
+.dropdown {
+  position:      absolute;
+  top:           calc(100% + 6px);
+  left:          0;
+  min-width:     180px;
+  background:    var(--color-surface, #1a1a2e);
+  border:        1px solid var(--color-border, rgba(255,255,255,0.1));
+  border-radius: 10px;
+  box-shadow:    0 16px 40px rgba(0,0,0,0.7);
+  z-index:       200;
+  overflow:      hidden;
+  animation:     dropFadeIn 0.13s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes dropFadeIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.dropHeader {
+  padding:     8px 12px 6px;
+  font-size:   0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color:       var(--text-muted, #666);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.dropItem {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+  width:       100%;
+  padding:     8px 12px;
+  background:  transparent;
+  border:      none;
+  color:       var(--text-primary, #e8e8f0);
+  font-size:   0.83rem;
+  cursor:      pointer;
+  text-align:  left;
+  transition:  background 0.1s;
+}
+.dropItem:hover { background: rgba(255,255,255,0.05); }
+
+/* ── Botón Gestión de Mapas ─────────────────────────────────── */
+.mapBtn {
+  gap:       5px;
+  min-width: 50px;
+  font-size: 0.85rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   POPUP HORIZONTAL — FOG, Regla, tipo de regla
+   ══════════════════════════════════════════════════════════════ */
+
+.horizPopup {
+  position:       absolute;
+  top:            calc(100% + 6px);
+  left:           0;
+  z-index:        500;
+  display:        flex;
+  flex-direction: row;
+  align-items:    stretch;
+  gap:            0;
+  background:     #15151f;
+  border:         1px solid rgba(255,255,255,0.10);
+  border-radius:  10px;
+  box-shadow:     0 8px 32px rgba(0,0,0,0.65);
+  /* overflow:       hidden; */
+  animation:      popupFadeIn 0.14s ease;
+  white-space:    nowrap;
+}
+
+@keyframes popupFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Variante que aparece debajo a la derecha */
+.horizPopupType {
+  top:  calc(100% + 4px);
+  left: 0;
+}
+
+.popupBtn {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  gap:             4px;
+  padding:         10px 14px;
+  background:      none;
+  border:          none;
+  color:           var(--text-secondary, #9999b8);
+  font-size:       0.72rem;
+  cursor:          pointer;
+  transition:      background 0.12s, color 0.12s;
+  min-width:       72px;
+}
+.popupBtn:hover {
+  background: rgba(255,255,255,0.06);
+  color:      var(--text-primary, #e8e8f0);
+}
+.popupBtnActive {
+  background:   rgba(200,150,60,0.15) !important;
+  color:        var(--gold-default, #c8963c) !important;
+}
+.popupBtnDanger {
+  color: var(--color-danger, #f87171) !important;
+}
+.popupBtnDanger:hover {
+  background: rgba(248,113,113,0.1) !important;
+}
+
+.popupBtn > span:first-child {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.popupSep {
+  width:      1px;
+  background: rgba(255,255,255,0.07);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.popupRow {
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  padding:     8px 12px;
+}
+
+.popupLabel {
+  font-size:  0.72rem;
+  color:      var(--text-secondary, #9999b8);
+  white-space: nowrap;
+}
+
+.popupSpinner {
+  width:         52px;
+  padding:       3px 5px;
+  border-radius: 5px;
+  border:        1px solid rgba(255,255,255,0.12);
+  background:    rgba(255,255,255,0.05);
+  color:         var(--text-primary, #e8e8f0);
+  font-size:     0.78rem;
+  text-align:    center;
+}
+.popupSpinner:focus { outline: none; border-color: rgba(200,150,60,0.4); }
+
+/* ── Dropdown genérico ────────────────────────────────────────── */
+.dropBadge {
+  font-size:     0.65rem;
+  padding:       1px 5px;
+  border-radius: 3px;
+  background:    rgba(200,150,60,0.15);
+  color:         var(--gold-default, #c8963c);
+  margin-left:   auto;
+  flex-shrink:   0;
+}
+
+.dropItemActive {
+  background:   rgba(200,150,60,0.08) !important;
+  color:        var(--gold-default, #c8963c) !important;
+}
+
+/* ── Toolbar label pequeño ────────────────────────────────────── */
+.toolLabel {
+  font-size:  0.72rem;
+  max-width:  90px;
+  overflow:   hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   Initiative 2.0 — Toolbar + Popover
+   ══════════════════════════════════════════════════════════════ */
+
+.initiativeTool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.initiativeCurrentBtn {
+  height: 50px;
+  min-width: 230px;
+  max-width: 310px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(200,150,60,.48);
+  background: linear-gradient(180deg, rgba(92,62,19,.95), rgba(54,37,16,.92));
+  color: var(--text-primary, #f4f1ff);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 8px 22px rgba(0,0,0,.28);
+}
+
+.initiativeCurrentBtn:hover {
+  border-color: rgba(240,192,64,.72);
+  background: linear-gradient(180deg, rgba(112,76,23,.98), rgba(60,41,18,.96));
+}
+
+.initiativeCurrentName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: .045em;
+  font-size: .82rem;
+  text-align: left;
+}
+
+.initiativeNextBtn {
+  height: 50px;
+  min-width: 138px;
+  padding: 0 16px;
+  border-radius: 11px;
+  border: 1px solid rgba(74,222,128,.34);
+  background: linear-gradient(180deg, rgba(38,93,43,.96), rgba(24,69,33,.95));
+  color: #f3fff6;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .055em;
+  cursor: pointer;
+}
+
+.initiativeNextBtn:hover {
+  border-color: rgba(74,222,128,.62);
+  background: linear-gradient(180deg, rgba(47,119,54,.96), rgba(28,82,39,.96));
+}
+
+.initiativeEndBtn {
+  height: 50px;
+  min-width: 58px;
+  padding: 0 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(248,113,113,.42);
+  background: linear-gradient(180deg, rgba(122,43,24,.97), rgba(90,30,20,.96));
+  color: #fff2ee;
+  font-size: 1.35rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.initiativeEndBtn:hover {
+  border-color: rgba(248,113,113,.74);
+  background: linear-gradient(180deg, rgba(150,52,27,.98), rgba(108,35,22,.98));
+}
+
+.initiativePopover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 646px;
+  max-width: calc(100vw - 32px);
+  padding: 16px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.08);
+  background: rgba(24,24,35,.98);
+  box-shadow: 0 24px 60px rgba(0,0,0,.72);
+  z-index: 900;
+  animation: dropFadeIn .13s cubic-bezier(0.16,1,0.3,1);
+}
+
+.initiativeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.initiativeHeader strong {
+  display: block;
+  color: var(--text-primary, #f4f1ff);
+  font-size: 1.05rem;
+}
+
+.initiativeMeta {
+  display: flex;
+  gap: 22px;
+  margin-top: 6px;
+  color: var(--text-muted, #9b98a8);
+  font-size: .86rem;
+  font-weight: 800;
+}
+
+.initiativeRollMissingBtn {
+  min-width: 200px;
+  min-height: 88px;
+  padding: 12px 18px;
+  border-radius: 11px;
+  border: 1px solid rgba(200,150,60,.42);
+  background: rgba(52,42,34,.92);
+  color: var(--text-primary, #f4f1ff);
+  font-weight: 950;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  cursor: pointer;
+}
+
+.initiativeRollMissingBtn:hover {
+  border-color: rgba(240,192,64,.72);
+  background: rgba(70,55,40,.96);
+}
+
+.initiativeList {
+  display: grid;
+  gap: 9px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.initiativeRow {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 42px 76px;
+  gap: 10px;
+  align-items: center;
+  min-height: 74px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.07);
+  background: rgba(255,255,255,.035);
+  transition: border-color .12s, background .12s, opacity .12s;
+}
+
+.initiativeRowCurrent {
+  border-color: rgba(200,150,60,.72);
+  background: rgba(92,70,44,.45);
+  opacity: 1;
+}
+
+.initiativeRowWaiting {
+  opacity: .62;
+}
+
+.initiativeRowDead {
+  border-color: rgba(248,113,113,.28);
+  background: rgba(88,25,33,.22);
+  opacity: .48;
+}
+
+.initiativeTurnMark {
+  color: var(--text-primary, #f4f1ff);
+  font-size: 1.05rem;
+  font-weight: 900;
+  opacity: .78;
+}
+
+.initiativeInfo {
+  min-width: 0;
+}
+
+.initiativeNameLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.initiativeNameLine strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary, #f4f1ff);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.initiativeInfo small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted, #9b98a8);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.initiativePlayerBadge,
+.initiativeNpcBadge,
+.initiativeDeadBadge {
+  flex-shrink: 0;
+  padding: 2px 5px;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 950;
+  letter-spacing: .05em;
+}
+
+.initiativePlayerBadge {
+  color: #bfe3ff;
+  background: rgba(96,165,250,.16);
+  border: 1px solid rgba(96,165,250,.26);
+}
+
+.initiativeNpcBadge {
+  color: #ffd2b7;
+  background: rgba(251,146,60,.14);
+  border: 1px solid rgba(251,146,60,.24);
+}
+
+.initiativeDeadBadge {
+  color: #fecaca;
+  background: rgba(248,113,113,.18);
+  border: 1px solid rgba(248,113,113,.28);
+}
+
+.initiativeHpBar {
+  margin-top: 8px;
+  width: min(234px, 100%);
+  height: 9px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.28);
+  background: rgba(255,255,255,.12);
+}
+
+.initiativeHpFill {
+  height: 100%;
+  background: linear-gradient(90deg, #7f1d1d, #b45309);
+  border-right: 1px solid rgba(255,255,255,.38);
+}
+
+.initiativeDiceBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid rgba(200,150,60,.32);
+  background: rgba(200,150,60,.1);
+  color: var(--text-primary, #f4f1ff);
+  cursor: pointer;
+}
+
+.initiativeDiceBtn:hover {
+  border-color: rgba(240,192,64,.62);
+  background: rgba(200,150,60,.18);
+}
+
+.initiativeSpacer {
+  width: 36px;
+  height: 1px;
+}
+
+.initiativeInput {
+  width: 66px;
+  height: 44px;
+  border-radius: 11px;
+  border: 1px solid rgba(200,150,60,.28);
+  background: rgba(0,0,0,.32);
+  color: var(--text-primary, #f4f1ff);
+  text-align: center;
+  font-size: 1.18rem;
+  font-weight: 900;
+  outline: none;
+}
+
+.initiativeInput:disabled {
+  opacity: .78;
+  cursor: default;
+}
+
+.initiativeInput:focus {
+  border-color: rgba(240,192,64,.7);
+  box-shadow: 0 0 0 2px rgba(200,150,60,.13);
+}
+
+.initiativeFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.initiativeFooterBtn,
+.initiativeFooterDanger {
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(255,255,255,.045);
+  color: var(--text-primary, #f4f1ff);
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.initiativeFooterBtn:hover {
+  background: rgba(255,255,255,.08);
+}
+
+.initiativeFooterDanger {
+  border-color: rgba(248,113,113,.32);
+  background: rgba(248,113,113,.09);
+}
+
+.initiativeFooterDanger:hover {
+  background: rgba(248,113,113,.16);
+}
+
+.initiativeEmpty {
+  margin: 0;
+  color: var(--text-muted, #9b98a8);
+  font-size: .86rem;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Initiative 2.0 — Compact toolbar proportions override
+   Mantiene la UI proporcionada al resto del toolbar.
+   ══════════════════════════════════════════════════════════════ */
+
+.initiativeTool {
+  gap: 4px;
+  align-items: center;
+}
+
+.initiativeCurrentBtn {
+  height: 34px;
+  min-width: 142px;
+  max-width: 210px;
+  padding: 0 9px;
+  border-radius: var(--radius-md, 8px);
+  gap: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05),
+    0 3px 10px rgba(0,0,0,.22);
+}
+
+.initiativeCurrentName {
+  font-size: 0.72rem;
+  letter-spacing: 0.035em;
+  font-weight: 800;
+}
+
+.initiativeNextBtn {
+  height: 34px;
+  min-width: 92px;
+  padding: 0 10px;
+  border-radius: var(--radius-md, 8px);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  font-weight: 850;
+}
+
+.initiativeEndBtn {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-md, 8px);
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.initiativePopover {
+  top: calc(100% + 6px);
+  width: 460px;
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.initiativeHeader {
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.initiativeHeader strong {
+  font-size: 0.86rem;
+}
+
+.initiativeMeta {
+  gap: 10px;
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.initiativeRollMissingBtn {
+  min-width: 126px;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 0.66rem;
+  letter-spacing: 0.035em;
+}
+
+.initiativeList {
+  gap: 5px;
+  max-height: min(320px, calc(100vh - 190px));
+  padding-right: 3px;
+}
+
+.initiativeRow {
+  grid-template-columns: 26px minmax(0, 1fr) 30px 54px;
+  gap: 6px;
+  min-height: 50px;
+  padding: 7px 8px;
+  border-radius: 9px;
+}
+
+.initiativeTurnMark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+}
+
+.initiativeInfo {
+  min-width: 0;
+  gap: 2px;
+}
+
+.initiativeNameLine {
+  gap: 4px;
+  min-width: 0;
+}
+
+.initiativeNameLine strong {
+  font-size: 0.76rem;
+  line-height: 1.15;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.initiativeInfo small {
+  font-size: 0.62rem;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.initiativeDeadBadge,
+.initiativePlayerBadge,
+.initiativeNpcBadge {
+  font-size: 0.56rem;
+  padding: 1px 4px;
+  border-radius: 999px;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.initiativeHpBar {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+}
+
+.initiativeDiceBtn {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 7px;
+  font-size: 0.88rem;
+}
+
+.initiativeSpacer {
+  width: 28px;
+  min-width: 28px;
+}
+
+.initiativeInput {
+  width: 54px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.initiativeFooter {
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+.initiativeFooterBtn,
+.initiativeFooterDanger {
+  height: 30px;
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.035em;
+}
+
+.initiativeEmpty {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .initiativeCurrentBtn {
+    min-width: 112px;
+    max-width: 150px;
+  }
+
+  .initiativeCurrentName {
+    font-size: 0.68rem;
+  }
+
+  .initiativeNextBtn {
+    min-width: 36px;
+    width: 36px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .initiativeNextBtn::before {
+    content: '▶';
+    font-size: 0.78rem;
+  }
+
+  .initiativePopover {
+    width: 390px;
+    max-width: calc(100vw - 18px);
+  }
+
+  .initiativeRow {
+    grid-template-columns: 24px minmax(0, 1fr) 28px 50px;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   Initiative 2.0 — Skip turn manual
+   ══════════════════════════════════════════════════════════════ */
+
+.initiativeSkipBtn {
+  height: 34px;
+  min-width: 74px;
+  padding: 0 9px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(96,165,250,.36);
+  background:
+    linear-gradient(180deg, rgba(40,76,126,.78), rgba(25,52,92,.76));
+  color: #dbeafe;
+  font-size: 0.68rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background .12s ease,
+    border-color .12s ease,
+    color .12s ease,
+    transform .12s ease;
+}
+
+.initiativeSkipBtn:hover {
+  border-color: rgba(96,165,250,.62);
+  background:
+    linear-gradient(180deg, rgba(48,95,158,.86), rgba(30,64,112,.84));
+  color: #eff6ff;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .initiativeSkipBtn {
+    min-width: 36px;
+    width: 36px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .initiativeSkipBtn::before {
+    content: '⏭';
+    font-size: 0.78rem;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   Initiative 2.0 — Center current turn button
+   ══════════════════════════════════════════════════════════════ */
+
+.initiativeCenterBtn {
+  height: 34px;
+  min-width: 82px;
+  padding: 0 10px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(200,150,60,.34);
+  background:
+    linear-gradient(180deg, rgba(92,70,44,.72), rgba(54,37,16,.72));
+  color: var(--gold-bright, #f0c040);
+  font-size: 0.68rem;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background .12s ease,
+    border-color .12s ease,
+    color .12s ease,
+    transform .12s ease;
+}
+
+.initiativeCenterBtn:hover {
+  border-color: rgba(240,192,64,.68);
+  background:
+    linear-gradient(180deg, rgba(112,76,23,.86), rgba(60,41,18,.84));
+  color: #fff3c4;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 900px) {
+  .initiativeCenterBtn {
+    min-width: 36px;
+    width: 36px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .initiativeCenterBtn::before {
+    content: '🎯';
+    font-size: 0.78rem;
+  }
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   Token multi-select — Compact action bar
+   ══════════════════════════════════════════════════════════════ */
+
+.tokenSelectionBar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 780;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(96,165,250,.32);
+  background: linear-gradient(180deg, rgba(22,28,44,.96), rgba(14,18,28,.94));
+  color: var(--text-primary, #f4f1ff);
+  box-shadow: 0 16px 42px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(8px);
+}
+
+.tokenSelectionCount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 6px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.tokenSelectionCount strong {
+  color: #bfdbfe;
+  font-size: .82rem;
+  font-weight: 950;
+}
+
+.tokenSelectionDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #60a5fa;
+  box-shadow: 0 0 8px rgba(96,165,250,.9);
+}
+
+.tokenSelectionMenuWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tokenSelectionMoreBtn {
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(200,150,60,.34);
+  background: linear-gradient(180deg, rgba(92,70,44,.72), rgba(54,37,16,.72));
+  color: var(--gold-bright, #f0c040);
+  font-size: .68rem;
+  font-weight: 900;
+  letter-spacing: .045em;
+  cursor: pointer;
+}
+
+.tokenSelectionMoreBtn:hover {
+  border-color: rgba(240,192,64,.68);
+  background: linear-gradient(180deg, rgba(112,76,23,.86), rgba(60,41,18,.84));
+  color: #fff3c4;
+}
+
+.tokenSelectionMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  width: 268px;
+  max-width: calc(100vw - 24px);
+  padding: 7px;
+  max-height: min(430px, calc(100vh - 120px));
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(22,22,32,.98);
+  box-shadow: 0 18px 52px rgba(0,0,0,.72);
+  animation: dropFadeIn .13s cubic-bezier(0.16,1,0.3,1);
+}
+
+.tokenSelectionMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary, #f4f1ff);
+  font-size: .76rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tokenSelectionMenuItem:hover {
+  background: rgba(255,255,255,.07);
+}
+
+.tokenSelectionMenuItem span {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.tokenSelectionMenuSep {
+  height: 1px;
+  margin: 5px 4px;
+  background: rgba(255,255,255,.08);
+}
+
+.tokenSelectionMenuDanger {
+  color: #fecaca;
+}
+
+.tokenSelectionMenuDanger:hover {
+  background: rgba(248,113,113,.12);
+  color: #fff1f1;
+}
+
+
+
+.tokenSelectionMenuSection {
+  padding: 5px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.tokenSelectionMenuSection + .tokenSelectionMenuSection {
+  margin-top: 6px;
+  border-top: 1px solid rgba(255,255,255,.065);
+  padding-top: 8px;
+}
+
+.tokenSelectionMenuLabel {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 0 7px 4px;
+  color: var(--text-muted, #9b98a8);
+  font-size: .58rem;
+  font-weight: 950;
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+
+.tokenSelectionConditionGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 2px 1px 0;
+}
+
+.tokenSelectionConditionBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,.075);
+  background: rgba(255,255,255,.035);
+  color: var(--text-primary, #f4f1ff);
+  font-size: .94rem;
+  cursor: pointer;
+  transition:
+    background .12s ease,
+    border-color .12s ease,
+    transform .12s ease;
+}
+
+.tokenSelectionConditionBtn:hover {
+  border-color: rgba(96,165,250,.42);
+  background: rgba(96,165,250,.11);
+  transform: translateY(-1px);
+}
+
+.tokenSelectionConditionBtn small {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,.48);
+  color: #bfdbfe;
+  font-size: .55rem;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.tokenSelectionConditionHint {
+  margin-top: 5px;
+  padding: 0 6px 2px;
+  color: var(--text-muted, #9b98a8);
+  font-size: .58rem;
+  line-height: 1.25;
+  opacity: .82;
+}
+
+@media (max-width: 760px) {
+  .tokenSelectionBar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    transform: none;
+    justify-content: space-between;
+  }
+
+  .tokenSelectionCount {
+    font-size: .68rem;
+  }
+
+  .tokenSelectionMenu {
+    right: 0;
+    left: auto;
+    width: min(268px, calc(100vw - 24px));
+    min-width: 210px;
+  }
+}

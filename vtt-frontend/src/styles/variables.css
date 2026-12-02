@@ -1,0 +1,225 @@
+/* ── src/styles/variables.css ─────────────────────────────────────────
+ *
+ *  SISTEMA UNIFICADO DE VARIABLES CSS — VTT
+ *  ==========================================
+ *  Este archivo reemplaza theme.css, index.css (variables) y el
+ *  variables.css anterior. Es LA única fuente de variables CSS.
+ *
+ *  IMPORTANTE: Mantiene AMBOS sistemas de nombres para compatibilidad:
+ *    - Sistema original: --bg-base, --gold-default, --text-primary, etc.
+ *    - Sistema nuevo:    --color-bg, --color-primary, --color-text, etc.
+ *  Los aliases apuntan a las mismas variables para que todo funcione.
+ * ─────────────────────────────────────────────────────────────────── */
+
+:root {
+
+  /* ══════════════════════════════════════════════════════════════
+     SISTEMA ORIGINAL (theme.css) — NO TOCAR, componentes dependen de estas
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── Backgrounds ── */
+  --bg-void:        #0a0a0f;
+  --bg-base:        #111118;
+  --bg-surface:     #1a1a24;
+  --bg-elevated:    #22222f;
+  --bg-hover:       #2a2a3a;
+  --bg-active:      #32324a;
+
+  /* ── Bordes ── */
+  --border-subtle:  #2a2a3a;
+  --border-default: #3a3a52;
+  --border-strong:  #5a5a7a;
+
+  /* ── Texto ── */
+  --text-primary:   #e8e8f0;
+  --text-secondary: #9999b8;
+  --text-muted:     #5a5a7a;
+  --text-inverse:   #0a0a0f;
+
+  /* ── Acento: oro ── */
+  --gold-bright:    #f0c040;
+  --gold-default:   #c8963c;
+  --gold-muted:     #8a6428;
+  --gold-dim:       #4a3418;
+
+  /* ── Acento: púrpura ── */
+  --purple-bright:  #c084fc;
+  --purple-default: #9060d8;
+  --purple-muted:   #5a3a8a;
+  --purple-dim:     #2a1a4a;
+
+  /* ── Semánticos ── */
+  --color-success:  #4ade80;
+  --color-warning:  #fb923c;
+  --color-danger:   #f87171;
+  --color-info:     #60a5fa;
+
+  /* ── HP bars ── */
+  --hp-full:   #4ade80;
+  --hp-mid:    #facc15;
+  --hp-low:    #f87171;
+  --hp-dead:   #6b7280;
+
+  /* ── Tipografía ── */
+  --font-display: 'Cinzel', 'Palatino Linotype', serif;
+  --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans:    'Inter', 'Segoe UI', system-ui, sans-serif; /* alias */
+
+  /* ── Tamaños de fuente ── */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+
+  /* ── Espaciado ── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ── Radios ── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-full: 9999px;
+
+  /* ── Sombras ── */
+  --shadow-sm:     0 1px 3px  rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 12px rgba(0,0,0,0.5);
+  --shadow-lg:     0 8px 32px rgba(0,0,0,0.6);
+  --shadow-gold:   0 0 16px rgba(200,150,60,0.3);
+  --shadow-purple: 0 0 16px rgba(144,96,216,0.3);
+
+  /* ── Transiciones ── */
+  --transition-fast:   150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow:   400ms ease;
+
+  /* ══════════════════════════════════════════════════════════════
+     SISTEMA NUEVO (variables.css) — MapManagerPanel, ThemeSelector, etc.
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── Fondos y superficies ── */
+  --color-bg:              var(--bg-base);
+  --color-bg-secondary:    var(--bg-surface);
+  --color-surface:         rgba(26,26,36,0.97);
+  --color-surface-elevated: rgba(255,255,255,0.025);
+  --color-surface-raised:   rgba(255,255,255,0.04);
+  --color-surface-overlay: rgba(10,10,18,0.98);
+
+  /* ── Texto ── */
+  --color-text:           var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+  --color-text-inverse:   var(--text-inverse);
+
+  /* ── Acento primario → oro ── */
+  --color-primary:        var(--gold-default);
+  --color-primary-dim:    rgba(200,150,60,0.18);
+  --color-primary-border: rgba(200,150,60,0.38);
+  --color-primary-text:   var(--gold-bright);
+
+  /* ── Acento secundario → púrpura ── */
+  --color-secondary:        var(--purple-default);
+  --color-secondary-dim:    rgba(144,96,216,0.18);
+  --color-secondary-border: rgba(144,96,216,0.38);
+  --color-secondary-text:   var(--purple-bright);
+
+  /* ── Bordes ── */
+  --color-border:        rgba(255,255,255,0.08);
+  --color-border-strong: rgba(255,255,255,0.14);
+  --color-border-subtle: rgba(255,255,255,0.04);
+  --color-divider:       rgba(255,255,255,0.06);
+
+  /* ── Sombras adicionales ── */
+  --shadow-glow:  0 0 18px rgba(200,150,60,0.18);
+  --blur-panel:   blur(16px);
+  --blur-overlay: blur(24px);
+
+  /* ── Hover y selección ── */
+  --color-hover:    rgba(255,255,255,0.05);
+  --color-focus:    rgba(200,150,60,0.4);
+  --color-selected: rgba(200,150,60,0.12);
+
+  /* ── Feedback ── */
+  --color-success-dim:    rgba(74,222,128,0.15);
+  --color-success-border: rgba(74,222,128,0.25);
+  --color-error:          var(--color-danger);
+  --color-error-dim:      rgba(248,113,113,0.15);
+  --color-error-border:   rgba(248,113,113,0.3);
+  --color-info-border:    rgba(96,165,250,0.3);
+  --color-warning-dim:    rgba(251,191,36,0.15);
+
+  /* ── Botones toolbar ── */
+  --toolbar-btn-bg:            rgba(255,255,255,0.04);
+  --toolbar-btn-border:        rgba(255,255,255,0.08);
+  --toolbar-btn-hover:         rgba(255,255,255,0.09);
+  --toolbar-btn-active-bg:     rgba(200,150,60,0.15);
+  --toolbar-btn-active-border: rgba(200,150,60,0.38);
+  --toolbar-btn-active-color:  var(--gold-bright);
+  --toolbar-btn-danger-bg:     rgba(248,113,113,0.12);
+  --toolbar-btn-danger-border: rgba(248,113,113,0.3);
+  --toolbar-btn-danger-color:  var(--color-danger);
+  --toolbar-btn-danger-hover:  rgba(248,113,113,0.2);
+
+  /* ── Tabs ── */
+  --tab-active-color:  var(--gold-default);
+  --tab-active-border: var(--gold-default);
+  --tab-inactive-color: var(--text-secondary);
+
+  /* ── Border radius aliases ── */
+  --border-radius-sm: var(--radius-sm);
+  --border-radius-md: var(--radius-md);
+  --border-radius-lg: var(--radius-lg);
+  --border-radius-xl: var(--radius-xl);
+
+  /* ── Canvas ── */
+  --canvas-bg:            #0f0f1a;
+  --canvas-grid-color:    rgba(255,255,255,0.06);
+  --canvas-fog-color:     rgba(0,0,0,0.88);
+  --wall-color:           #ef4444;
+  --wall-color-dim:       rgba(239,68,68,0.4);
+  --light-gizmo-color:    rgba(240,192,64,0.6);
+  --light-selected-color: rgba(240,192,64,0.9);
+  --fog-unrevealed:       rgba(0,0,0,0.88);
+  --fog-explored:         rgba(0,0,0,0.45);
+
+  /* ── Tokens ── */
+  --token-player-border:  rgba(96,165,250,0.8);
+  --token-npc-border:     rgba(248,113,113,0.6);
+  --token-selected-glow:  0 0 10px rgba(200,150,60,0.6);
+
+  /* ══════════════════════════════════════════════════════════════
+     ALIASES LEGACY — variables usadas en componentes existentes
+     que no pertenecen a ninguno de los dos sistemas anteriores.
+     ══════════════════════════════════════════════════════════════ */
+
+  /* Usadas en MapManagerPanel.wall.module.css */
+  --bg-panel:    rgba(14,14,24,0.98);
+  --bg-header:   rgba(16,16,26,0.98);
+  --bg-btn:      rgba(42,42,64,0.8);
+  --bg-hint:     rgba(22,22,48,0.8);
+  --accent:      var(--purple-default);
+  --accent-bg:   var(--purple-dim);
+  --accent-dim:  rgba(144,96,216,0.45);
+  --border:      var(--border-default);
+  --warning:     var(--color-warning);
+
+  /* Usadas en RightPanel.module.css, TablePage.module.css */
+  --color-surface-raised: rgba(255,255,255,0.04);
+
+  /* Usadas en Button.jsx / Input.jsx / Modal.jsx si tienen vars propias */
+  --btn-primary-bg:     var(--gold-default);
+  --btn-primary-hover:  var(--gold-bright);
+  --btn-primary-text:   var(--bg-void);
+}

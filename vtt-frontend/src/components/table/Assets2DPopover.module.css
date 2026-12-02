@@ -1,0 +1,329 @@
+/* ── Assets2DPopover.module.css ───────────────────────────────
+   Popover lateral — misma posición que WallToolPopover,
+   LightToolPopover, RegionToolPopover.
+──────────────────────────────────────────────────────────────*/
+
+.popover {
+  position:      fixed;
+  left:          var(--pop-left);
+  top:           var(--pop-top);
+  max-height:    var(--pop-max-h, 70vh);
+  z-index:       300;
+  width:         320px;
+  background:    var(--color-surface);
+  border:        1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow:    0 8px 32px rgba(0,0,0,0.45);
+  display:       flex;
+  flex-direction: column;
+  overflow:      hidden;
+}
+
+/* ── Header ── */
+.header {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         var(--space-3) var(--space-4);
+  border-bottom:   1px solid var(--color-border);
+  flex-shrink:     0;
+}
+
+.headerTitle {
+  font-size:   var(--text-sm);
+  font-weight: 600;
+  color:       var(--color-text);
+}
+
+.closeBtn {
+  background:    none;
+  border:        none;
+  color:         var(--color-text-muted);
+  font-size:     1rem;
+  cursor:        pointer;
+  padding:       2px 4px;
+  border-radius: var(--radius-sm);
+  line-height:   1;
+  transition:    color 0.15s;
+}
+.closeBtn:hover { color: var(--color-text); }
+
+/* ── Tabs ── */
+.tabs {
+  display:       flex;
+  gap:           var(--space-1);
+  padding:       var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink:   0;
+  flex-wrap:     wrap;
+}
+
+.tab {
+  background:    none;
+  border:        1px solid transparent;
+  border-radius: var(--radius-md);
+  padding:       2px var(--space-2);
+  font-size:     0.7rem;
+  color:         var(--color-text-muted);
+  cursor:        pointer;
+  transition:    all 0.15s;
+}
+.tab:hover { color: var(--color-text); border-color: var(--color-border); }
+.tabActive {
+  background:   var(--color-primary);
+  color:        #fff;
+  border-color: var(--color-primary);
+}
+
+/* ── Upload zone ── */
+.uploadZone {
+  margin:         var(--space-3) var(--space-4) 0;
+  border:         2px dashed var(--color-border);
+  border-radius:  var(--radius-md);
+  padding:        var(--space-3);
+  text-align:     center;
+  cursor:         pointer;
+  font-size:      0.75rem;
+  color:          var(--color-text-muted);
+  transition:     border-color 0.2s, background 0.2s;
+  flex-shrink:    0;
+}
+.uploadZone:hover,
+.uploadZoneDragging {
+  border-color: var(--color-primary);
+  background:   color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+.uploadZone p {
+  margin:    2px 0 0;
+  font-size: 0.65rem;
+  opacity:   0.6;
+}
+.uploadInput { display: none; }
+
+.progressBar {
+  margin:       var(--space-1) var(--space-4) 0;
+  height:       3px;
+  background:   var(--color-border);
+  border-radius: 2px;
+  overflow:     hidden;
+  flex-shrink:  0;
+}
+.progressFill {
+  height:     100%;
+  background: var(--color-primary);
+  transition: width 0.2s;
+}
+
+/* ── Badge mapa activo ── */
+.activeMapBadge {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-1);
+  font-size:     0.65rem;
+  color:         var(--color-text-muted);
+  padding:       var(--space-1) var(--space-2);
+  background:    var(--color-surface-raised);
+  border-radius: var(--radius-sm);
+  margin:        var(--space-2) var(--space-4) 0;
+  flex-shrink:   0;
+}
+.activeMapBadge strong { color: var(--color-text); }
+
+/* ── Grid ── */
+.grid {
+  flex:       1;
+  overflow-y: auto;
+  padding:    var(--space-3) var(--space-4);
+  display:    grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap:        var(--space-2);
+  align-content: start;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align:  center;
+  color:       var(--color-text-muted);
+  font-size:   0.75rem;
+  padding:     var(--space-6) 0;
+}
+
+/* ── Card ── */
+.card {
+  position:      relative;
+  border-radius: var(--radius-md);
+  border:        1px solid var(--color-border);
+  overflow:      hidden;
+  background:    var(--color-surface-raised);
+  cursor:        default;
+  transition:    border-color 0.15s;
+}
+.card:hover { border-color: var(--color-primary); }
+
+.thumb {
+  width:        100%;
+  aspect-ratio: 1;
+  object-fit:   cover;
+  display:      block;
+}
+.thumbPlaceholder {
+  width:           100%;
+  aspect-ratio:    1;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       1.5rem;
+  background:      var(--color-surface);
+}
+
+.cardName {
+  padding:       2px var(--space-1);
+  font-size:     0.6rem;
+  color:         var(--color-text-muted);
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+.cardActions {
+  position:   absolute;
+  top:        2px;
+  right:      2px;
+  display:    flex;
+  gap:        2px;
+  opacity:    0;
+  transition: opacity 0.15s;
+}
+.card:hover .cardActions { opacity: 1; }
+
+.actionBtn {
+  background:    rgba(0,0,0,0.65);
+  border:        none;
+  border-radius: 3px;
+  color:         #fff;
+  font-size:     0.65rem;
+  padding:       1px 4px;
+  cursor:        pointer;
+  transition:    background 0.15s;
+  line-height:   1.4;
+}
+.actionBtn:hover       { background: rgba(0,0,0,0.9); }
+.actionBtnDanger:hover { background: rgba(200,0,0,0.8); }
+.actionBtnAssign       { color: #c9a84c; }
+.actionBtnAssign:hover { background: rgba(201,168,76,0.25); }
+.actionBtnAssign:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.copied {
+  position:       absolute;
+  inset:          0;
+  background:     rgba(0,0,0,0.7);
+  display:        flex;
+  align-items:    center;
+  justify-content: center;
+  font-size:      0.75rem;
+  color:          #fff;
+  pointer-events: none;
+  border-radius:  var(--radius-md);
+}
+
+/* ── Token selector inline ── */
+.tokenSelector {
+  position:      absolute;
+  inset:         0;
+  background:    var(--color-surface);
+  z-index:       10;
+  display:       flex;
+  flex-direction: column;
+  overflow:      hidden;
+}
+
+.tokenSelectorHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         var(--space-3) var(--space-4);
+  border-bottom:   1px solid var(--color-border);
+  font-size:       var(--text-sm);
+  font-weight:     600;
+  color:           var(--color-text);
+  flex-shrink:     0;
+}
+
+.tokenSelectorPreview {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-2);
+  padding:       var(--space-3) var(--space-4);
+  background:    var(--color-surface-raised);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink:   0;
+  font-size:     0.75rem;
+  color:         var(--color-text-muted);
+  overflow:      hidden;
+}
+
+.tokenSelectorThumb {
+  width:         36px;
+  height:        36px;
+  object-fit:    cover;
+  border-radius: var(--radius-sm);
+  flex-shrink:   0;
+}
+
+.tokenSelectorList {
+  flex:       1;
+  overflow-y: auto;
+  padding:    var(--space-2) var(--space-4) var(--space-3);
+  display:    flex;
+  flex-direction: column;
+  gap:        2px;
+}
+
+.tokenSelectorSection {
+  font-size:      0.65rem;
+  font-weight:    600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color:          var(--color-text-muted);
+  padding:        var(--space-2) 0 var(--space-1);
+}
+
+.tokenSelectorItem {
+  display:       flex;
+  align-items:   center;
+  gap:           var(--space-2);
+  padding:       var(--space-1) var(--space-2);
+  background:    transparent;
+  border:        1px solid transparent;
+  border-radius: var(--radius-md);
+  color:         var(--color-text);
+  font-size:     0.8rem;
+  cursor:        pointer;
+  text-align:    left;
+  width:         100%;
+  transition:    all 0.15s;
+}
+.tokenSelectorItem:hover {
+  background:   var(--color-surface-raised);
+  border-color: var(--color-border);
+}
+
+.tokenSelectorItemThumb {
+  width:         26px;
+  height:        26px;
+  object-fit:    cover;
+  border-radius: 50%;
+  flex-shrink:   0;
+}
+.tokenSelectorItemPlaceholder {
+  width:           26px;
+  height:          26px;
+  border-radius:   50%;
+  background:      var(--color-surface);
+  border:          1px solid var(--color-border);
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       0.85rem;
+  flex-shrink:     0;
+}

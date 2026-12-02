@@ -1,0 +1,880 @@
+Para una VTT con máximo inicial de ~10 usuarios pero con proyección futura, las mejores decisiones son las que:
+
+* funcionen bien ahora,
+* no compliquen el desarrollo temprano,
+* pero tampoco te bloqueen cuando escales.
+
+Tu diseño conceptual es correcto. Lo importante ahora es elegir una arquitectura que no tengas que reescribir entera después.
+
+Las decisiones que yo tomaría son estas:
+
+---
+
+# 1. Fog of War / visión → cálculo híbrido (frontend + backend)
+
+La mejor opción para tu caso NO es exclusivamente frontend ni exclusivamente backend.
+
+## Recomendación real:
+
+### Frontend:
+
+* cálculo visual inmediato,
+* raycasting,
+* iluminación,
+* FOV,
+* sombras,
+* clipping de visión.
+
+### Backend:
+
+* autoridad del estado,
+* qué zonas están reveladas,
+* validación básica,
+* sincronización multiusuario.
+
+---
+
+## ¿Por qué?
+
+### Solo frontend
+
+✔ Muy rápido
+✔ Sin latencia
+✔ Fácil para 10 jugadores
+
+❌ Un jugador podría inspeccionar datos ocultos si manipula el cliente.
+
+---
+
+### Solo backend
+
+✔ Más seguro
+
+❌ Muchísimo más complejo
+❌ Más tráfico
+❌ Latencia constante
+❌ Escala peor en tiempo real.
+
+---
+
+## Lo que hacen la mayoría de VTT modernas
+
+La visión se calcula en cliente.
+
+Porque:
+
+* el render es local,
+* el GPU está del lado del usuario,
+* el raycasting es costoso,
+* hacer eso en servidor escala mal.
+
+---
+
+# Arquitectura ideal
+
+## Backend guarda:
+
+```json
+{
+  "walls": [],
+  "openings": [],
+  "fogState": {},
+  "tokens": []
+}
+```
+
+## Frontend calcula:
+
+* LOS (line of sight),
+* sombras,
+* visión dinámica,
+* clipping,
+* iluminación.
+
+---
+
+# 2. Modelo de datos → aperturas separadas de paredes
+
+Acá la mejor decisión es MUY clara:
+
+## NO:
+
+```js
+wall.openings = []
+```
+
+## SÍ:
+
+```js
+map.walls = []
+map.openings = []
+```
+
+---
+
+# ¿Por qué?
+
+Porque tus aperturas tienen:
+
+* interacción,
+* triggers,
+* estados,
+* locks,
+* movimiento,
+* selección,
+* undo,
+* networking.
+
+Ya son entidades propias.
+
+---
+
+# Modelo recomendado
+
+## Walls
+
+```json
+{
+  "id": "wall_1",
+  "x1": 100,
+  "y1": 200,
+  "x2": 400,
+  "y2": 200,
+  "blocksVision": true,
+  "blocksMovement": true
+}
+```
+
+---
+
+## Openings
+
+```json
+{
+  "id": "door_1",
+  "wallId": "wall_1",
+
+  "t1": 0.35,
+  "t2": 0.55,
+
+  "type": "door",
+
+  "open": false,
+  "locked": false,
+
+  "blocksVision": true,
+  "blocksMovement": true
+}
+```
+
+---
+
+# IMPORTANTE:
+
+## Usar coordenadas paramétricas sobre la pared
+
+En vez de guardar:
+
+```json
+x1,y1,x2,y2
+```
+
+guardás:
+
+```json
+t1,t2
+```
+
+Donde:
+
+* `0` = inicio pared,
+* `1` = final pared.
+
+---
+
+# ¿Qué ganás?
+
+Si movés/extendes la pared:
+
+* la puerta sigue pegada,
+* mantiene proporción,
+* no recalculás manualmente.
+
+Esto es EXACTAMENTE lo que necesitás para:
+
+> "manteniendo longitudes de aperturas"
+
+---
+
+# 3. Historial / Undo → memoria local + snapshots inteligentes
+
+## NO hagas persistencia server-side inicialmente.
+
+Es complejidad enorme innecesaria.
+
+---
+
+# Recomendación correcta
+
+## Durante edición:
+
+Mantener historial en memoria:
+
+```js
+undoStack = []
+redoStack = []
+```
+
+---
+
+# Preguardado
+
+Cada operación importante:
+
+* mover pared,
+* crear puerta,
+* eliminar,
+* resize,
+* mover selección,
+
+hace:
+
+```js
+saveSnapshot()
+```
+
+---
+
+# Snapshot ideal
+
+NO copies TODO el mapa.
+
+Guardá solo walls/openings:
+
+```js
+{
+  walls: [...],
+  openings: [...]
+}
+```
+
+---
+
+# Límite recomendado
+
+```js
+MAX_HISTORY = 50
+```
+
+Más que suficiente.
+
+---
+
+# Guardado permanente
+
+Cuando el usuario presiona:
+
+```text
+Guardar
+```
+
+recién ahí:
+
+```js
+POST /scene/save
+```
+
+---
+
+# ¿Qué pasa si recarga?
+
+Pierde undo.
+
+Y está perfecto.
+
+Foundry hace algo parecido en muchas herramientas.
+
+---
+
+# 4. Visibilidad de paredes
+
+La respuesta correcta es:
+
+## Las paredes SIEMPRE invisibles para jugadores.
+
+---
+
+# El GM
+
+Debe poder:
+
+* verlas siempre,
+* editarlas solo en modo edición.
+
+---
+
+# Entonces:
+
+## Jugadores:
+
+Nunca ven walls layer.
+
+---
+
+## GM:
+
+### En partida:
+
+ve overlay tenue/transparente opcional.
+
+### En edición:
+
+ve:
+
+* handles,
+* nodos,
+* aperturas,
+* triggers,
+* locks,
+* snapping.
+
+---
+
+# Arquitectura de capas (MUY importante)
+
+Tu renderer YA debería empezar a dividirse así:
+
+```text
+Canvas
+ ├── MapLayer
+ ├── GridLayer
+ ├── FogLayer
+ ├── LightLayer
+ ├── TokenLayer
+ ├── WallLayer
+ ├── OpeningLayer
+ ├── UILayer
+```
+
+---
+
+# SUPER IMPORTANTE:
+
+## Walls NO son visuales
+
+Son:
+
+* geometría,
+* colisión,
+* navegación,
+* visión.
+
+La visualización es secundaria.
+
+Eso cambia completamente cómo diseñás el sistema.
+
+---
+
+# 5. Movimiento de tokens (teclado + mouse)
+
+En una VTT el movimiento con teclado y con mouse NO deberían ser sistemas separados.
+Ambos deben pasar por el mismo motor de validación de movimiento.
+
+Porque si no:
+
+* el teclado bloquea correctamente,
+* pero el drag con mouse atraviesa paredes,
+* o produce desincronizaciones visuales,
+* o genera exploits.
+
+La forma correcta es que TODO movimiento sea tratado como:
+
+```text
+posición actual → posición objetivo
+```
+
+y el engine decida:
+
+* si puede pasar,
+* hasta dónde puede llegar,
+* qué colisiona,
+* qué bloquea.
+
+---
+
+las paredes deben bloquear movimiento.
+
+Pero NO hagas:
+
+```js
+if (collides) cancel
+```
+
+---
+
+# Hacé:
+
+## movement validation segment-based
+
+Cada vez que un token intenta moverse:
+
+```text
+posición actual -> nueva posición
+```
+
+el engine debe comprobar:
+
+* intersección con paredes,
+* puertas abiertas/cerradas,
+* ventanas,
+* colisiones parciales,
+* límites del mapa,
+* obstáculos futuros.
+
+---
+
+# IMPORTANTE:
+
+## Esto aplica TANTO para teclado como para mouse
+
+NO deben existir dos sistemas distintos de movimiento.
+
+---
+
+# Movimiento con teclado
+
+Cuando el usuario usa:
+
+* flechas,
+* WASD,
+* movimiento por grid,
+
+el sistema calcula:
+
+```text
+posición actual -> nueva posición
+```
+
+y valida el segmento completo antes de mover.
+
+---
+
+# Movimiento con mouse (drag)
+
+Cuando el jugador arrastra un token:
+
+* el cursor puede atravesar una pared,
+* PERO el token NO debe hacerlo.
+
+El token debe detenerse exactamente en el último punto válido antes de colisionar.
+
+---
+
+# Comportamiento correcto
+
+## Incorrecto
+
+```text
+mouse atraviesa pared
+token atraviesa pared
+```
+
+---
+
+## Correcto
+
+```text
+mouse atraviesa pared
+token queda bloqueado contra la pared
+```
+
+---
+
+# ¿Por qué esto es importante?
+
+Porque el cursor del usuario NO representa posición válida.
+Solo representa intención de movimiento.
+
+La posición válida real siempre la decide el motor de colisiones.
+
+---
+
+# Implementación correcta
+
+Durante el drag:
+
+```text
+tokenPos -> mouseProjectedPos
+```
+
+el engine hace:
+
+1. genera segmento de movimiento,
+2. busca intersecciones,
+3. calcula primer punto de colisión,
+4. mueve el token SOLO hasta ese punto.
+
+---
+
+# Resultado visual esperado
+
+El jugador siente que:
+
+* el token “empuja” contra la pared,
+* queda frenado naturalmente,
+* no atraviesa geometría.
+
+Esto produce una experiencia muchísimo más profesional.
+
+---
+
+# Arquitectura recomendada
+
+## Todo movimiento debe pasar por:
+
+```text
+MovementEngine
+```
+
+---
+
+# NO hacer:
+
+```text
+KeyboardMovementSystem
+MouseMovementSystem
+```
+
+con lógica distinta.
+
+---
+
+# HACER:
+
+```text
+Input
+   ↓
+Movement Request
+   ↓
+MovementEngine
+   ↓
+CollisionEngine
+   ↓
+Position Result
+   ↓
+Renderer
+```
+
+---
+
+# Ventaja enorme de esta arquitectura
+
+Más adelante vas a poder agregar:
+
+* diagonales,
+* movimiento libre,
+* snapping,
+* drag suave,
+* inertia,
+* pathfinding,
+* auto-routing,
+* difficult terrain,
+* tamaños grandes de token,
+* colisiones dinámicas,
+* empuje,
+* restricciones especiales.
+
+sin reescribir todo.
+
+---
+
+# IMPORTANTE:
+
+## El drag NO debe teletransportar
+
+Error típico:
+
+```js
+token.x = mouse.x
+token.y = mouse.y
+```
+
+Eso rompe:
+
+* colisiones,
+* puertas,
+* snapping,
+* validaciones,
+* sincronización.
+
+---
+
+# Correcto:
+
+El mouse solo propone un destino.
+
+El engine decide:
+
+* si puede llegar,
+* cuánto puede avanzar,
+* y dónde termina realmente.
+
+---
+
+# Otro punto MUY importante:
+
+## Colisión continua (swept collision)
+
+NO chequees solamente:
+
+* posición inicial,
+* posición final.
+
+Porque un token rápido podría “saltear” paredes finas.
+
+---
+
+# Debés validar:
+
+## TODO el segmento de desplazamiento
+
+Desde:
+
+```text
+A -> B
+```
+
+buscando intersecciones.
+
+---
+
+# Ejemplo conceptual
+
+```text
+Token -----> movimiento -----> pared
+```
+
+El engine detecta:
+
+* intersección,
+* distancia mínima,
+* punto exacto de impacto.
+
+y devuelve:
+
+```text
+posición válida final
+```
+
+---
+
+# Puertas y ventanas
+
+La lógica queda:
+
+| Tipo        | Bloquea visión | Bloquea movimiento |
+| ----------- | -------------- | ------------------ |
+| Wall        | Sí             | Sí                 |
+| Door closed | Sí             | Sí                 |
+| Door open   | No             | No                 |
+| Window      | No             | Sí                 |
+
+---
+
+# Recomendación MUY importante para futuro
+
+Diseñá desde el inicio:
+
+```text
+VisionCollision
+MovementCollision
+ProjectileCollision
+SoundCollision
+```
+
+por separado.
+
+Porque después vas a querer:
+
+* ventanas que dejan pasar visión,
+* rejas que dejan pasar sonido,
+* hechizos que atraviesan,
+* puertas mágicas,
+* humo,
+* stealth.
+
+Y si mezclás todo en un único “wall collision” después se vuelve inmantenible.
+
+---
+
+# Conclusión del punto 5
+
+La arquitectura correcta NO es:
+
+* “bloquear teclado”
+* y “mover libremente mouse”.
+
+La arquitectura correcta es:
+
+## Todo movimiento:
+
+* teclado,
+* drag,
+* pathfinding,
+* IA,
+* scripts,
+
+debe pasar SIEMPRE por el mismo motor centralizado de validación de movimiento y colisiones.
+
+Eso es lo que hace que una VTT escale correctamente a futuro.
+
+
+# 6. Puertas y ventanas
+
+Tu diseño conceptual es muy bueno.
+
+La diferencia correcta sería:
+
+| Tipo        | Bloquea visión | Bloquea movimiento |
+| ----------- | -------------- | ------------------ |
+| Wall        | Sí             | Sí                 |
+| Door closed | Sí             | Sí                 |
+| Door open   | No             | No                 |
+| Window      | No             | Sí                 |
+
+---
+
+# 7. Candados
+
+Excelente decisión.
+
+## Modelo:
+
+```json
+{
+  "locked": true,
+  "gmOnly": true
+}
+```
+
+---
+
+# Cuando jugador hace click:
+
+```js
+if (door.locked) return;
+```
+
+---
+
+# 8. Selección múltiple
+
+Tu diseño es correcto:
+
+* box selection,
+* drag selection,
+* group movement.
+
+---
+
+# Recomendación MUY importante
+
+Todo:
+
+* walls,
+* openings,
+* handles,
+
+deberían tener:
+
+```js
+id
+layer
+bounds
+hitbox
+```
+
+Porque más adelante:
+
+* snapping,
+* copy/paste,
+* grouping,
+* rotation,
+* templates,
+* prefabs,
+
+van a depender de eso.
+
+---
+
+# 9. La decisión MÁS importante
+
+## No mezclar render y lógica
+
+Tu error más peligroso sería:
+
+```js
+drawWall()
+```
+
+y dentro:
+
+```js
+collision
+fog
+visibility
+movement
+```
+
+---
+
+# Separalo:
+
+## Geometry engine
+
+Calcula:
+
+* intersecciones,
+* raycasting,
+* segmentos,
+* colisiones.
+
+## State engine
+
+Mantiene:
+
+* open,
+* locked,
+* selected.
+
+## Renderer
+
+Solo dibuja.
+
+---
+
+# Conclusión
+
+Las mejores decisiones para la VTT son:
+
+| Tema                  | Mejor opción                     |
+| --------------------- | -------------------------------- |
+| FOV                   | cálculo híbrido frontend/backend |
+| Walls/Openings        | entidades separadas              |
+| Puertas sobre paredes | coordenadas paramétricas t1/t2   |
+| Undo                  | memoria local                    |
+| Guardado              | explícito/manual                 |
+| Walls visibles        | solo GM                          |
+| Movimiento            | colisión por segmentos           |
+| Arquitectura          | layers separadas                 |
+| Render/lógica         | completamente desacoplados       |
+
+---
+
+La diferencia real entre una VTT amateur y una profesional no suele estar en “tener paredes”, sino en:
+
+* cómo modelan geometría,
+* cómo desacoplan sistemas,
+* cómo manejan estado,
+* y cómo preparan escalabilidad futura.
+

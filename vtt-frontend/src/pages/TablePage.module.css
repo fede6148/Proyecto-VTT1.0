@@ -1,0 +1,152 @@
+/* ── src/pages/TablePage.module.css ──────────────────────────── */
+
+/* ── Layout raíz ─────────────────────────────────────────────── */
+.table {
+  display:        flex;
+  flex-direction: column;
+  height:         100vh;
+  width:          100vw;
+  background:     var(--bg-base, #0e0e18);
+  overflow:       hidden;
+}
+
+/* ── Topbar ──────────────────────────────────────────────────── */
+.topbar {
+  display:      flex;
+  align-items:  center;
+  gap:          8px;
+  padding:      0 10px;
+  height:       48px;
+  flex-shrink:  0;
+  background:   var(--bg-panel, rgba(14,14,24,0.98));
+  border-bottom: 1px solid var(--color-border, rgba(255,255,255,0.08));
+  z-index:      100;
+}
+
+/* Botón volver */
+.back {
+  background:    transparent;
+  border:        none;
+  color:         var(--text-muted, #666);
+  font-size:     0.82rem;
+  cursor:        pointer;
+  padding:       6px 10px;
+  border-radius: 6px;
+  white-space:   nowrap;
+  flex-shrink:   0;
+  transition:    color 0.12s, background 0.12s;
+}
+.back:hover {
+  color:      var(--text-primary, #e8e8f0);
+  background: rgba(255,255,255,0.06);
+}
+
+/* Grupo derecho del topbar */
+.topbarRight {
+  display:     flex;
+  align-items: center;
+  gap:         4px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.panelBtn {
+  width:         34px;
+  height:        34px;
+  background:    transparent;
+  border:        1px solid transparent;
+  color:         var(--text-muted, #888);
+  border-radius: 7px;
+  cursor:        pointer;
+  font-size:     1rem;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    all 0.12s;
+}
+.panelBtn:hover {
+  color:       var(--text-primary, #e8e8f0);
+  background:  rgba(255,255,255,0.07);
+}
+.panelBtn.active {
+  color:        var(--gold-default, #f0c040);
+  background:   rgba(240,192,64,0.1);
+  border-color: rgba(240,192,64,0.25);
+}
+
+/* ── Layout principal (debajo del topbar) ────────────────────── */
+.main {
+  display:    flex;
+  flex:       1;
+  min-height: 0;
+  overflow:   hidden;
+}
+
+/* ── Panel izquierdo de edición de mapa ──────────────────────── */
+.leftPanel {
+  width:          50px;
+  flex-shrink:    0;
+  display:        flex;
+  flex-direction: column;
+  min-height:     0;
+  overflow-y:     auto;
+  background:     var(--bg-panel, rgba(14,14,24,0.98));
+  border-right:   2px solid var(--color-border, rgba(255,255,255,0.08));
+  z-index:        10;
+}
+
+/* ── Canvas ──────────────────────────────────────────────────── */
+.canvasArea {
+  flex:       1;
+  position:   relative;
+  min-width:  0;
+  overflow:   hidden;
+}
+
+/* Overlay de iniciativa sobre el canvas (arriba-izquierda) */
+.initiativeOverlay {
+  position:   absolute;
+  top:        12px;
+  left:       12px;
+  z-index:    30;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  pointer-events: auto;
+}
+
+/* ── Panel derecho ───────────────────────────────────────────── */
+.rightPanel {
+  width:          320px;
+  flex-shrink:    0;
+  display:        flex;
+  flex-direction: column;
+  min-height:     0;
+  overflow:       hidden;
+  border-left:    1px solid var(--color-border, rgba(255,255,255,0.08));
+}
+
+/* ── Loading ─────────────────────────────────────────────────── */
+.loading {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  height:          100vh;
+  gap:             16px;
+  color:           var(--text-secondary, #aaa);
+  font-size:       0.9rem;
+  background:      var(--bg-base, #0e0e18);
+}
+
+.spinner {
+  width:         32px;
+  height:        32px;
+  border:        3px solid rgba(255,255,255,0.1);
+  border-top:    3px solid var(--gold-default, #f0c040);
+  border-radius: 50%;
+  animation:     spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,232 @@
+ESTRUCTURA DE CARPETAS Y ARCHIVOS USADOS PARA EL PROYECTO vtt personal
+fecha 25/5/2026
+
+vtt-backend
+ ┣ backups
+ ┣ logs
+ ┣ node_modules
+ ┣ src
+ ┃ ┣ config
+ ┃ ┃ ┣ cors.js
+ ┃ ┃ ┣ db.js
+ ┃ ┃ ┣ env.js
+ ┃ ┃ ┗ socket.js
+ ┃ ┣ controllers
+ ┃ ┃ ┣ asset.controller.js
+ ┃ ┃ ┣ auth.controller.js
+ ┃ ┃ ┣ campaign.controller.js
+ ┃ ┃ ┣ character.controller.js
+ ┃ ┃ ┣ map.controller.js
+ ┃ ┃ ┗ user.controller.js
+ ┃ ┣ middleware
+ ┃ ┃ ┣ auth.middleware.js
+ ┃ ┃ ┣ error.middleware.js
+ ┃ ┃ ┣ rateLimit.middleware.js
+ ┃ ┃ ┣ role.middleware.js
+ ┃ ┃ ┣ upload.middleware.js
+ ┃ ┃ ┗ validate.middleware.js
+ ┃ ┣ models
+ ┃ ┃ ┣ asset.js
+ ┃ ┃ ┣ campaign.js
+ ┃ ┃ ┣ character.js
+ ┃ ┃ ┣ ChatMessage.js
+ ┃ ┃ ┣ DiceRoll.js
+ ┃ ┃ ┣ Map.js
+ ┃ ┃ ┣ token.js
+ ┃ ┃ ┗ user.js
+ ┃ ┣ routes
+ ┃ ┃ ┣ asset.routes.js
+ ┃ ┃ ┣ auth.routes.js
+ ┃ ┃ ┣ campaign.routes.js
+ ┃ ┃ ┣ character.routes.js
+ ┃ ┃ ┣ map.routes.js
+ ┃ ┃ ┗ user.routes.js
+ ┃ ┣ scripts
+ ┃ ┃ ┣ backup.js
+ ┃ ┃ ┗ restore.js
+ ┃ ┣ services
+ ┃ ┃ ┣ dice.client.js
+ ┃ ┃ ┣ dice.service.js
+ ┃ ┃ ┣ dice2.service.js
+ ┃ ┃ ┣ fog.service.js
+ ┃ ┃ ┣ permission.service.js
+ ┃ ┃ ┗ storage.service.js
+ ┃ ┣ sockets
+ ┃ ┃ ┣ chat.socket.js
+ ┃ ┃ ┣ dice.socket.js
+ ┃ ┃ ┣ effects.socket.js
+ ┃ ┃ ┣ fog.handler.IGNORE.js
+ ┃ ┃ ┣ index.js
+ ┃ ┃ ┣ initiative.socket.js
+ ┃ ┃ ┣ map.socket.js
+ ┃ ┃ ┗ token.socket.js
+ ┃ ┣ utils
+ ┃ ┃ ┣ jwt.js
+ ┃ ┃ ┣ logger.js
+ ┃ ┃ ┗ validators.js
+ ┃ ┗ app.js
+ ┣ tests
+ ┃ ┣ auth.test.js
+ ┃ ┣ campaign.test.js
+ ┃ ┣ chat.socket.test.js
+ ┃ ┣ cors.test.js
+ ┃ ┣ dice.socket.test.js
+ ┃ ┣ env.setup.js
+ ┃ ┣ fog.service.test.js
+ ┃ ┣ helpers.js
+ ┃ ┣ initiative.socket.test.js
+ ┃ ┣ logger.test.js
+ ┃ ┣ map.test.js
+ ┃ ┣ rateLimit.test.js
+ ┃ ┣ security.test.js
+ ┃ ┣ setup.js
+ ┃ ┣ socket.setup.js
+ ┃ ┣ token.socket.test.js
+ ┃ ┗ validation.test.js
+ ┣ uploads
+ ┃ ┗ campaigns
+ ┃ ┃ ┗ 6a079d2d854f0ddab242f74e
+ ┃ ┃ ┃ ┣ map
+ ┃ ┃ ┃ ┃ ┣ 38db107725cf5f29.png
+ ┃ ┃ ┃ ┃ ┣ 52acca642dfec4c8.jpg
+ ┃ ┃ ┃ ┃ ┣ 5408cc68f0677bc3.jpg
+ ┃ ┃ ┃ ┃ ┣ 567caf009f0a79c6.jpg
+ ┃ ┃ ┃ ┃ ┣ 75854dfa5988942d.jpg
+ ┃ ┃ ┃ ┃ ┗ adffa556f277e2cd.jpg
+ ┃ ┃ ┃ ┗ token
+ ┣ .env
+ ┣ .env.example
+ ┣ .gitignore
+ ┣ fix10.js
+ ┣ fix11.js
+ ┣ fix12.js
+ ┣ fix13.js
+ ┣ fix14.js
+ ┣ fix15.js
+ ┣ fix16.js
+ ┣ fix17.js
+ ┣ fix18.js
+ ┣ fix19.js
+ ┣ fix2.js
+ ┣ fix3.js
+ ┣ fix4.js
+ ┣ fix5.js
+ ┣ fix6.js
+ ┣ fix8.js
+ ┣ fix9.js
+ ┣ jest.config.js
+ ┣ package-lock.json
+ ┣ package.json
+ ┣ README .md
+ ┗ server.js
+
+---------------------------------------------
+
+vtt-frontend
+ ┣ node_modules
+ ┣ public
+ ┃ ┣ favicon.svg
+ ┃ ┗ icons.svg
+ ┣ src
+ ┃ ┣ api
+ ┃ ┃ ┣ asset.api.js
+ ┃ ┃ ┣ auth.api.js
+ ┃ ┃ ┣ campaign.api.js
+ ┃ ┃ ┣ character.api.js
+ ┃ ┃ ┣ client.js
+ ┃ ┃ ┗ map.api.js
+ ┃ ┣ assets
+ ┃ ┃ ┣ hero.png
+ ┃ ┃ ┣ react.svg
+ ┃ ┃ ┗ vite.svg
+ ┃ ┣ canvas
+ ┃ ┃ ┣ camera.js
+ ┃ ┃ ┣ GameCanvas.jsx
+ ┃ ┃ ┣ GameCanvas.module.css
+ ┃ ┃ ┗ renderer.js
+ ┃ ┣ components
+ ┃ ┃ ┣ auth
+ ┃ ┃ ┣ dashboard
+ ┃ ┃ ┃ ┣ CampaignCard.jsx
+ ┃ ┃ ┃ ┣ CampaignCard.module.css
+ ┃ ┃ ┃ ┣ CampaignModal.module.css
+ ┃ ┃ ┃ ┣ CreateCampaignModal.jsx
+ ┃ ┃ ┃ ┗ JoinCampaignModal.jsx
+ ┃ ┃ ┣ layout
+ ┃ ┃ ┣ table
+ ┃ ┃ ┃ ┣ pruebas
+ ┃ ┃ ┃ ┃ ┣ AssetPanelOriginal.module.css
+ ┃ ┃ ┃ ┃ ┣ MapManagerPanel.moduleORIGINAL.css
+ ┃ ┃ ┃ ┃ ┣ RightPanelV3.jsx
+ ┃ ┃ ┃ ┃ ┣ RightPanelV4.jsx
+ ┃ ┃ ┃ ┃ ┣ RightPanelV5.jsx
+ ┃ ┃ ┃ ┃ ┣ ToolbarORIGINAL.jsx
+ ┃ ┃ ┃ ┃ ┣ ToolbarV2.jsx
+ ┃ ┃ ┃ ┃ ┗ ToolbarV3.jsx
+ ┃ ┃ ┃ ┣ AssetPanel.jsx
+ ┃ ┃ ┃ ┣ AssetPanel.module.css
+ ┃ ┃ ┃ ┣ ChatPanel.jsx
+ ┃ ┃ ┃ ┣ ChatPanel.module.css
+ ┃ ┃ ┃ ┣ DiceRoller.jsx
+ ┃ ┃ ┃ ┣ DiceRoller.module.css
+ ┃ ┃ ┃ ┣ InitiativeTracker.jsx
+ ┃ ┃ ┃ ┣ InitiativeTracker.module.css
+ ┃ ┃ ┃ ┣ MapManagerPanel.jsx
+ ┃ ┃ ┃ ┣ MapManagerPanel.module.css
+ ┃ ┃ ┃ ┣ RightPanel.jsx
+ ┃ ┃ ┃ ┣ RightPanel.module.css
+ ┃ ┃ ┃ ┣ TokenPanel.jsx
+ ┃ ┃ ┃ ┣ TokenPanel.module.css
+ ┃ ┃ ┃ ┣ Toolbar.jsx
+ ┃ ┃ ┃ ┗ Toolbar.module.css
+ ┃ ┃ ┗ ui
+ ┃ ┃ ┃ ┣ Avatar.jsx
+ ┃ ┃ ┃ ┣ Button.jsx
+ ┃ ┃ ┃ ┣ Input.jsx
+ ┃ ┃ ┃ ┣ Modal.jsx
+ ┃ ┃ ┃ ┣ Test.jsx
+ ┃ ┃ ┃ ┗ Toast.jsx
+ ┃ ┣ hooks
+ ┃ ┣ pages
+ ┃ ┃ ┣ AuthPage.module.css
+ ┃ ┃ ┣ CampaignPage.jsx
+ ┃ ┃ ┣ CampaignPage.module.css
+ ┃ ┃ ┣ DashboardPage.jsx
+ ┃ ┃ ┣ DashboardPage.module.css
+ ┃ ┃ ┣ LoginPage.jsx
+ ┃ ┃ ┣ RegisterPage.jsx
+ ┃ ┃ ┣ TablePage.jsx
+ ┃ ┃ ┗ TablePage.module.css
+ ┃ ┣ services
+ ┃ ┃ ┗ dice.client.js
+ ┃ ┣ socket
+ ┃ ┃ ┣ emitters.js
+ ┃ ┃ ┣ socket.js
+ ┃ ┃ ┗ useSocket.js
+ ┃ ┣ store
+ ┃ ┃ ┣ auth.store.js
+ ┃ ┃ ┣ campaign.store.js
+ ┃ ┃ ┣ chat.store.js
+ ┃ ┃ ┣ initiative.store.js
+ ┃ ┃ ┣ map.store.js
+ ┃ ┃ ┗ ui.store.js
+ ┃ ┣ styles
+ ┃ ┃ ┣ animations.css
+ ┃ ┃ ┣ components.css
+ ┃ ┃ ┣ globals.css
+ ┃ ┃ ┗ theme.css
+ ┃ ┣ utils
+ ┃ ┣ App.css
+ ┃ ┣ App.jsx
+ ┃ ┣ index.css
+ ┃ ┣ main.jsx
+ ┃ ┗ router.jsx
+ ┣ .env
+ ┣ .env.example
+ ┣ .gitignore
+ ┣ eslint.config.js
+ ┣ index.html
+ ┣ package-lock.json
+ ┣ package.json
+ ┣ README.md
+ ┗ vite.config.js

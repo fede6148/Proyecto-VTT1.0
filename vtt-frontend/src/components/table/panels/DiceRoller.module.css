@@ -1,0 +1,89 @@
+
+/* ── DiceRoller.module.css ───────────────────────────────────── */
+/* src/components/table/DiceRoller.module.css */
+
+.panel {
+  background:    var(--bg-surface);
+  border:        1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding:       var(--space-3);
+  display:       flex;
+  flex-direction:column;
+  gap:           var(--space-2);
+  flex-shrink:   0;
+}
+
+.header {
+  font-family: var(--font-display);
+  font-size:   var(--text-sm);
+  font-weight: 600;
+  color:       var(--text-primary);
+}
+
+.quickDice {
+  display:        flex;
+  flex-wrap:      wrap;
+  gap:            var(--space-1);
+}
+
+.dieBtn {
+  background:    var(--bg-elevated);
+  border:        1px solid var(--border-default);
+  color:         var(--text-secondary);
+  font-size:     var(--text-xs);
+  padding:       var(--space-1) var(--space-2);
+  border-radius: var(--radius-md);
+  cursor:        pointer;
+  transition:    all var(--transition-fast);
+  font-family:   var(--font-mono);
+}
+.dieBtn:hover {
+  background:   var(--gold-dim);
+  border-color: var(--gold-muted);
+  color:        var(--gold-default);
+}
+
+.customRoll {
+  display: flex;
+  gap:     var(--space-1);
+}
+
+.input {
+  flex:          1;
+  height:        30px;
+  font-size:     var(--text-xs);
+  font-family:   var(--font-mono);
+  background:    var(--bg-elevated);
+  border:        1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding:       0 var(--space-2);
+  color:         var(--text-primary);
+}
+.input:focus { outline: none; border-color: var(--gold-default); }
+.input::placeholder { color: var(--text-muted); }
+
+.rollBtn {
+  background:    var(--gold-default);
+  border:        none;
+  color:         var(--bg-void);
+  font-size:     var(--text-xs);
+  font-weight:   600;
+  padding:       0 var(--space-3);
+  height:        30px;
+  border-radius: var(--radius-md);
+  cursor:        pointer;
+  white-space:   nowrap;
+  transition:    background var(--transition-fast);
+}
+.rollBtn:hover { background: var(--gold-bright); }
+
+.privateLabel {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-2);
+  font-size:   var(--text-xs);
+  color:       var(--text-muted);
+  cursor:      pointer;
+}
+.privateLabel input { width: auto; cursor: pointer; }
+

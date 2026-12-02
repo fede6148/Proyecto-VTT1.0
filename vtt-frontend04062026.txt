@@ -1,0 +1,150 @@
+vtt-frontend
+ ┣ node_modules
+ ┣ public
+ ┃ ┣ favicon.svg
+ ┃ ┗ icons.svg
+ ┣ src
+ ┃ ┣ api
+ ┃ ┃ ┣ asset.api.js
+ ┃ ┃ ┣ auth.api.js
+ ┃ ┃ ┣ campaign.api.js
+ ┃ ┃ ┣ character.api.js
+ ┃ ┃ ┣ client.js
+ ┃ ┃ ┗ map.api.js
+ ┃ ┣ assets
+ ┃ ┃ ┣ hero.png
+ ┃ ┃ ┣ react.svg
+ ┃ ┃ ┗ vite.svg
+ ┃ ┣ canvas
+ ┃ ┃ ┣ camera.js
+ ┃ ┃ ┣ collision.engine.js
+ ┃ ┃ ┣ fov.engine.js
+ ┃ ┃ ┣ GameCanvas.jsx
+ ┃ ┃ ┣ GameCanvas.module.css
+ ┃ ┃ ┣ geometry.engine.js
+ ┃ ┃ ┣ light.engine.js
+ ┃ ┃ ┣ movement.engine.js
+ ┃ ┃ ┣ region.engine.js
+ ┃ ┃ ┣ renderer.js
+ ┃ ┃ ┗ trigger.executor.js
+ ┃ ┣ components
+ ┃ ┃ ┣ auth
+ ┃ ┃ ┣ common
+ ┃ ┃ ┃ ┗ Loadingscreen.jsx
+ ┃ ┃ ┣ dashboard
+ ┃ ┃ ┃ ┣ CampaignCard.jsx
+ ┃ ┃ ┃ ┣ CampaignCard.module.css
+ ┃ ┃ ┃ ┣ CampaignModal.module.css
+ ┃ ┃ ┃ ┣ CreateCampaignModal.jsx
+ ┃ ┃ ┃ ┗ JoinCampaignModal.jsx
+ ┃ ┃ ┣ layout
+ ┃ ┃ ┣ table
+ ┃ ┃ ┃ ┣ map-manager
+ ┃ ┃ ┃ ┃ ┣ CreateMapView.jsx
+ ┃ ┃ ┃ ┃ ┣ EditMapView.jsx
+ ┃ ┃ ┃ ┃ ┣ GridPopover.jsx
+ ┃ ┃ ┃ ┃ ┣ index.js
+ ┃ ┃ ┃ ┃ ┣ LightToolPopover.jsx
+ ┃ ┃ ┃ ┃ ┣ MapEditToolbar.jsx
+ ┃ ┃ ┃ ┃ ┣ MapListView.jsx
+ ┃ ┃ ┃ ┃ ┣ MapManagerDropdown.jsx
+ ┃ ┃ ┃ ┃ ┣ MenuView.jsx
+ ┃ ┃ ┃ ┃ ┣ RegionToolPopover.jsx
+ ┃ ┃ ┃ ┃ ┣ usePopoverStyle.js
+ ┃ ┃ ┃ ┃ ┣ useWallHistory.js
+ ┃ ┃ ┃ ┃ ┗ WallToolPopover.jsx
+ ┃ ┃ ┃ ┣ toolbar
+ ┃ ┃ ┃ ┃ ┣ AppearanceTool.jsx
+ ┃ ┃ ┃ ┃ ┣ FogTool.jsx
+ ┃ ┃ ┃ ┃ ┣ MapsTool.jsx
+ ┃ ┃ ┃ ┃ ┣ NpcTool.jsx
+ ┃ ┃ ┃ ┃ ┣ PlayersTool.jsx
+ ┃ ┃ ┃ ┃ ┣ RulerTool.jsx
+ ┃ ┃ ┃ ┃ ┣ Toolbar.jsx
+ ┃ ┃ ┃ ┃ ┗ useClickOutside.js
+ ┃ ┃ ┃ ┣ Assets2DPopover.jsx
+ ┃ ┃ ┃ ┣ Assets2DPopover.module.css
+ ┃ ┃ ┃ ┣ ChatPanel.jsx
+ ┃ ┃ ┃ ┣ ChatPanel.module.css
+ ┃ ┃ ┃ ┣ DiceRoller.jsx
+ ┃ ┃ ┃ ┣ DiceRoller.module.css
+ ┃ ┃ ┃ ┣ InitiativeTracker.jsx
+ ┃ ┃ ┃ ┣ InitiativeTracker.module.css
+ ┃ ┃ ┃ ┣ MapManagerPanel.jsx
+ ┃ ┃ ┃ ┣ MapManagerPanel.module.css
+ ┃ ┃ ┃ ┣ MapManagerPanel.wall.module.css
+ ┃ ┃ ┃ ┣ RightPanel.jsx
+ ┃ ┃ ┃ ┣ RightPanel.module.css
+ ┃ ┃ ┃ ┣ TokenPanel.jsx
+ ┃ ┃ ┃ ┣ TokenPanel.module.css
+ ┃ ┃ ┃ ┣ Toolbar.jsx
+ ┃ ┃ ┃ ┗ Toolbar.module.css
+ ┃ ┃ ┗ ui
+ ┃ ┃ ┃ ┣ Avatar.jsx
+ ┃ ┃ ┃ ┣ Button.jsx
+ ┃ ┃ ┃ ┣ Icon.jsx
+ ┃ ┃ ┃ ┣ Input.jsx
+ ┃ ┃ ┃ ┣ Modal.jsx
+ ┃ ┃ ┃ ┣ SceneMoodSelector.jsx
+ ┃ ┃ ┃ ┣ SceneMoodSelector.module.css
+ ┃ ┃ ┃ ┣ Test.jsx
+ ┃ ┃ ┃ ┣ ThemeSelector.jsx
+ ┃ ┃ ┃ ┣ ThemeSelector.module.css
+ ┃ ┃ ┃ ┗ Toast.jsx
+ ┃ ┣ hooks
+ ┃ ┃ ┣ useSceneMood.js
+ ┃ ┃ ┗ useTheme.js
+ ┃ ┣ pages
+ ┃ ┃ ┣ AuthPage.module.css
+ ┃ ┃ ┣ CampaignPage.jsx
+ ┃ ┃ ┣ CampaignPage.module.css
+ ┃ ┃ ┣ DashboardPage.jsx
+ ┃ ┃ ┣ DashboardPage.module.css
+ ┃ ┃ ┣ LoginPage.jsx
+ ┃ ┃ ┣ RegisterPage.jsx
+ ┃ ┃ ┣ TablePage.jsx
+ ┃ ┃ ┗ TablePage.module.css
+ ┃ ┣ services
+ ┃ ┃ ┣ dice.client.js
+ ┃ ┃ ┗ trigger.client.js
+ ┃ ┣ socket
+ ┃ ┃ ┣ emitters.js
+ ┃ ┃ ┣ socket.js
+ ┃ ┃ ┗ useSocket.js
+ ┃ ┣ store
+ ┃ ┃ ┣ auth.store.js
+ ┃ ┃ ┣ campaign.store.js
+ ┃ ┃ ┣ chat.store.js
+ ┃ ┃ ┣ initiative.store.js
+ ┃ ┃ ┣ map.store.js
+ ┃ ┃ ┣ region.store.js
+ ┃ ┃ ┗ ui.store.js
+ ┃ ┣ styles
+ ┃ ┃ ┣ themes
+ ┃ ┃ ┃ ┣ theme-light-arcane.css
+ ┃ ┃ ┃ ┣ theme-obsidian-gold.css
+ ┃ ┃ ┃ ┗ theme-purple-gold.css
+ ┃ ┃ ┣ animations.css
+ ┃ ┃ ┣ components.css
+ ┃ ┃ ┣ globals.css
+ ┃ ┃ ┣ moods.css
+ ┃ ┃ ┣ theme.css
+ ┃ ┃ ┣ variables.css
+ ┃ ┃ ┗ vtt-popover.css
+ ┃ ┣ utils
+ ┃ ┣ _legacy
+ ┃ ┣ App.css
+ ┃ ┣ App.jsx
+ ┃ ┣ index.css
+ ┃ ┣ main.jsx
+ ┃ ┗ router.jsx
+ ┣ .env
+ ┣ .env.example
+ ┣ .gitignore
+ ┣ eslint.config.js
+ ┣ index.html
+ ┣ package-lock.json
+ ┣ package.json
+ ┣ README.md
+ ┣ rename-jsx-to-js.ps1
+ ┗ vite.config.js

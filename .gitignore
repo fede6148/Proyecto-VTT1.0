@@ -1,0 +1,14 @@
+Muestreo/
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Copias de respaldo y capturas comprimidas (no se versionan)
+Imagenes del proyecto/Captura de pantalla VTT1 GMpanel InitiativeTracker.zip
+vtt-backend/vtt-backend src.zip
+vtt-frontend/vtt-frontened src.zip
+
+# Dependencias
+node_modules/

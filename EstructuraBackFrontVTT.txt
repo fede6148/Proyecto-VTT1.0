@@ -1,0 +1,168 @@
+vtt-backend/
+├── src/
+│   ├── config/
+│   │   ├── db.js              # Conexión a MongoDB/PostgreSQL
+│   │   ├── socket.js          # Configuración de Socket.IO
+│   │   └── env.js             # Variables de entorno
+│   │
+│   ├── models/
+│   │   ├── User.js            # Usuario (auth, perfil)
+│   │   ├── Campaign.js        # Campaña (nombre, GM, sesiones)
+│   │   ├── Character.js       # Hoja de personaje
+│   │   ├── Map.js             # Mapa (tokens, capas, niebla de guerra)
+│   │   ├── Token.js           # Token en el mapa (posición, stats)
+│   │   ├── Asset.js           # Imágenes/audio subidos
+│   │   ├── ChatMessage.js     # Mensajes del chat
+│   │   └── DiceRoll.js        # Historial de tiradas
+│   │
+│   ├── routes/
+│   │   ├── auth.routes.js     # POST /register, POST /login, POST /refresh
+│   │   ├── campaign.routes.js # CRUD de campañas
+│   │   ├── character.routes.js# CRUD de personajes
+│   │   ├── map.routes.js      # CRUD de mapas
+│   │   ├── asset.routes.js    # Upload/delete de assets
+│   │   └── user.routes.js     # Perfil y ajustes
+│   │
+│   ├── controllers/
+│   │   ├── auth.controller.js
+│   │   ├── campaign.controller.js
+│   │   ├── character.controller.js
+│   │   ├── map.controller.js
+│   │   ├── asset.controller.js
+│   │   └── user.controller.js
+│   │
+│   ├── sockets/
+│   │   ├── index.js           # Router principal de eventos WS
+│   │   ├── map.socket.js      # Mover tokens, revelar niebla de guerra
+│   │   ├── dice.socket.js     # Tiradas de dados en tiempo real
+│   │   ├── chat.socket.js     # Chat de mesa (IC e OOC)
+│   │   ├── initiative.socket.js # Orden de turno
+│   │   └── effects.socket.js  # Efectos de estado, música, iluminación
+│   │
+│   ├── middleware/
+│   │   ├── auth.middleware.js  # Verificar JWT
+│   │   ├── role.middleware.js  # GM vs. jugador
+│   │   ├── upload.middleware.js# Multer para assets
+│   │   └── error.middleware.js # Manejo global de errores
+│   │
+│   ├── services/
+│   │   ├── dice.service.js     # Lógica de tiradas (2d6, 1d20+5, etc.)
+│   │   ├── fog.service.js      # Cálculo de niebla de guerra
+│   │   ├── permission.service.js # ¿Puede este usuario mover este token?
+│   │   └── storage.service.js  # Upload a S3 / local
+│   │
+│   ├── utils/
+│   │   ├── jwt.js
+│   │   ├── logger.js
+│   │   └── validators.js
+│   │
+│   └── app.js                 # Express app + middlewares globales
+│
+├── server.js                  # Entry point (HTTP + Socket.IO)
+├── .env.example
+├── package.json
+└── README.md
+
+vtt-frontend/
+├── public/
+│   └── fonts/                     # fuentes locales si las hay
+│
+├── src/
+│   ├── api/                       # capa de comunicación con el backend
+│   │   ├── client.js              # axios instance con interceptors JWT
+│   │   ├── auth.api.js
+│   │   ├── campaign.api.js
+│   │   ├── character.api.js
+│   │   ├── map.api.js
+│   │   └── asset.api.js
+│   │
+│   ├── socket/                    # Socket.IO en tiempo real
+│   │   ├── socket.js              # instancia singleton + reconexión
+│   │   ├── useSocket.js           # hook React
+│   │   ├── handlers/
+│   │   │   ├── map.handlers.js    # token:moved, fog:patch, map:activated
+│   │   │   ├── chat.handlers.js
+│   │   │   ├── dice.handlers.js
+│   │   │   ├── initiative.handlers.js
+│   │   │   └── effects.handlers.js
+│   │   └── emitters.js            # funciones para emitir eventos
+│   │
+│   ├── store/                     # estado global con Zustand
+│   │   ├── auth.store.js          # usuario, tokens, sesión
+│   │   ├── campaign.store.js      # campaña activa, miembros
+│   │   ├── map.store.js           # mapa, tokens, fog grid
+│   │   ├── chat.store.js          # mensajes, historial
+│   │   ├── initiative.store.js    # orden de turno, combate
+│   │   └── ui.store.js            # sidebars, modales, tool activa
+│   │
+│   ├── canvas/                    # motor de renderizado Canvas 2D
+│   │   ├── GameCanvas.jsx         # componente principal <canvas>
+│   │   ├── renderer.js            # loop de render (requestAnimationFrame)
+│   │   ├── layers/
+│   │   │   ├── BackgroundLayer.js # imagen del mapa
+│   │   │   ├── GridLayer.js       # grilla de celdas
+│   │   │   ├── FogLayer.js        # niebla de guerra (0/1/2)
+│   │   │   ├── TokenLayer.js      # tokens con HP bar y condiciones
+│   │   │   └── UILayer.js         # selección, ping, efectos visuales
+│   │   ├── camera.js              # pan + zoom
+│   │   ├── input.js               # mouse/touch/wheel events
+│   │   └── utils/
+│   │       ├── hitTest.js         # clic en token
+│   │       └── fogUtils.js        # decode de fog grid
+│   │
+│   ├── pages/
+│   │   ├── LoginPage.jsx
+│   │   ├── RegisterPage.jsx
+│   │   ├── DashboardPage.jsx      # lista de campañas
+│   │   ├── CampaignPage.jsx       # lobby de campaña
+│   │   └── TablePage.jsx          # mesa de juego (canvas + UI)
+│   │
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── AppShell.jsx       # nav, sidebar, layout base
+│   │   │   └── ProtectedRoute.jsx
+│   │   ├── auth/
+│   │   │   ├── LoginForm.jsx
+│   │   │   └── RegisterForm.jsx
+│   │   ├── dashboard/
+│   │   │   ├── CampaignCard.jsx
+│   │   │   ├── CreateCampaignModal.jsx
+│   │   │   └── JoinCampaignModal.jsx
+│   │   ├── table/                 # componentes de la mesa de juego
+│   │   │   ├── Toolbar.jsx        # herramientas: mover, token, ping, etc.
+│   │   │   ├── ChatPanel.jsx      # chat IC/OOC/whisper
+│   │   │   ├── InitiativeTracker.jsx
+│   │   │   ├── DiceRoller.jsx
+│   │   │   ├── TokenSheet.jsx     # ficha rápida del token seleccionado
+│   │   │   ├── AssetLibrary.jsx   # biblioteca de imágenes y audio
+│   │   │   └── EffectsPanel.jsx   # condiciones, audio, efectos visuales
+│   │   └── ui/                    # componentes base de diseño
+│   │       ├── Button.jsx
+│   │       ├── Input.jsx
+│   │       ├── Modal.jsx
+│   │       ├── Toast.jsx
+│   │       └── Avatar.jsx
+│   │
+│   ├── hooks/
+│   │   ├── useAuth.js
+│   │   ├── useCanvas.js
+│   │   ├── useTokenDrag.js
+│   │   └── useKeyboard.js
+│   │
+│   ├── styles/
+│   │   ├── globals.css            # variables CSS, reset, tipografía
+│   │   ├── theme.css              # paleta dark fantasy
+│   │   └── animations.css
+│   │
+│   ├── utils/
+│   │   ├── tokenStore.js          # helpers de tokens en el mapa
+│   │   └── formatters.js          # HP bar %, tiempo relativo, etc.
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── router.jsx
+│
+├── .env.example
+├── vite.config.js
+├── index.html
+└── package.json

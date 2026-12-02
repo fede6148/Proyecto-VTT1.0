@@ -1,0 +1,680 @@
+.toolbar {
+  position: absolute;
+  left: 14px;
+  top: 90px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  z-index: 600;
+}
+
+.toolButton {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.10);
+
+  background: var(--bg-surface);
+  color: var(--text-primary);
+
+  cursor: pointer;
+
+  transition:
+    transform .12s ease,
+    background .12s ease,
+    border-color .12s ease;
+}
+
+.toolButton:hover {
+  transform: translateY(-1px);
+  background: var(--bg-hover);
+  border-color: rgba(255,255,255,.20);
+}
+
+.toolButtonActive {
+  background: var(--bg-elevated);
+  border-color: var(--gold-default);
+}
+
+.popover {
+  position: absolute;
+
+  left: 62px;
+  top: 0;
+
+  width: 380px;
+  max-height: 75vh;
+
+  overflow-y: auto;
+
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: var(--bg-elevated);
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+    0 12px 32px rgba(0,0,0,.45),
+    0 0 0 1px rgba(255,255,255,.04);
+}
+
+.popover::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popover::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(255,255,255,.12);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panelHeader h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.panelHeader p {
+  margin: 4px 0 0;
+  opacity: .65;
+  font-size: .75rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: rgba(0,0,0,.22);
+}
+
+.tab {
+  flex: 1;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  font-size: .75rem;
+}
+
+.tab:hover {
+  background: rgba(255,255,255,.06);
+}
+
+.tabActive {
+  background: var(--bg-surface);
+  border-color: var(--gold-default);
+}
+
+.panelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section h4 {
+  margin: 0;
+  color: var(--gold-default);
+  font-size: .8rem;
+}
+
+.muted {
+  margin: 0;
+  opacity: .65;
+  font-size: .75rem;
+  line-height: 1.35;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.field input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.28);
+  color: inherit;
+  padding: 8px 9px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: rgba(240,192,64,0.55);
+  box-shadow: 0 0 0 2px rgba(240,192,64,0.12);
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+
+.error {
+  margin: 0;
+  color: #f87171;
+  font-size: 0.78rem;
+}
+
+.primaryAction {
+  width: 100%;
+  border: 1px solid rgba(240,192,64,0.35);
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(240,192,64,0.22),
+    rgba(200,150,60,0.12)
+  );
+  color: inherit;
+  padding: 9px 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.primaryAction:hover:not(:disabled) {
+  border-color: rgba(240,192,64,0.65);
+  background: linear-gradient(
+    180deg,
+    rgba(240,192,64,0.32),
+    rgba(200,150,60,0.18)
+  );
+}
+
+.primaryAction:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.partyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.partyCard {
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.20);
+  overflow: hidden;
+}
+
+.partyHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.035);
+}
+
+.partyHeader strong {
+  font-size: 0.86rem;
+}
+
+.partyHeader span {
+  font-size: 0.72rem;
+  opacity: 0.65;
+}
+
+.partyTokens {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.partyToken {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.035);
+}
+
+.partyTokenIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.32);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.partyTokenIcon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.partyTokenInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.partyTokenInfo strong {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.partyTokenInfo span {
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+.partyBadges {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.badge {
+  border-radius: 999px;
+  border: 1px solid rgba(240,192,64,0.24);
+  background: rgba(240,192,64,0.10);
+  color: inherit;
+  font-size: 0.64rem;
+  padding: 2px 6px;
+}
+
+.mutedSmall {
+  margin: 0;
+  padding: 8px 10px 10px;
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.encounterManager {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.encounterList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.encounterCard {
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.20);
+  padding: 10px;
+}
+
+.encounterHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.encounterHeader strong {
+  font-size: 0.86rem;
+}
+
+.encounterHeader p {
+  margin: 3px 0 0;
+  font-size: 0.74rem;
+  opacity: 0.65;
+}
+
+.encounterMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+
+.inlineActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.inlineActions button {
+  flex: 1;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.045);
+  color: inherit;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 0.74rem;
+}
+
+.inlineActions button:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.field select {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.28);
+  color: inherit;
+  padding: 8px 9px;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.field select:focus {
+  border-color: rgba(240,192,64,0.55);
+  box-shadow: 0 0 0 2px rgba(240,192,64,0.12);
+}
+.toolStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toolIcon {
+  line-height: 1;
+}
+
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.045);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.actionButton:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.actionButtonActive {
+  border-color: var(--gold-default);
+  background: rgba(240,192,64,0.12);
+}
+
+.actionButtonDanger {
+  border-color: rgba(248,113,113,0.25);
+  color: #fca5a5;
+}
+
+.actionButtonDanger:hover {
+  background: rgba(248,113,113,0.10);
+}
+
+.panelDivider {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.08);
+  margin: 2px 0;
+}
+
+.currentMapCard {
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.20);
+  padding: 10px;
+}
+
+.currentMapCard strong {
+  display: block;
+  font-size: 0.86rem;
+}
+
+.currentMapCard span {
+  display: block;
+  margin-top: 3px;
+  opacity: 0.65;
+  font-size: 0.72rem;
+}
+
+
+/* ── Embedded tools inside GM popovers ───────────────────────── */
+.embeddedToolAnchor {
+  position: relative;
+  width: 100%;
+}
+
+.embeddedToolAnchor > button {
+  width: 100%;
+}
+
+/* ── Initiative by encounters panel buttons ───────────────────── */
+
+.initiativeEncounterBox {
+  margin: 0 0 10px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(200,150,60,.34);
+  background:
+    linear-gradient(180deg, rgba(200,150,60,.09), rgba(0,0,0,.12)),
+    rgba(200,150,60,.045);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.035),
+    0 0 0 1px rgba(0,0,0,.12);
+}
+
+.initiativeEncounterHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.initiativeEncounterHeader strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.15;
+}
+
+.initiativeEncounterHeader span {
+  flex-shrink: 0;
+  border: 1px solid rgba(200,150,60,.25);
+  border-radius: 999px;
+  background: rgba(200,150,60,.10);
+  color: var(--gold-bright);
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  line-height: 1.25;
+}
+
+.initiativeEncounterHint {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  opacity: .78;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.initiativeEncounterSection {
+  margin-top: 10px;
+}
+
+.initiativeEncounterLabel {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  line-height: 1;
+}
+
+.initiativeEncounterGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.initiativeGhostBtn,
+.initiativePrimaryBtn,
+.initiativeAccentBtn {
+  min-width: 0;
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.11);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 750;
+  line-height: 1.1;
+  cursor: pointer;
+  transition:
+    background .12s ease,
+    border-color .12s ease,
+    color .12s ease,
+    transform .12s ease,
+    opacity .12s ease;
+}
+
+.initiativeGhostBtn {
+  background: rgba(255,255,255,.045);
+  color: var(--text-secondary);
+}
+
+.initiativeGhostBtn:hover:not(:disabled) {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.20);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.initiativePrimaryBtn {
+  border-color: rgba(144,96,216,.42);
+  background:
+    linear-gradient(180deg, rgba(144,96,216,.24), rgba(80,52,130,.18));
+  color: var(--purple-bright);
+}
+
+.initiativePrimaryBtn:hover:not(:disabled) {
+  border-color: rgba(192,132,252,.70);
+  background:
+    linear-gradient(180deg, rgba(144,96,216,.34), rgba(80,52,130,.24));
+  color: #efe5ff;
+  transform: translateY(-1px);
+}
+
+.initiativeAccentBtn {
+  border-color: rgba(200,150,60,.48);
+  background:
+    linear-gradient(180deg, rgba(200,150,60,.24), rgba(90,62,22,.18));
+  color: var(--gold-bright);
+}
+
+.initiativeAccentBtn:hover:not(:disabled) {
+  border-color: rgba(240,192,64,.72);
+  background:
+    linear-gradient(180deg, rgba(200,150,60,.34), rgba(90,62,22,.24));
+  color: #fff3c4;
+  transform: translateY(-1px);
+}
+
+.initiativeGhostBtn:disabled,
+.initiativePrimaryBtn:disabled,
+.initiativeAccentBtn:disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  transform: none;
+  filter: grayscale(.15);
+}
+
+.initiativeEncounterSelect {
+  width: 100%;
+  min-height: 34px;
+  border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(0,0,0,.28);
+  color: var(--text-primary);
+  padding: 0 9px;
+  font-size: 0.76rem;
+  outline: none;
+}
+
+.initiativeEncounterSelect:focus {
+  border-color: rgba(200,150,60,.58);
+  box-shadow: 0 0 0 2px rgba(200,150,60,.13);
+}
+
+.initiativeEncounterSummary {
+  margin-top: 10px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: rgba(0,0,0,.22);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.initiativeEncounterSummary strong {
+  color: var(--text-primary);
+}

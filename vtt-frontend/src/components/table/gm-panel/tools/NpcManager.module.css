@@ -1,0 +1,24 @@
+/* ── src/components/table/gm-panel/tools/NpcManager.module.css ────── */
+
+.placeholderList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.placeholderButton {
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-primary, #f5f5f5);
+  background: rgba(255,255,255,0.045);
+  font: inherit;
+}
+
+.placeholderButton:disabled {
+  border-style: dashed;
+  color: var(--text-muted, #aaa);
+  background: transparent;
+  opacity: 0.7;
+  cursor: not-allowed;
+}

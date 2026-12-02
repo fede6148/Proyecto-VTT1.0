@@ -1,0 +1,528 @@
+/* ══════════════════════════════════════════════════════════════
+   WALL + LIGHT POPOVER — estilos del panel de paredes y luces
+   Usa colores concretos como base con variables como override.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Popover contenedor base ──────────────────────────────────── */
+.wallPopover {
+  position:       absolute;
+  left:           calc(100% + 12px);
+  top:            0;
+  z-index:        1000;
+  width:          240px;
+  display:        flex;
+  flex-direction: column;
+  gap:            0;
+  overflow:       hidden;
+
+  background:     var(--bg-surface, #1a1a28);
+  border:         1px solid var(--border-default, rgba(255,255,255,0.12));
+  border-radius:  14px;
+  box-shadow:     0 12px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  animation:      wallPopIn 0.16s cubic-bezier(0.16,1,0.3,1);
+}
+
+@keyframes wallPopIn {
+  from { opacity: 0; transform: translateX(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0)    scale(1); }
+}
+
+/* ── Header ───────────────────────────────────────────────────── */
+.wallPopoverHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         10px 12px 8px;
+  background:      var(--bg-void, #14141f);
+  border-bottom:   1px solid var(--border-subtle, rgba(255,255,255,0.07));
+  font-size:       0.78rem;
+  font-weight:     700;
+  text-transform:  uppercase;
+  letter-spacing:  0.06em;
+  color:           var(--text-secondary, #9999b8);
+}
+
+.wallPopoverTitle {
+  font-size:      0.78rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color:          var(--text-secondary, #9999b8);
+}
+
+.wallPopoverClose {
+  background:      none;
+  border:          none;
+  color:           var(--text-muted, #5a5a7a);
+  cursor:          pointer;
+  font-size:       0.75rem;
+  width:           20px;
+  height:          20px;
+  border-radius:   5px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      color 0.12s, background 0.12s;
+}
+.wallPopoverClose:hover {
+  color:       var(--text-primary, #e8e8f0);
+  background:  rgba(255,255,255,0.07);
+}
+
+/* ── Tabs de sección ──────────────────────────────────────────── */
+.wallSectionTabs {
+  display:     flex;
+  border-bottom: 1px solid var(--border-subtle, rgba(255,255,255,0.07));
+}
+
+.wallSectionTab {
+  flex:          1;
+  padding:       6px 4px;
+  font-size:     0.72rem;
+  font-weight:   500;
+  text-align:    center;
+  color:         var(--text-muted, #5a5a7a);
+  background:    none;
+  border:        none;
+  border-bottom: 2px solid transparent;
+  cursor:        pointer;
+  transition:    color 0.12s, border-color 0.12s;
+  user-select:   none;
+}
+.wallSectionTab:hover { color: var(--text-primary, #e8e8f0); }
+.wallSectionTabActive {
+  color:               var(--gold-default, #c8963c);
+  border-bottom-color: var(--gold-default, #c8963c);
+}
+
+/* ── Sección de contenido ─────────────────────────────────────── */
+.wallSection {
+  padding:        10px 10px 12px;
+  display:        flex;
+  flex-direction: column;
+  gap:            8px;
+}
+
+/* ── Grilla de herramientas ───────────────────────────────────── */
+.wallToolGrid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   5px;
+}
+
+.wallToolBtn {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  gap:             3px;
+  padding:         7px 4px;
+  border-radius:   8px;
+  border:          1px solid var(--border-default, rgba(255,255,255,0.10));
+  background:      var(--bg-elevated, rgba(255,255,255,0.04));
+  color:           var(--text-secondary, #9999b8);
+  cursor:          pointer;
+  transition:      background 0.12s, border-color 0.12s, color 0.12s;
+  font-size:       0.72rem;
+}
+.wallToolBtn:hover {
+  background:   rgba(255,255,255,0.07);
+  color:        var(--text-primary, #e8e8f0);
+  border-color: rgba(255,255,255,0.18);
+}
+.wallToolBtnActive {
+  background:   var(--purple-dim, rgba(144,96,216,0.2));
+  border-color: var(--purple-muted, rgba(144,96,216,0.45));
+  color:        var(--purple-bright, #c084fc);
+}
+.wallToolBtnDanger {
+  border-color: rgba(248,113,113,0.3);
+  color:        #f87171;
+}
+.wallToolBtnDanger:hover {
+  background:   rgba(248,113,113,0.12);
+  border-color: rgba(248,113,113,0.5);
+}
+
+.wallToolBtnIcon  { font-size: 1rem; line-height: 1; }
+.wallToolBtnLabel { font-size: 0.68rem; text-align: center; line-height: 1.2; }
+
+/* ── Descripción activa ───────────────────────────────────────── */
+.wallToolDesc {
+  font-size:   0.72rem;
+  color:       var(--text-muted, #5a5a7a);
+  line-height: 1.5;
+  padding:     4px 2px 0;
+}
+
+/* ── Contador ─────────────────────────────────────────────────── */
+.wallCount {
+  font-size:  0.72rem;
+  color:      var(--text-muted, #5a5a7a);
+  font-style: italic;
+}
+
+/* ── Acciones (undo / save) ───────────────────────────────────── */
+.wallActions {
+  display: flex;
+  gap:     6px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.07));
+}
+
+.wallUndoBtn {
+  flex:          1;
+  padding:       6px;
+  border-radius: 7px;
+  border:        1px solid var(--border-default, rgba(255,255,255,0.10));
+  background:    var(--bg-elevated, rgba(255,255,255,0.04));
+  color:         var(--text-secondary, #9999b8);
+  font-size:     0.75rem;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.wallUndoBtn:hover:not(:disabled) { background: rgba(255,255,255,0.07); }
+.wallUndoBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.wallSaveBtn {
+  flex:          2;
+  padding:       6px;
+  border-radius: 7px;
+  border:        1px solid var(--purple-muted, rgba(144,96,216,0.4));
+  background:    var(--purple-dim, rgba(144,96,216,0.15));
+  color:         var(--purple-bright, #c084fc);
+  font-size:     0.75rem;
+  font-weight:   600;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.wallSaveBtn:hover { background: rgba(144,96,216,0.25); }
+
+/* ── Lista de aperturas ───────────────────────────────────────── */
+.openingList {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+  max-height:     160px;
+  overflow-y:     auto;
+}
+
+.openingItem {
+  display:       flex;
+  align-items:   center;
+  gap:           7px;
+  padding:       5px 8px;
+  border-radius: 6px;
+  border:        1px solid var(--border-subtle, rgba(255,255,255,0.06));
+  cursor:        pointer;
+  transition:    background 0.12s;
+  font-size:     0.78rem;
+  color:         var(--text-primary, #e8e8f0);
+}
+.openingItem:hover { background: rgba(255,255,255,0.05); }
+
+.openingItemSelected {
+  background:   var(--purple-dim, rgba(144,96,216,0.15));
+  border-color: var(--purple-muted, rgba(144,96,216,0.4));
+}
+
+.openingItemType {
+  font-size:  0.68rem;
+  color:      var(--text-muted, #5a5a7a);
+  font-style: italic;
+  flex:       1;
+}
+
+.openingItemStatus {
+  font-size: 0.72rem;
+  padding:   1px 5px;
+  border-radius: 3px;
+  background: rgba(74,222,128,0.12);
+  color:      #4ade80;
+  border:     1px solid rgba(74,222,128,0.25);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   LIGHT TOOL PANEL
+   ══════════════════════════════════════════════════════════════ */
+
+/* Botón sidebar con acento dorado para luces */
+.sidebarToolLight:hover {
+  background:   rgba(251,191,36,0.08);
+  border-color: rgba(251,191,36,0.2);
+}
+.sidebarToolLight.sidebarToolActive,
+.sidebarToolLight[data-active="true"] {
+  background:   rgba(251,191,36,0.15);
+  border-color: rgba(251,191,36,0.4);
+  color:        #fbbf24;
+}
+
+/* ── Lista de luces ───────────────────────────────────────────── */
+.lightList {
+  display:        flex;
+  flex-direction: column;
+  gap:            3px;
+}
+
+.lightListHeader {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   4px;
+}
+
+.lightAddBtn {
+  width:           22px;
+  height:          22px;
+  border-radius:   50%;
+  border:          1px solid var(--border-default, rgba(255,255,255,0.12));
+  background:      rgba(255,255,255,0.04);
+  color:           var(--text-secondary, #9999b8);
+  font-size:       14px;
+  line-height:     1;
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      background 0.12s, color 0.12s;
+}
+.lightAddBtn:hover {
+  background:  rgba(200,150,60,0.2);
+  color:       #f0c040;
+  border-color: rgba(200,150,60,0.4);
+}
+
+.lightItem {
+  display:       flex;
+  align-items:   center;
+  gap:           7px;
+  padding:       5px 8px;
+  border-radius: 6px;
+  border:        1px solid transparent;
+  cursor:        pointer;
+  transition:    background 0.12s, border-color 0.12s;
+  font-size:     0.78rem;
+}
+.lightItem:hover { background: rgba(255,255,255,0.05); }
+.lightItemSelected {
+  background:   rgba(200,150,60,0.12);
+  border-color: rgba(200,150,60,0.35);
+}
+
+.lightItemDot {
+  width:         8px;
+  height:        8px;
+  border-radius: 50%;
+  flex-shrink:   0;
+  border:        1px solid rgba(255,255,255,0.15);
+}
+
+.lightItemName {
+  flex:        1;
+  font-size:   0.78rem;
+  color:       var(--text-primary, #e8e8f0);
+  white-space: nowrap;
+  overflow:    hidden;
+  text-overflow: ellipsis;
+}
+
+.lightItemType {
+  font-size:  0.68rem;
+  color:      var(--text-muted, #5a5a7a);
+  font-style: italic;
+}
+
+.lightItemGmBadge {
+  font-size:     0.65rem;
+  padding:       1px 4px;
+  border-radius: 3px;
+  background:    rgba(144,96,216,0.18);
+  border:        1px solid rgba(144,96,216,0.38);
+  color:         #c084fc;
+  font-weight:   700;
+}
+
+/* ── Props de luz ─────────────────────────────────────────────── */
+.lightProps {
+  display:        flex;
+  flex-direction: column;
+  gap:            6px;
+}
+
+.lightPropsSection {
+  display:        flex;
+  flex-direction: column;
+  gap:            5px;
+  padding:        8px;
+  border-radius:  7px;
+  background:     rgba(255,255,255,0.03);
+  border:         1px solid rgba(255,255,255,0.06);
+}
+
+.lightPropsSectionLabel {
+  font-size:      0.68rem;
+  font-weight:    700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color:          var(--text-muted, #5a5a7a);
+  margin-bottom:  2px;
+}
+
+.lightPropRow {
+  display:     flex;
+  align-items: center;
+  gap:         8px;
+}
+
+.lightPropLabel {
+  font-size:   0.75rem;
+  color:       var(--text-secondary, #9999b8);
+  min-width:   70px;
+  flex-shrink: 0;
+}
+
+.lightPropControl {
+  flex:        1;
+  display:     flex;
+  align-items: center;
+  gap:         6px;
+  min-width:   0;
+}
+
+.lightPropValue {
+  font-size:   0.72rem;
+  color:       var(--text-primary, #e8e8f0);
+  font-family: monospace;
+  min-width:   38px;
+  text-align:  right;
+  flex-shrink: 0;
+}
+
+.lightSlider {
+  flex:               1;
+  height:             3px;
+  appearance:         none;
+  -webkit-appearance: none;
+  border-radius:      2px;
+  background:         rgba(255,255,255,0.15);
+  outline:            none;
+  cursor:             pointer;
+  min-width:          0;
+}
+.lightSlider::-webkit-slider-thumb {
+  appearance:         none;
+  -webkit-appearance: none;
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  background:    var(--gold-default, #c8963c);
+  border:        2px solid #111118;
+  cursor:        pointer;
+}
+.lightSlider::-moz-range-thumb {
+  width:         12px;
+  height:        12px;
+  border-radius: 50%;
+  background:    var(--gold-default, #c8963c);
+  border:        2px solid #111118;
+  cursor:        pointer;
+}
+
+.lightColorInput {
+  appearance:         none;
+  -webkit-appearance: none;
+  width:         28px;
+  height:        24px;
+  border-radius: 5px;
+  border:        1px solid rgba(255,255,255,0.15);
+  background:    none;
+  cursor:        pointer;
+  padding:       1px;
+  overflow:      hidden;
+  flex-shrink:   0;
+}
+.lightColorInput::-webkit-color-swatch-wrapper { padding: 0; }
+.lightColorInput::-webkit-color-swatch { border: none; border-radius: 3px; }
+
+.lightSelect {
+  flex:          1;
+  padding:       3px 6px;
+  border-radius: 6px;
+  border:        1px solid rgba(255,255,255,0.12);
+  background:    rgba(255,255,255,0.05);
+  color:         var(--text-primary, #e8e8f0);
+  font-size:     0.75rem;
+  cursor:        pointer;
+  outline:       none;
+}
+.lightSelect:focus { border-color: rgba(200,150,60,0.5); }
+
+.lightTypeRow {
+  display:  flex;
+  gap:      4px;
+  flex-wrap: wrap;
+}
+
+.lightTypeBtn {
+  font-size:     0.72rem;
+  padding:       3px 8px;
+  border-radius: 5px;
+  border:        1px solid rgba(255,255,255,0.10);
+  background:    rgba(255,255,255,0.04);
+  color:         var(--text-secondary, #9999b8);
+  cursor:        pointer;
+  white-space:   nowrap;
+  transition:    background 0.12s, border-color 0.12s, color 0.12s;
+}
+.lightTypeBtn:hover {
+  background:  rgba(255,255,255,0.07);
+  color:       var(--text-primary, #e8e8f0);
+}
+.lightTypeBtnActive {
+  background:   rgba(200,150,60,0.18);
+  border-color: rgba(200,150,60,0.45);
+  color:        #f0c040;
+}
+
+.lightPresetRow {
+  display:   flex;
+  gap:       4px;
+  flex-wrap: wrap;
+}
+
+.lightPresetBtn {
+  font-size:     0.9rem;
+  width:         30px;
+  height:        28px;
+  border-radius: 6px;
+  border:        1px solid rgba(255,255,255,0.10);
+  background:    rgba(255,255,255,0.04);
+  cursor:        pointer;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  transition:    background 0.12s, border-color 0.12s, box-shadow 0.12s;
+}
+.lightPresetBtn:hover {
+  background:   rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.2);
+}
+.lightPresetBtnActive {
+  background:   rgba(200,150,60,0.18);
+  border-color: rgba(200,150,60,0.45);
+  box-shadow:   0 0 6px rgba(200,150,60,0.2);
+}
+
+.lightDeleteBtn {
+  width:         100%;
+  margin-top:    6px;
+  padding:       7px;
+  border-radius: 7px;
+  border:        1px solid rgba(248,113,113,0.3);
+  background:    rgba(248,113,113,0.08);
+  color:         #f87171;
+  font-size:     0.78rem;
+  cursor:        pointer;
+  transition:    background 0.12s;
+}
+.lightDeleteBtn:hover { background: rgba(248,113,113,0.16); }
